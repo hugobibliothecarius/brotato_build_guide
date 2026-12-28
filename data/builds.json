@@ -2270,14 +2270,14 @@
        "Insanity",
        "Cyclops Worm",
        "Whetstone",
-       "Sunglasses",
-       "Potato"
+       "Tardigrade",
+       "Sunglasses"
       ],
       "good": [
+       "Potato",
        "Heavy Bullets",
        "Night Goggles",
-       "Warrior Helmet",
-       "Panda"
+       "Warrior Helmet"
       ],
       "favored": [
        "Lens",
@@ -13065,8 +13065,8 @@
        "Plant",
        "Broken Mouth",
        "Potato",
-       "Octopus",
-       "Cyclops Worm"
+       "Tardigrade",
+       "Octopus"
       ],
       "good": [
        "Mammoth",
@@ -14864,17 +14864,17 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Fertilizer",
        "Insanity",
        "Glass Cannon",
-       "Sunglasses",
-       "Tractor"
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
        "Panda",
-       "Potato",
-       "Heavy Bullets"
+       "Tractor",
+       "Potato"
       ],
       "favored": [
        "Clover",
@@ -15065,6 +15065,7 @@
       "Toxic Sludge",
       "Ricochet"
      ],
+     "tardigrade": "avoid",
      "phases": [
       {
        "waves": "1 to 5",
@@ -18295,7 +18296,7 @@
        "Mammoth",
        "Defective Steroids",
        "Insanity",
-       "Claw Tree"
+       "Tardigrade"
       ],
       "good": [
        "Big Arms",
@@ -18484,7 +18485,7 @@
        "Mammoth",
        "Defective Steroids",
        "Insanity",
-       "Claw Tree"
+       "Tardigrade"
       ],
       "good": [
        "Big Arms",
@@ -18668,9 +18669,9 @@
        "Bandana",
        "Plant",
        "Insanity",
+       "Tardigrade",
        "Cyclops Worm",
-       "Mushroom",
-       "Injection"
+       "Mushroom"
       ],
       "good": [
        "Potato",
@@ -18870,8 +18871,8 @@
        "Plant",
        "Mammoth",
        "Insanity",
-       "Defective Steroids",
-       "Claw Tree"
+       "Tardigrade",
+       "Defective Steroids"
       ],
       "good": [
        "Big Arms",
@@ -19618,9 +19619,9 @@
       "core": [
        "Book",
        "Pencil",
+       "Tardigrade",
        "Plant",
-       "Exoskeleton",
-       "Cog"
+       "Exoskeleton"
       ],
       "good": [
        "Explosive Turret",
@@ -19762,9 +19763,9 @@
       "core": [
        "Turret",
        "Explosive Turret",
+       "Tardigrade",
        "Exoskeleton",
-       "Plant",
-       "Book"
+       "Plant"
       ],
       "good": [
        "Potato",
@@ -19973,6 +19974,7 @@
       "Bandana",
       "Toolbox"
      ],
+     "tardigrade": "avoid",
      "phases": [
       {
        "waves": "1 to 5",
@@ -36842,11 +36844,11 @@
      "items": {
       "core": [
        "Sharp Bullet",
+       "Tardigrade",
        "Injection",
        "Insanity",
        "Glass Cannon",
-       "Sunglasses",
-       "Claw Tree"
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -36999,17 +37001,17 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Injection",
        "Claw Tree",
        "Insanity",
-       "Glass Cannon",
-       "Sunglasses"
+       "Glass Cannon"
       ],
       "good": [
        "Mammoth",
        "Night Goggles",
-       "Poisonous Tonic",
-       "Mastery"
+       "Sunglasses",
+       "Poisonous Tonic"
       ],
       "favored": []
      },
@@ -37170,17 +37172,17 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Claw Tree",
        "Injection",
        "Insanity",
-       "Sunglasses",
-       "Glass Cannon"
+       "Sunglasses"
       ],
       "good": [
        "Mammoth",
        "Night Goggles",
-       "Big Arms",
-       "Poisonous Tonic"
+       "Glass Cannon",
+       "Big Arms"
       ],
       "favored": []
      },
@@ -37343,17 +37345,17 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Injection",
        "Claw Tree",
        "Insanity",
-       "Glass Cannon",
-       "Sunglasses"
+       "Glass Cannon"
       ],
       "good": [
        "Mammoth",
        "Night Goggles",
-       "Poisonous Tonic",
-       "Mastery"
+       "Sunglasses",
+       "Poisonous Tonic"
       ],
       "favored": []
      },
@@ -37514,17 +37516,17 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Claw Tree",
        "Injection",
        "Insanity",
-       "Sunglasses",
-       "Glass Cannon"
+       "Sunglasses"
       ],
       "good": [
        "Mammoth",
        "Night Goggles",
-       "Big Arms",
-       "Poisonous Tonic"
+       "Glass Cannon",
+       "Big Arms"
       ],
       "favored": []
      },
@@ -37685,11 +37687,11 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Gummy Berserker",
        "Injection",
        "Glass Cannon",
-       "Coffee",
-       "Claw Tree"
+       "Coffee"
       ],
       "good": [
        "Mammoth",
@@ -49740,11 +49742,11 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Turret",
        "Peaceful Bee",
        "Leather Vest",
        "Book",
-       "Pencil",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -49883,11 +49885,11 @@
      },
      "items": {
       "core": [
+       "Tardigrade",
        "Injection",
        "Insanity",
        "Coffee",
        "Cyclops Worm",
-       "Turret",
        "Bleeding Turret",
        "Dart Trap"
       ],

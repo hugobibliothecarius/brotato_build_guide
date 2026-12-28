@@ -69,21 +69,21 @@ Max HP still counts in the damage of the weapons that use it, such as Excalibur 
 
 ### Giant Belt and Tardigrade
 
-The value of these two items depends on the enemies. Giant Belt removes a part of the current health of an enemy, and Tardigrade cancels one hit. They are judged in three steps, for Endless only:
+The value of these two items depends on the enemies. Giant Belt removes a part of the current health of an enemy, and Tardigrade cancels one hit. They are judged in three steps, in both modes:
 
 1. The bans and limits of the game apply. Tardigrade is also left out when the character loses health every second, because each loss breaks one protection, according to its [wiki page](https://brotato.wiki.spellsandguns.com/Tardigrade). The sources are Blood Donation, Bloody Hand, Magma Boots, Scythe and the character Sick.
 2. The item must add more to the score than the tier II upgrades of the same base price. An upgrade is worth 37 materials: this is the median of the 73 items that only change stats. Giant Belt costs 110 materials, or 3 upgrades. Tardigrade costs 50 materials, or 1.4 upgrades.
 3. The item must pass this test against each of three enemies: Baby Alien (low health), Helmet Alien (strong hits) and Bruiser (high health). Its lowest value then ranks it among the other items.
 
-Tardigrade passes the test for almost every build of Endless. A note above the key items recommends it to these builds, and the next item takes its place in the list. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
+On Danger 5, Tardigrade is one of the key items when it passes the test. In Endless, it passes for almost every build. A note above the key items recommends it to these builds, and the next item takes its place in the list. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
 
-The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above. The items are judged at wave 40:
+The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above after wave 20. Like the other items, they are judged at the last wave measured:
 
-| Enemy | Health, base and growth | Damage, base and growth | Health at wave 40 | Damage at wave 40 |
-| --- | --- | --- | --- | --- |
-| Baby Alien | 3 + 2 | 1 + 0.6 | 1,721 | 249 |
-| Helmet Alien | 8 + 4 | 1 + 1 | 3,484 | 409 |
-| Bruiser | 20 + 11 | 2 + 0.85 | 9,539 | 359 |
+| Enemy | Health, base and growth | Damage, base and growth | Health at wave 20 | Damage at wave 20 | Health at wave 40 | Damage at wave 40 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baby Alien | 3 + 2 | 1 + 0.6 | 57 | 17 | 1,721 | 249 |
+| Helmet Alien | 8 + 4 | 1 + 1 | 118 | 28 | 3,484 | 409 |
+| Bruiser | 20 + 11 | 2 + 0.85 | 321 | 25 | 9,539 | 359 |
 
 - Giant Belt: a critical hit also removes 10% of the current health. The gain is the time saved to kill the enemy, and a kill takes at least one attack. The effect is multiplied by 5 ÷ Endless factor, 1 at most. This formula was deduced from the table of the [Giant Belt](https://brotato.wiki.spellsandguns.com/Giant_Belt) page, and gives 79% at wave 40. The 1% against bosses and elites is not counted.
 - Tardigrade: the hits that the character can take are health and healing ÷ damage of a hit after Armor, rounded up. Tardigrade adds one hit. Dodge applies apart. Because of the rounding, a small change of health can change the value of the item.
@@ -109,7 +109,7 @@ The calculation of Endless adds these assumptions:
 - “Damage modifications” cover % Damage, Melee Damage, Ranged Damage and Elemental Damage.
 - A projectile bounces first, then pierces, and stops after three enemies. Each step loses the share of damage that the game gives to the weapon. An explosion counts once per projectile.
 - From wave 14, Ricochet, Bandana or Sharp Bullet can replace three tier II upgrades, once each, for builds with ranged weapons. The pets of Beast Master follow the same rule.
-- The other items with special effects are not compared, except turrets, traps and mines, and Giant Belt and Tardigrade in Endless. Cyberball, Rip and Tear and Spicy Sauce depend on the enemies killed or the consumables picked up, which the calculation does not know. Knockback is not counted.
+- The other items with special effects are not compared, except turrets, traps, mines, Giant Belt and Tardigrade. Cyberball, Rip and Tear and Spicy Sauce depend on the enemies killed or the consumables picked up, which the calculation does not know. Knockback is not counted.
 - The Boomerang throws at its normal attack rate, without waiting for its return. The hits on the way back are not counted.
 
 The “Calculation” section of each build names the character effects that the calculation supposes or leaves out.

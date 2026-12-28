@@ -241,7 +241,7 @@ function renderBuild(entry) {
   const last = build.phases[build.phases.length - 1].at;
   const more = build.upgrades.length - STATS_SHOWN;
   $("stats-hint").textContent = "Target values by wave " + last + "." + (more > 0 ? " +" + more + " more in Details." : "");
-  $("note-weight").hidden = $("note-items").hidden = state.mode !== "endless";
+  $("note-weight").hidden = state.mode !== "endless";
   const core = itemsOf(build.items.core);
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
   $("tardigrade").hidden = build.tardigrade !== "buy";

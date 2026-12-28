@@ -805,13 +805,16 @@ UPGRADE_PRICE = upgrade_price()
 
 
 def tardigrade_advice(build, character):
-    """Almost every build of Endless buys Tardigrade, so a common note replaces it among the key items."""
+    """What to say of Tardigrade outside the lists of items: "avoid", "buy" or nothing.
+
+    Almost every build of Endless buys it, so a common note replaces it among the key items of this mode.
+    """
     banned, item = ENTRIES[character]["banned"], ITEMS["Tardigrade"]
-    if not mode.endless or item["name"] in banned["items"] or set(item["tags"]) & set(banned["groups"]):
+    if item["name"] in banned["items"] or set(item["tags"]) & set(banned["groups"]):
         return None
     if hurts_itself(build, character):
         return "avoid"
-    return "buy" if enemy_item(item, build, character) else None
+    return "buy" if mode.endless and enemy_item(item, build, character) else None
 
 
 def pick_items(build, character):
@@ -826,9 +829,9 @@ def pick_items(build, character):
             if (item["set"] != item_set or number(item["price"]) == 0 or item["name"] in banned["items"] + special
                     or set(item["tags"]) & set(banned["groups"]) or (profile.get("builder_turret") and "spawn" in item)):
                 continue
-            if mode.endless and item["name"] == "Tardigrade":  # see tardigrade_advice
+            if item["name"] == "Tardigrade" and (mode.endless or hurts_itself(build, character)):  # see tardigrade_advice
                 continue
-            if mode.endless and item["name"] in ENEMY_ITEMS:
+            if item["name"] in ENEMY_ITEMS:
                 value = enemy_item(item, build, character)
             else:
                 value = item_value(item, build, profile)
