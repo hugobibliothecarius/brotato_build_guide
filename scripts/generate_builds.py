@@ -911,62 +911,54 @@ def late_weapon(build, character):
 
 
 def steps(build, character, later, phase):
-    """What to do in each of the three phases."""
+    """What to do in each of the three phases: [(action, what), ...], in a few words."""
     profile, entry = CHARACTERS[character], ENTRIES[character]
     weapons, choice = build["copies"], profile.get("loadout")
     slots = profile.get("weapons", 6)
     low, high = profile.get("tiers", (1, 4))
     harvest = gain(profile, "Harvesting") > 0 and "Harvesting" not in entry["banned"]["upgrades"]
-    fresh = phase[0][:2]
     main = weapons[0][0]["name"] if weapons else ""
     if "Choose 1 additional starting weapon" in entry["effects"] and weapons:
         partner = weapons[1][0]["name"] if len(weapons) > 1 and weapons[1][0]["name"] in entry["startingWeapons"] else ""
         main = f"{main} and {partner}" if partner else f"two {plural(main)}"
     if not weapons:
-        first = ["This character holds no weapon: spend materials on items from the first shop."]
+        first = [("Buy", "items from the first shop, this character holds no weapon")]
     elif choice == "shop":
-        first = [f"Start with {entry['startingWeapons'][0]}, then buy the best {build['focus']} weapons of each shop."]
+        first = [("Start", entry["startingWeapons"][0]), ("Buy", f"the best {build['focus']} weapons of each shop")]
     elif slots == 1:
-        first = [f"Start with {main} and merge it into higher tiers as soon as possible."]
+        first = [("Start", main), ("Merge", "the weapon into higher tiers as soon as possible")]
     elif choice == "different":
-        first = [f"Start with {main} and buy a different weapon each time, until you hold six."]
+        first = [("Start", main), ("Buy", "6 different weapons first")]
     elif character == "Survivor":
-        first = [f"Start with {main}. The shop sells no weapon: open crates to find more."]
+        first = [("Start", main), ("Find", "weapons in crates, the shop sells none")]
     elif isinstance(slots, tuple):
-        first = [f"Start with {main} and buy a weapon each time you get a slot."]
+        first = [("Start", main), ("Buy", "a weapon for each new slot")]
     else:
-        first = [f"Start with {main} and buy weapons first, until you hold {COUNTS[sum(n for _, n in weapons)].lower()}."]
+        first = [("Start", main), ("Buy", f"{sum(n for _, n in weapons)} weapons first")]
     if profile.get("level_gain") == 0:
-        first.append(f"Look for items with {join(fresh)}{' and Harvesting' if harvest else ''}.")
+        first.append(("Items", "with " + join(phase[0][:2] + ["Harvesting"] * harvest)))
     else:
-        first.append(f"Take Harvesting early, then {join(fresh)}." if harvest else f"Take {join(fresh)}.")
-    second = [f"Add {join(phase[1][:4])}."] if phase[1] else []
+        first.append(("Stats", ", ".join(["Harvesting early"] * harvest + phase[0][:2])))
+    add_stats = [[("Stats", ", ".join(more[:4]))] if more else [] for more in phase]
+    middle = [("Any weapon", "take " + join(shared))] if (shared := build.get("shared")) else []
     if special := list(build["runs"][-1]["special"]):
-        second.append(f"Buy {join(special)} when the shop offers {'it' if len(special) == 1 else 'them'}.")
-    if shared := build.get("shared"):
-        second.insert(0, f"With any weapon, take {join(shared)}.")
+        middle.append(("Buy", join(special)))
     if weapons and choice != "shop" and slots != 1:
-        second.append("Merge copies into tier II, the highest tier here, but keep every slot filled." if high == 2
-                      else "Replace a weapon only with a higher tier of the same one or a better different one." if choice == "different"
-                      else "Merge copies into higher tiers, but keep every slot filled.")
-    second.append("Be ready from wave 11: elites or hordes appear in three waves between 11 and 18.")
-    third = [f"Add {join(phase[2][:4])}."] if phase[2] else []
-    replace = [f"Replace {'it' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])} when the shop offers {'one' if slots == 1 else 'them'}."] if later else []
+        middle.append(("Merge", "copies into tier II, the highest tier here, with every slot filled") if high == 2
+                      else ("Replace", "a weapon only with a higher tier or a better different one") if choice == "different"
+                      else ("Merge", "copies into higher tiers, with every slot filled"))
+    middle.append(("Prepare", "elites or hordes in 3 waves between 11 and 18"))
+    replace = [("Replace", f"{'the weapon' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])}")] if later else []
+    tip = [("Note", profile["tip"])] if "tip" in profile else []
     if mode.endless:
-        first += [s for s in second if s != profile.get("tip") and not s.startswith("Add ")] + replace
-        first.append(("Stop buying Harvesting before wave 20: it falls by 20% after each wave from there. " if harvest else "")
-                     + "Buy the items that grow with each wave as early as possible.")
-        second = [f"Add {join(phase[1][:4])}."] if phase[1] else []
-        second.append("Prices rise faster than your materials: buy the key items first. The two bosses return on wave 30.")
-        third.append("Avoid contact: the pause between two hits gets shorter from wave 30. The enemies grow even faster from wave 36, and the two bosses return on wave 40.")
-        if "tip" in profile:
-            second.append(profile["tip"])
+        first += middle + replace + [("Stop", "Harvesting before wave 20, it then falls by 20% per wave")] * harvest
+        first.append(("Buy", "the items that grow with each wave, as early as possible"))
+        second = add_stats[1] + [("Buy", "key items first, prices rise faster than materials"), ("Prepare", "two bosses on wave 30")] + tip
+        third = add_stats[2] + [("Avoid", "contact, the pause between two hits gets shorter from wave 30"),
+                                ("Prepare", "faster growth of the enemies from wave 36, two bosses on wave 40")]
         return first, second, third
-    third += replace
-    third.append(("Stop buying Harvesting. " if harvest else "") + "Two bosses appear on wave 20.")
-    if "tip" in profile:
-        second.append(profile["tip"])
-    return first, second, third
+    third = add_stats[2] + replace + [("Stop", "Harvesting")] * harvest + [("Prepare", "two bosses on wave 20")]
+    return first, add_stats[1] + middle + tip, third
 
 
 def worth_showing(builds):
@@ -1064,7 +1056,7 @@ def describe(build, character, builds):
             "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
             "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
             "avoidStats": unused, "avoidItems": avoid, **({"tardigrade": advice} if (advice := tardigrade_advice(build, character)) else {}),
-            "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": todo}
+            "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": [f"{action}: {what}" for action, what in todo]}
                        for point, percent, (waves, goal, todo) in zip(mode.points[-mode.measured:], phase_strength(build, builds), (
                            ("1 to 20", "Preparation", first), ("21 to 30", "Growth", second), ("31 to 40", "Survival", third))
                            if mode.endless else (

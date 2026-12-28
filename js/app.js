@@ -2,18 +2,17 @@
 
 const STORAGE_KEY = "brotato-build-guide";
 const EXPANSIONS = { "abyssal-terrors": "Abyssal Terrors", "primal-dread": "Primal Dread" };
-const SHORT_NAMES = { "abyssal-terrors": "Abyssal", "primal-dread": "Primal" };
 const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 
 /* Version of the files, such as "?v=1a2b3c", written in index.html by scripts/set_version.py. */
-const VERSION = new URL(document.currentScript.src).search;
+const VERSION = document.currentScript.src ? new URL(document.currentScript.src).search : "";
 const MODES = { "danger-5": { name: "Danger 5", file: "./data/builds.json", address: "" }, endless: { name: "Endless", file: "./data/builds_endless.json", address: "endless" } };
 
 /* Page state. The address keeps the mode, the character and the build, such as #brawler, #brawler--six-fists
    or #endless/brawler.
    Without a character, the page shows the grid. The browser keeps the expansions and the last characters opened. */
 const state = { mode: "danger-5", character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)), recent: [] };
-const RECENT = 4;
+const RECENT = 3;
 const guides = {};  // data/builds.json and data/builds_endless.json, by mode. The second one loads when it is chosen.
 let guide = null;   // the one of the chosen mode
 const game = {};    // data/game.json, by name
@@ -71,19 +70,19 @@ const rank = n => '<span class="rank" aria-hidden="true">' + n + "</span>";
 const unlock = thing => /^(|-|default|unlocked by default)$/i.test(thing.unlockedBy) ? "" : note("Unlock: " + thing.unlockedBy);
 const expansion = thing => thing.set === "base" ? "" : note(EXPANSIONS[thing.set]);
 
-function itemRow(item) {
-  return row(tierBadge(item.tier) + icon("items", item.name), "<strong>" + term(item.name, item.name) + "</strong>");
-}
 function weaponStats(weapon, tier) {
   const stats = weapon.tiers[tier];
   return "<p>Tier " + ROMAN[tier] + ": " + escapeHtml(stats.damage.replace(/(\d)\(/, "$1 (")) + ", every " + escapeHtml(stats.attackspeed) + ", range " + escapeHtml(stats.range) + ", crit " + escapeHtml(stats.crit.replace(" chance", "")) + "</p>";
 }
 const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escapeHtml(weapon.special.replace(/\n/g, ". ")) + "</p>";
 function weaponCard(name, count, size) {
-  return "<li>" + icon("weapons", name, size) + '<div><span class="count">' + count + "×</span> <strong>" + term(name, name) + "</strong></div></li>";
+  return '<li><span class="weapon">' + icon("weapons", name, size) + '<span class="count">' + count + "×</span></span><strong>" + term(name, name) + "</strong></li>";
 }
-const keyItem = item => '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '">' + tierBadge(item.tier) + icon("items", item.name, "medium") +
-  "<span>" + escapeHtml(item.name) + "</span></button></li>";
+/* Where a word that is wider than its cell breaks, with a hyphen. */
+const LONG_WORD = /\b(Archaeo|Blaze|Decom|Wheel)(?=[a-z]{4})/;
+/* An item looks the same everywhere: its tier is a color and a small number. */
+const keyItem = item => '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '"><span class="frame">' + icon("items", item.name, "medium") + tierBadge(item.tier) +
+  '</span><span class="item-name">' + escapeHtml(item.name).replace(LONG_WORD, "$1\u00ad") + "</span></button></li>";
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
   .map(c => note("6 " + c + ": " + game.classes[c].bonuses[6])).join("");
@@ -110,7 +109,7 @@ function withTerms(text) {
 }
 const HELP = {
   tiers: "I to IV: tier of the item.",
-  strength: "Compared to this character’s best build at each wave. Not tested in game." };
+  strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name) {
   const weapon = game.weapons[name];
   if (!weapon) {
@@ -165,21 +164,22 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") hide
 document.addEventListener("scroll", hideTooltip, { passive: true });
 window.addEventListener("resize", hideTooltip);
 
-/* Screen 1. The badge names the expansion of a character, so that the color is never alone. */
-const badge = set => set === "base" ? "" : '<span class="badge ' + set + '" title="' + EXPANSIONS[set] + '">' + SHORT_NAMES[set] + "</span>";
-const card = (name, size, extra = "") => '<li><a class="' + (extra && game.characters[name].set) + '" href="' + address(name) + '">' + icon("characters", name, size) +
-  '<span class="name">' + escapeHtml(name) + "</span>" + extra + "</a></li>";
+/* Screen 1. The first letter names the expansion of a character, so that the color is never alone. */
+const badge = set => set === "base" ? "" : '<span class="badge ' + set + '" title="' + EXPANSIONS[set] + '"><span aria-hidden="true">' + EXPANSIONS[set][0] + '</span><span class="visually-hidden">' + EXPANSIONS[set] + "</span></span>";
+const card = (name, recent) => '<li><a href="' + address(name) + '">' + icon("characters", name, "portrait") + '<span class="name">' + escapeHtml(name) + "</span>" +
+  badge(game.characters[name].set) + (recent ? '<span class="recent" title="Recent"><span class="visually-hidden">Recent</span></span>' : "") + "</a></li>";
 function renderList() {
   const words = slug($("search").value).split("-").filter(Boolean);
   const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
-  $("characters").innerHTML = found.map(c => card(c.character, "portrait", badge(game.characters[c.character].set))).join("");
-  const recent = state.recent.filter(name => owned(game.characters[name].set)).slice(0, RECENT);
-  $("recent").innerHTML = recent.map(name => card(name, "medium")).join("");
-  $("recent-box").hidden = !recent.length || !!$("search").value;
+  /* The last characters opened come first, except during a search. */
+  const recent = words.length ? [] : state.recent.filter(name => owned(game.characters[name].set)).slice(0, RECENT);
+  const others = found.map(c => c.character).filter(name => !recent.includes(name));
+  $("characters").innerHTML = recent.map(name => card(name, true)).join("") + others.map(name => card(name, false)).join("");
   $("clear").hidden = !$("search").value;
   $("shortcut").hidden = !!$("search").value;
   const total = guide.characters.length;
   $("found").textContent = (found.length < total ? found.length + " of " : "") + total + " characters";
+  $("found").classList.toggle("visually-hidden", found.length === total);
   $("none").hidden = found.length > 0;
 }
 
@@ -213,7 +213,7 @@ function renderCharacter(entry) {
 /* Strength of a build at one wave, in percent of the best build of the character. */
 function phaseBadge(phase) {
   const [color, sign, word] = phase.strength >= guide.meta.thresholds.strong ? ["pos", "▲", "Strong"] : phase.strength >= guide.meta.thresholds.average ? ["neu", "=", "Average"] : ["neg", "▼", "Weak"];
-  return '<li class="state-' + color + '">Wave ' + phase.at + " · " + phase.strength + "%<br>" + sign + " " + word + "</li>";
+  return '<li class="state-' + color + '"><span class="muted">Wave ' + phase.at + '</span><strong><span aria-hidden="true">' + sign + "</span> " + phase.strength + '%<span class="visually-hidden">, ' + word + "</span></strong></li>";
 }
 /* Under the name of the build: its weapons, or the stat that protects it when it has no weapon. */
 const buildHint = build => icons && build.weapons.length ? build.weapons.slice(0, 3).map(w => icon("weapons", w.name, "small")).join("") :
@@ -229,18 +229,18 @@ function renderBuild(entry) {
   $("tabs").innerHTML = builds.map((b, i) =>
     '<button type="button" role="tab" id="tab-' + i + '" aria-controls="build" aria-selected="' + (i === chosen) + '" tabindex="' + (i === chosen ? 0 : -1) +
     '" title="' + escapeHtml(b.name) + '" aria-label="Build ' + (i + 1) + ", " + b.strength + "%, " + escapeHtml(b.name) + '" data-build="' + escapeHtml(b.name) + '">Build ' + (i + 1) +
-    ' <span class="percent">' + b.strength + '%</span><span class="hint-icons">' + buildHint(b) + "</span></button>").join("");
+    ' · <span class="percent">' + b.strength + '%</span><span class="hint-icons">' + buildHint(b) + "</span></button>").join("");
   $("build").setAttribute("aria-labelledby", "tab-" + chosen);
 
   const many = build.weapons.length > 2;
   $("weapons").classList.toggle("many", many);
   $("weapons").innerHTML = build.weapons.map(w => weaponCard(w.name, w.count, many ? "medium" : "large")).join("") ||
     "<li><div><strong>No weapon</strong> " + escapeHtml(build.name) + "</div></li>";
-  $("weapon-notes").innerHTML = build.classes.map(c => '<p class="pos">▲ ' + c.count + " " + escapeHtml(c.name) + ": " + escapeHtml(c.bonus) + "</p>").join("") +
+  $("weapon-notes").innerHTML = (build.classes.length ? '<p class="muted">' + build.classes.map(c => c.count + " " + escapeHtml(c.name) + ": " + escapeHtml(c.bonus)).join(" · ") + "</p>" : "") +
     (build.start ? '<p class="muted">Start with ' + term(build.start, build.start) + "." +
       (build.lateWeapons.length ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "");
   $("stats").innerHTML = build.upgrades.slice(0, STATS_SHOWN).map((stat, i) =>
-    "<li><span><b>#" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
+    "<li><span><b>" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
   const last = build.phases[build.phases.length - 1].at;
   const more = build.upgrades.length - STATS_SHOWN;
   $("stats-hint").textContent = "Target values by wave " + last + "." + (more > 0 ? " +" + more + " more in Details." : "");
@@ -253,15 +253,16 @@ function renderBuild(entry) {
 
   $("build-name").textContent = build.name;
   $("summary").innerHTML = withTerms(build.summary);
-  $("plan").innerHTML = build.phases.map(phase => "<li><h4>Waves " + escapeHtml(phase.waves) + ": " + escapeHtml(phase.goal) + "</h4>" +
-    phase.steps.map(step => "<p>" + withTerms(step) + "</p>").join("") + "</li>").join("");
+  $("plan").innerHTML = build.phases.map(phase => "<li><h4>Waves " + escapeHtml(phase.waves) + ' <span class="muted">' + escapeHtml(phase.goal) + "</span></h4><dl>" +
+    phase.steps.map(step => step.split(/: (.*)/)).map(([action, what]) => "<div><dt>" + escapeHtml(action) + "</dt><dd>" + withTerms(what) + "</dd></div>").join("") + "</dl></li>").join("");
   $("upgrades").innerHTML = build.upgrades.map(upgradeRow).join("");
-  $("good").innerHTML = [...core.slice(KEY_ITEMS), ...itemsOf(build.items.good)].map(itemRow).join("");
-  $("favored").innerHTML = itemsOf(build.items.favored).map(itemRow).join("");
+  $("good").innerHTML = [...core.slice(KEY_ITEMS), ...itemsOf(build.items.good)].map(keyItem).join("");
+  $("favored").innerHTML = itemsOf(build.items.favored).map(keyItem).join("");
   $("favored-box").hidden = !$("favored").innerHTML;
-  $("avoid").innerHTML = build.avoidStats.map(stat => row("", "<strong>" + escapeHtml(stat) + '</strong> <span class="muted">upgrades</span>')).join("") +
-    itemsOf(build.avoidItems).map(itemRow).join("") +
-    (build.tardigrade === "avoid" ? itemsOf(["Tardigrade"]).map(itemRow).join("") + '<li class="muted small">Self-damage breaks its protection.</li>' : "");
+  $("avoid-stats").hidden = !build.avoidStats.length;
+  $("avoid-stats").innerHTML = '<span class="muted">Upgrades:</span> ' + escapeHtml(build.avoidStats.join(", "));
+  $("avoid").innerHTML = itemsOf([...build.avoidItems, ...(build.tardigrade === "avoid" ? ["Tardigrade"] : [])]).map(keyItem).join("");
+  $("avoid-reason").hidden = build.tardigrade !== "avoid";
   $("parameters").innerHTML = [["Mode", MODES[state.mode].name], ["Waves measured", guide.meta.waves.join(", ")],
     ["Upgrade strategy", "Best gain first, " + build.upgradeCount + " tier II upgrades, items included"], ["Game version", guide.meta.gameVersion]]
     .map(([key, value]) => "<div><dt>" + key + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");

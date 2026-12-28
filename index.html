@@ -7,8 +7,8 @@
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=8d7c676e64">
-<script src="js/app.js?v=8d7c676e64" defer></script>
+<link rel="stylesheet" href="css/style.css?v=8780b18069">
+<script src="js/app.js?v=8780b18069" defer></script>
 </head>
 <body>
 <main class="app">
@@ -19,6 +19,10 @@
       <h1 id="title">Brotato Builds</h1>
       <p class="muted small">Select a character: <span id="mode-name">Danger 5</span> weapons, stats and items.</p>
     </div>
+    <div class="controls">
+    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      <kbd class="shortcut" id="shortcut" aria-hidden="true">/</kbd>
+      <button type="button" class="clear" id="clear" aria-label="Clear the search" hidden>×</button></div>
     <div class="toolbar">
       <nav class="modes" aria-label="Game mode"></nav>
       <div class="chips" role="group" aria-label="Expansions included">
@@ -26,12 +30,6 @@
         <button type="button" class="chip primal-dread" id="primal-dread" title="Primal Dread" aria-label="Primal Dread"><span>Primal</span></button>
       </div>
     </div>
-    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
-      <kbd class="shortcut" id="shortcut" aria-hidden="true">/</kbd>
-      <button type="button" class="clear" id="clear" aria-label="Clear the search" hidden>×</button></div>
-    <div id="recent-box" hidden>
-      <h2 class="small-title" id="recent-title">Recent</h2>
-      <ul class="characters recent" id="recent" aria-labelledby="recent-title"></ul>
     </div>
     <p class="muted small found" id="found" role="status"></p>
     <div id="none" hidden>
@@ -64,15 +62,18 @@
           <div><h3 id="build-name"></h3><p id="summary"></p></div>
           <div><h3 id="plan-title">Plan, by waves</h3><ol class="plan" id="plan" aria-labelledby="plan-title"></ol></div>
           <div><h3 id="upgrades-title">All upgrades, with their value by tier</h3><ol id="upgrades" aria-labelledby="upgrades-title"></ol></div>
-          <div><h3 id="good-title">Other useful items</h3><ul id="good" aria-labelledby="good-title"></ul></div>
-          <div id="favored-box"><h3 id="favored-title">Items the shop favors</h3><p class="muted small" id="tags"></p><ul id="favored" aria-labelledby="favored-title"></ul></div>
-          <div><h3 id="avoid-title"><span class="neg" aria-hidden="true">✕</span> Avoid</h3><ul id="avoid" aria-labelledby="avoid-title"></ul></div>
-          <div><h3>Character</h3><p class="muted small" id="origin"></p><div class="effects" id="effects"></div></div>
-          <div><h3>Simulation parameters</h3><dl class="parameters" id="parameters"></dl></div>
+          <div><h3 id="good-title">Other useful items</h3><ul class="key-items" id="good" aria-labelledby="good-title"></ul></div>
+          <div id="favored-box"><h3 id="favored-title">Items the shop favors</h3><p class="muted small hint" id="tags"></p><ul class="key-items" id="favored" aria-labelledby="favored-title"></ul></div>
+          <div><h3 id="avoid-title"><span class="neg" aria-hidden="true">✕</span> Avoid</h3><p class="avoid-stats" id="avoid-stats"></p>
+            <ul class="key-items" id="avoid" aria-labelledby="avoid-title"></ul><p class="muted small" id="avoid-reason">Tardigrade: self-damage breaks its protection.</p></div>
           <div><h3 id="breakdown-title">Full stat breakdown</h3><p class="muted small hint" id="breakdown-hint"></p>
             <table aria-labelledby="breakdown-title"><thead><tr><th scope="col">Stat</th><th scope="col">Character</th><th scope="col">Weapons</th><th scope="col">Upgrades</th><th scope="col">Total</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+          <div class="meta">
+          <div><h3>Character</h3><p class="muted small" id="origin"></p><div class="effects" id="effects"></div></div>
+          <div><h3>Simulation parameters</h3><dl class="parameters" id="parameters"></dl></div>
           <div><h3>Methodology note</h3><p>Strength combines the estimated damage per second and the estimated survival at three waves<span id="note-weight">, with more weight on damage after wave 20</span>. The <a href="https://github.com/hugobibliothecarius/brotato_build_guide/blob/main/scripts/rules.md">calculation rules</a> give the formulas and the assumptions, and explain how <a href="https://github.com/hugobibliothecarius/brotato_build_guide/blob/main/scripts/rules.md#giant-belt-and-tardigrade">Giant Belt and Tardigrade</a> are judged.</p></div>
           <div><h3 id="why-title">Limits and figures</h3><ul class="bullets" id="why" aria-labelledby="why-title"></ul></div>
+          </div>
           <button type="button" class="close-details" id="close-details">Close details <span aria-hidden="true">↑</span></button>
         </div>
       </details>
