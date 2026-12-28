@@ -1,0 +1,21 @@
+# Raw files extracted from the game, never published on GitHub
+raw_game_files/
+*.pck
+*.tres
+*.gd
+*.import
+
+# Python environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# System files and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.zed/

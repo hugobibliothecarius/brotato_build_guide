@@ -1,0 +1,317 @@
+"use strict";
+
+const STORAGE_KEY = "brotato-build-guide";
+const EXPANSIONS = { "abyssal-terrors": "Abyssal Terrors", "primal-dread": "Primal Dread" };
+const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
+
+/* Page state. The address keeps the character and the build, such as #brawler or #brawler--six-fists.
+   Without a character, the page shows the grid. The browser keeps the expansions between visits. */
+const state = { character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)) };
+let guide = null;   // data/builds.json
+const game = {};    // data/game.json, by name
+let icons = null;   // assets/icons/icons.json. Without the icons folder, the page shows no icon.
+
+const $ = id => document.getElementById(id);
+const slug = name => name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-");
+const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Expansion filter. */
+const owned = set => set === "base" || state.expansions.has(set);
+const characters = () => guide.characters.filter(c => owned(game.characters[c.character].set));
+/* The second list replaces the first one when a build needs an expansion that is left out. */
+const buildsOf = entry => entry.builds.every(b => b.requires.every(owned)) ? entry.builds : entry.withoutExpansions;
+const itemsOf = names => names.map(name => game.items[name]).filter(item => owned(item.set));
+
+function loadExpansions() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && Array.isArray(saved.expansions)) state.expansions = new Set(saved.expansions.filter(e => EXPANSIONS[e]));
+  } catch (e) { /* Storage unavailable: both expansions stay included. */ }
+}
+function saveExpansions() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ expansions: [...state.expansions] }));
+  } catch (e) { /* Storage unavailable: the choice lasts until the page closes. */ }
+}
+
+/* Address of a character or of one of its builds. The first build is the default one. */
+const address = (character, build) => "#" + slug(character) + (build ? "--" + slug(build) : "");
+function readAddress() {
+  const [character, build] = location.hash.slice(1).split("--");
+  const entry = guide.characters.find(c => slug(c.character) === character);
+  state.character = entry ? entry.character : null;
+  const found = entry && [...entry.builds, ...(entry.withoutExpansions || [])].find(b => slug(b.name) === build);
+  state.build = found ? found.name : null;
+}
+
+/* Display pieces. */
+function icon(part, name, className = "") {
+  const place = icons && icons[part] && icons[part][name];
+  if (place === undefined || place === null) return "";
+  return '<span class="icon ' + className + '" aria-hidden="true" style="--x:' + place % icons.columns + ";--y:" + Math.floor(place / icons.columns) + '"></span>';
+}
+const row = (start, body, end = "") => '<li class="item">' + start + '<div class="item-body">' + body + "</div>" + end + "</li>";
+const tierBadge = tier => '<span class="tier t' + tier + '" title="Tier ' + ROMAN[tier] + '">' + ROMAN[tier] + "</span>";
+const note = text => text ? '<p class="muted small">' + escapeHtml(text) + "</p>" : "";
+const rank = n => '<span class="rank" aria-hidden="true">' + n + "</span>";
+const unlock = thing => /^(|-|default|unlocked by default)$/i.test(thing.unlockedBy) ? "" : note("Unlock: " + thing.unlockedBy);
+const expansion = thing => thing.set === "base" ? "" : note(EXPANSIONS[thing.set]);
+
+function itemRow(item) {
+  return row(tierBadge(item.tier) + icon("items", item.name), "<strong>" + term(item.name, item.name) + "</strong>");
+}
+function weaponStats(weapon, tier) {
+  const stats = weapon.tiers[tier];
+  return "<p>Tier " + ROMAN[tier] + ": " + escapeHtml(stats.damage.replace(/(\d)\(/, "$1 (")) + ", every " + escapeHtml(stats.attackspeed) + ", range " + escapeHtml(stats.range) + ", crit " + escapeHtml(stats.crit.replace(" chance", "")) + "</p>";
+}
+const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escapeHtml(weapon.special.replace(/\n/g, ". ")) + "</p>";
+function weaponCard(name, count, size) {
+  return "<li>" + icon("weapons", name, size) + '<div><span class="count">' + count + "×</span> <strong>" + term(name, name) + "</strong></div></li>";
+}
+const keyItem = item => '<li><button type="button" class="term" data-term="' + escapeHtml(item.name) + '">' + icon("items", item.name, "medium") +
+  "<span>" + escapeHtml(item.name) + "</span></button></li>";
+/* Bonus of each class for six copies of the weapon. */
+const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
+  .map(c => note("6 " + c + ": " + game.classes[c].bonuses[6])).join("");
+function upgradeRow(stat, i) {
+  const values = game.upgrades[stat].tiers.map((v, t) => '<span class="t' + (t + 1) + '" title="Tier ' + ROMAN[t + 1] + '">+' + v + "</span>").join("");
+  return row(rank(i + 1), "<strong>" + escapeHtml(stat) + "</strong>", '<span class="value tier-values small">' + values + "</span>");
+}
+
+/* Terms: each weapon or item named in a text, singular or plural, opens a tooltip. */
+const IRREGULAR = { "Knives": "Knife", "Sharp Teeth": "Sharp Tooth" };
+let termPattern = null;
+function prepareTerms() {
+  const names = [...Object.keys(game.weapons), ...Object.keys(game.items)].sort((a, b) => b.length - a.length);
+  termPattern = new RegExp("(?<![\\w-])(" + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(e?s)?(?![\\w-])|\\b(" + Object.keys(IRREGULAR).join("|") + ")\\b", "g");
+}
+const term = (name, text) => '<button type="button" class="term" data-term="' + escapeHtml(name) + '">' + escapeHtml(text) + "</button>";
+function withTerms(text) {
+  let html = "", end = 0;
+  for (const found of text.matchAll(termPattern)) {
+    html += escapeHtml(text.slice(end, found.index)) + term(found[1] || IRREGULAR[found[0]], found[0]);
+    end = found.index + found[0].length;
+  }
+  return html + escapeHtml(text.slice(end));
+}
+function tooltipHtml(name) {
+  const weapon = game.weapons[name];
+  if (!weapon) {
+    const item = game.items[name];
+    return '<p class="title">' + tierBadge(item.tier) + icon("items", name) + "<strong>" + escapeHtml(name) + "</strong></p>" +
+      item.effects.map(e => "<p>" + escapeHtml(e) + "</p>").join("") + expansion(item) + unlock(item);
+  }
+  const tiers = Object.keys(weapon.tiers);
+  return '<p class="title">' + icon("weapons", name) + "<strong>" + escapeHtml(name) + '</strong> <span class="muted">' + escapeHtml(weapon.classes.join(", ")) + "</span></p>" +
+    [...new Set([tiers[0], tiers[tiers.length - 1]])].map(t => weaponStats(weapon, t)).join("") + weaponSpecial(weapon) + classBonuses(weapon) + expansion(weapon) + unlock(weapon);
+}
+
+let openTerm = null, closing = 0;
+function showTooltip(button) {
+  clearTimeout(closing);
+  if (openTerm === button) return;
+  hideTooltip();
+  openTerm = button;
+  const tip = $("tooltip");
+  tip.innerHTML = tooltipHtml(button.dataset.term);
+  tip.hidden = false;
+  button.setAttribute("aria-describedby", "tooltip");
+  /* Below the term, or above it when the space is too small. */
+  const t = button.getBoundingClientRect(), box = tip.getBoundingClientRect();
+  const below = t.bottom + 4 + box.height <= innerHeight - 8;
+  tip.style.top = Math.max(8, below ? t.bottom + 4 : t.top - 4 - box.height) + "px";
+  tip.style.left = Math.max(8, Math.min(t.left, document.documentElement.clientWidth - box.width - 8)) + "px";
+}
+function hideTooltip() {
+  clearTimeout(closing);
+  if (openTerm) openTerm.removeAttribute("aria-describedby");
+  openTerm = null;
+  $("tooltip").hidden = true;
+}
+/* The short delay lets the pointer reach the tooltip. */
+const hideSoon = () => { clearTimeout(closing); closing = setTimeout(hideTooltip, 200); };
+const termAt = event => event.target.closest(".term");
+document.addEventListener("pointerover", event => {
+  if (event.pointerType === "touch") return;
+  if (termAt(event)) showTooltip(termAt(event));
+  else if (event.target.closest("#tooltip")) clearTimeout(closing);
+  else if (openTerm && openTerm !== document.activeElement) hideSoon();
+});
+document.addEventListener("focusin", event => { if (termAt(event)) showTooltip(termAt(event)); });
+document.addEventListener("focusout", event => { if (termAt(event)) hideSoon(); });
+document.addEventListener("click", event => {
+  if (termAt(event)) showTooltip(termAt(event));
+  else if (!event.target.closest("#tooltip")) hideTooltip();
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape") hideTooltip(); });
+document.addEventListener("scroll", hideTooltip, { passive: true });
+window.addEventListener("resize", hideTooltip);
+
+/* Screen 1. */
+function renderList() {
+  const words = slug($("search").value).split("-").filter(Boolean);
+  const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
+  $("characters").innerHTML = found.map(c => '<li><a href="' + address(c.character) + '">' + icon("characters", c.character, "portrait") +
+    '<span class="name" title="' + escapeHtml(c.character) + '">' + escapeHtml(c.character) + "</span></a></li>").join("");
+  $("found").textContent = found.length + (found.length === 1 ? " character" : " characters");
+  $("none").hidden = found.length > 0;
+}
+
+/* Screen 2. */
+const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
+const STATS_SHOWN = 4, KEY_ITEMS = 5, LABEL_LENGTH = 32;
+
+/* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
+function mainEffects(character) {
+  const short = tone => character.effects.filter((e, i) => character.tones[i] === tone && /^[+-][\d.]+%? [A-Za-z ]{2,16}$/.test(e)).map(e => [tone, e]);
+  const [good, bad] = [short("strength"), short("weakness")];
+  let left = LABEL_LENGTH;
+  return [good[0], bad[0], good[1], bad[1]].filter(Boolean).filter(([, e]) => (left -= e.length + 2) >= 0).slice(0, 3);
+}
+function renderCharacter(entry) {
+  const character = game.characters[entry.character];
+  $("name").textContent = entry.character;
+  $("portrait").innerHTML = icon("characters", entry.character, "large");
+  $("labels").innerHTML = mainEffects(character).map(([tone, e]) => '<li class="state-' + TONES[tone][1] + '">' + TONES[tone][2] + " " + escapeHtml(e) + "</li>").join("");
+  $("origin").textContent = (EXPANSIONS[character.set] || "Base game") + ". " + character.unlockedBy + ".";
+  $("tags").textContent = "Item tags: " + character.tags.join(", ") + ". Each item in the shop has a 5% chance to come from them.";
+  $("effects").innerHTML = Object.entries(TONES).map(([tone, [title, color, sign]]) => {
+    const effects = character.effects.filter((e, i) => character.tones[i] === tone);
+    return effects.length ? '<div><h4 class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + title + "</h4><ul>" +
+      effects.map(e => "<li>" + withTerms(e) + "</li>").join("") + "</ul></div>" : "";
+  }).join("");
+  $("note").innerHTML = withTerms(entry.note);
+  $("note").hidden = !entry.note;
+}
+
+/* Strength of a build at one wave, in percent of the best build of the character. */
+function phaseBadge(phase) {
+  const [color, sign, word] = phase.strength >= guide.meta.thresholds.strong ? ["pos", "▲", "Strong"] : phase.strength >= guide.meta.thresholds.average ? ["neu", "=", "Average"] : ["neg", "▼", "Weak"];
+  return '<li class="state-' + color + '">Wave ' + phase.at + " · " + phase.strength + "%<br>" + sign + " " + word + "</li>";
+}
+function renderBuild(entry) {
+  const builds = buildsOf(entry), chosen = Math.max(0, builds.findIndex(b => b.name === state.build)), build = builds[chosen];
+  $("tabs").hidden = builds.length < 2;
+  $("tabs").innerHTML = builds.map((b, i) =>
+    '<button type="button" role="tab" id="tab-' + i + '" aria-controls="build" aria-selected="' + (i === chosen) + '" tabindex="' + (i === chosen ? 0 : -1) +
+    '" title="' + escapeHtml(b.name) + '" data-build="' + escapeHtml(b.name) + '">Build ' + (i + 1) + "<span>" + b.strength + "%</span></button>").join("");
+  $("build").setAttribute("aria-labelledby", "tab-" + chosen);
+
+  const many = build.weapons.length > 2;
+  $("weapons").classList.toggle("many", many);
+  $("weapons").innerHTML = build.weapons.map(w => weaponCard(w.name, w.count, many ? "medium" : "large")).join("") ||
+    "<li><div><strong>No weapon</strong> " + escapeHtml(build.name) + "</div></li>";
+  $("weapon-notes").innerHTML = build.classes.map(c => '<p class="pos">▲ ' + c.count + " " + escapeHtml(c.name) + ": " + escapeHtml(c.bonus) + "</p>").join("") +
+    (build.start ? '<p class="muted">Start with ' + term(build.start, build.start) + "." +
+      (build.lateWeapons.length ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "");
+  $("stats").innerHTML = build.upgrades.slice(0, STATS_SHOWN).map((stat, i) =>
+    "<li><span><b>#" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
+  const core = itemsOf(build.items.core);
+  $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
+  $("phases").innerHTML = build.phases.map(phaseBadge).join("");
+
+  $("build-name").textContent = build.name;
+  $("summary").innerHTML = withTerms(build.summary);
+  $("plan").innerHTML = build.phases.map(phase => "<li><h4>Waves " + escapeHtml(phase.waves) + ": " + escapeHtml(phase.goal) + "</h4>" +
+    phase.steps.map(step => "<p>" + withTerms(step) + "</p>").join("") + "</li>").join("");
+  $("upgrades").innerHTML = build.upgrades.map(upgradeRow).join("");
+  $("good").innerHTML = [...core.slice(KEY_ITEMS), ...itemsOf(build.items.good)].map(itemRow).join("");
+  $("favored").innerHTML = itemsOf(build.items.favored).map(itemRow).join("");
+  $("favored-box").hidden = !$("favored").innerHTML;
+  $("avoid").innerHTML = build.avoidStats.map(stat => row("", "<strong>" + escapeHtml(stat) + '</strong> <span class="muted">upgrades</span>')).join("") +
+    itemsOf(build.avoidItems).map(itemRow).join("");
+  $("evidence").textContent = guide.notice + " " + guide.strength;
+  $("why").innerHTML = build.why.map(reason => "<li>" + withTerms(reason) + "</li>").join("");
+}
+
+function render() {
+  hideTooltip();
+  for (const id of Object.keys(EXPANSIONS)) $(id).setAttribute("aria-pressed", state.expansions.has(id));
+  const entry = guide.characters.find(c => c.character === state.character);
+  const missing = entry && !owned(game.characters[entry.character].set);
+  const shown = entry && !missing;
+  $("message").hidden = !missing;
+  if (missing) $("message").textContent = entry.character + " needs the expansion " + EXPANSIONS[game.characters[entry.character].set] + ".";
+  $("list-screen").hidden = shown;
+  $("character-screen").hidden = !shown;
+  document.title = (shown ? entry.character + " – " : "") + "Brotato Build Guide";
+  if (shown) { renderCharacter(entry); renderBuild(entry); } else renderList();
+}
+
+/* Links between the two screens. The Back button of the browser returns to the grid, at the same place. */
+let listScroll = 0;
+function go(hash) {
+  const before = state.character;
+  if (!before) listScroll = scrollY;
+  history.pushState(null, "", hash);
+  follow(before);
+}
+function follow(before) {
+  readAddress();
+  render();
+  if (state.character === before) return;
+  scrollTo(0, state.character ? 0 : listScroll);
+  if (state.character) $("name").focus({ preventScroll: true });
+  else if (before) $("characters").querySelector('[href="' + address(before) + '"]')?.focus({ preventScroll: true });
+}
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !guide || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  go(link.getAttribute("href"));
+});
+window.addEventListener("popstate", () => { if (guide) follow(state.character); });
+
+$("search").addEventListener("input", () => { if (guide) renderList(); });
+$("search").addEventListener("keydown", event => {
+  const first = $("characters").querySelector("a");
+  if (event.key === "Enter" && $("search").value && first) go(first.getAttribute("href"));
+});
+function openBuild(button) {
+  const first = button === $("tabs").firstElementChild;
+  history.replaceState(null, "", address(state.character, first ? "" : button.dataset.build));
+  readAddress();
+  render();
+  $("tabs").querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+}
+$("tabs").addEventListener("click", event => { if (event.target.closest("button")) openBuild(event.target.closest("button")); });
+$("tabs").addEventListener("keydown", event => {
+  const tabs = [...$("tabs").children], now = tabs.indexOf(event.target.closest("button"));
+  const next = { ArrowRight: (now + 1) % tabs.length, ArrowLeft: (now + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  openBuild(tabs[next]);
+});
+for (const id of Object.keys(EXPANSIONS)) {
+  $(id).addEventListener("click", () => {
+    if (!state.expansions.delete(id)) state.expansions.add(id);
+    saveExpansions();
+    if (guide) render();
+  });
+}
+
+async function load(file) {
+  const response = await fetch(file);
+  if (!response.ok) throw new Error(file + ": " + response.status);
+  return response.json();
+}
+Promise.all([load("./data/builds.json"), load("./data/game.json"), load("./assets/icons/icons.json").catch(() => null)]).then(([builds, data, places]) => {
+  guide = builds;
+  icons = places;
+  if (icons) {
+    document.documentElement.style.setProperty("--icon-columns", icons.columns);
+    document.documentElement.style.setProperty("--icon-rows", icons.rows);
+  }
+  const byName = (list, key = "name") => Object.fromEntries(list.map(x => [x[key], x]));
+  for (const part of ["characters", "weapons", "items", "classes"]) game[part] = byName(data[part]);
+  game.upgrades = byName(data.upgrades, "stat");
+  prepareTerms();
+  $("game-version").textContent = guide.meta.gameVersion;
+  $("generated").textContent = guide.meta.generated;
+  loadExpansions();
+  readAddress();
+  render();
+}).catch(error => {
+  console.error(error);
+  $("message").textContent = "The builds could not be loaded. Reload the page to try again.";
+});

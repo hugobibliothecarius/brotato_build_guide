@@ -1,0 +1,899 @@
+"""Work out two or three Danger 5 builds per character from data/game.json, then write data/builds.json.
+
+Usage: python3 scripts/generate_builds.py [character ...]
+
+With names, only these characters are computed again. The others stay as they are in data/builds.json.
+No build is copied from a guide. The reasoning follows the one that guides explain:
+1. Read what the character boosts or removes (characters.py).
+2. Compare weapons by the damage they really deal with those stats.
+3. Add the upgrade that gains the most, one at a time, so damage and survival stay balanced.
+4. Judge an item by everything it adds and removes, compared with its price.
+The constants below are the assumptions of the method. scripts/rules.md explains them.
+"""
+import json
+import math
+import re
+import sys
+from collections import Counter
+from datetime import date
+from multiprocessing import Pool
+from pathlib import Path
+from types import SimpleNamespace
+
+from characters import ALL_DAMAGE, CHARACTERS
+
+DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
+
+# The run has three phases. At the end of each one: the wave, the weapon tier and the number of
+# upgrades that the items bought since the start are worth. Each level adds one more upgrade.
+CHECKPOINTS = [{"wave": 5, "tier": 1, "items": 1}, {"wave": 14, "tier": 3, "items": 10},
+               {"wave": 20, "tier": 4, "items": 20}]
+MIX_GAIN = 0.02       # score that a second weapon must add to be recommended
+MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones first
+STRONG, AVERAGE = 90, 75   # strength at one wave, in percent of the best build, for these two words on the page
+WEAK_THIRD = 75       # strength, in percent of the best build, under which the third may share a weapon.
+                      # If it stays under this strength, it is left out
+CROWD = 3             # enemies close enough to be hit together
+THRUST_TARGETS = 2    # enemies hit by a thrust in a crowd
+SCATTER = 1 / 3       # share of the projectiles that hit when they leave in all directions
+SPECIAL_ITEMS = ("Ricochet", "Bandana", "Sharp Bullet")   # change the enemies hit by the projectiles
+SPECIAL_COST = 3      # tier II upgrades given up for one of these items
+PET_SHARE = 0.5       # part of each damage stat that a pet of Beast Master gains: supposed, the game does not show it
+FIGHT_SECONDS = 10    # healing counted in the effective health
+MIN_REACH = {"melee": 125, "ranged": 250}
+OTHER_STAT_WEIGHT = 0.25   # value of a stat outside the model, compared with a modelled upgrade
+OTHER_STATS = {"Speed", "Luck", "Harvesting"}
+
+BASE = {"Max HP": 10}
+CAPS = {"Dodge": 60, "Crit Chance": 100}
+ALIASES = {"Dodge Chance": "Dodge", "Lifesteal": "Life Steal"}
+DEFENSE = ("Armor", "Max HP", "Dodge", "HP Regeneration", "Life Steal")
+PERCENT = {"Life Steal", "Damage", "Attack Speed", "Crit Chance", "Dodge", "Speed"}
+
+DATA = json.loads((DATA_FOLDER / "game.json").read_text(encoding="utf-8"))
+CLASSES = {c["name"]: c["bonuses"] for c in DATA["classes"]}
+UPGRADES = {u["stat"]: u["tiers"][1] for u in DATA["upgrades"]}
+WEAPONS = {w["name"]: w for w in DATA["weapons"]}
+ITEMS = {i["name"]: i for i in DATA["items"]}
+ENTRIES = {c["name"]: c for c in DATA["characters"]}
+
+
+def number(text):
+    return float(re.search(r"-?[\d.]+", text)[0])
+
+
+# ---------------------------------------------------------------- weapons
+
+def read_weapon(weapon, tier):
+    """Statistics of a weapon at this tier, or at the closest one."""
+    raw_tiers = {int(t): v["stats"] for t, v in weapon["tiers"].items()}
+    found = min(raw_tiers, key=lambda t: (abs(t - tier), t))
+    raw = raw_tiers[found]
+    kind = "melee" if "attack" in raw else "ranged"
+    if kind == "melee":
+        targets = {"thrust": THRUST_TARGETS, "sweep": CROWD, "both": (THRUST_TARGETS + CROWD) / 2}[raw["attack"]]
+    else:
+        targets = None  # see enemies_hit
+    return {**raw, "name": weapon["name"], "classes": weapon["classes"], "kind": kind, "targets": targets, "tier": found}
+
+
+def pierced(pierce):
+    count, loss = pierce
+    return sum((1 - loss) ** i for i in range(min(CROWD, count + 1)))
+
+
+def enemies_hit(weapon, stats, profile, critical=False):
+    """Enemies of a crowd hit by one attack. A projectile bounces first, then pierces, and loses damage each time."""
+    if weapon["kind"] == "melee":
+        return weapon["targets"]
+    get = lambda stat: int(stats.get(stat, 0))
+    bounces = weapon.get("bounce", [0])[0] + get("Bounce") + critical * weapon.get("critBounce", 0)
+    pierces = (weapon.get("pierce", [0])[0] + get("Pierce") + profile.get("extra", {}).get("pierce", 0)
+               + critical * weapon.get("critPierce", 0))
+    loss = min(1, max(0, weapon.get("pierceLoss", 0.5) - get("Piercing Damage") / 100))
+    share = total = 1
+    for lost in ([weapon.get("bounceLoss", 0.5)] * bounces + [loss] * pierces)[:CROWD - 1]:
+        share *= 1 - lost
+        total += share
+    return total
+
+
+def tween(seconds):
+    """Frames that an animation takes."""
+    return 4 if abs(seconds - 0.05) < 1e-9 else math.floor(seconds * 60) + 2
+
+
+def attack_seconds(weapon, stats, held):
+    """Average time between two attacks of a weapon.
+
+    Attack Speed shortens the animations less than the cooldown, so very fast weapons gain less.
+    Formula: mojimoon, "Detailed Explanation of Brotato's Weapon Cooldown Mechanics".
+    """
+    speed = stats.get("Attack Speed", 0) / 100
+    base = weapon["cooldownFrames"]
+    wait = max(2, math.floor(base / (1 + speed) if speed >= 0 else base * (1 - speed)))
+    recoil = weapon["recoil"] / (1 + max(0, speed))
+    if weapon["kind"] == "ranged":
+        frames = 2 * tween(recoil) - 1
+    else:
+        swing = max(0.01, 0.2 - speed / 10) + 0.15 * reach(weapon, stats) / min(120, max(70, 70 * (1 + speed / 3)))
+        back = 0.2 / (1 + 3 * max(0, speed))
+        thrust, sweep = tween(swing / 2), 2 * tween(swing / 4)
+        frames = tween(recoil) + tween(back) - 1 + {
+            "thrust": thrust, "sweep": sweep, "both": (thrust + sweep) / 2}[weapon["attack"]]
+    held = min(6, held)
+    spread = min(held * wait / 5, 5 * held)
+    delay = (math.floor(max(1, wait - spread)) + 1 + math.ceil(wait + spread)) / 2
+    if "longCooldown" in weapon:
+        shots, factor = weapon["longCooldown"]
+        delay *= 1 + (factor - 1) / shots
+    return (frames + delay) / 60
+
+
+def reach(weapon, stats):
+    """Melee weapons get half of the Range stat. The lowest reach is 25."""
+    return max(25, weapon["range"] + stats.get("Range", 0) * (0.5 if weapon["kind"] == "melee" else 1))
+
+
+def own_stats(weapon, stats, profile):
+    """Stats as this weapon sees them, with the bonus that the character gives to its class or kind."""
+    bonuses = profile.get("class_bonus")
+    if not bonuses:
+        return stats
+    return add(stats, *(bonuses[c] for c in (*weapon["classes"], weapon["kind"]) if c in bonuses))
+
+
+# ---------------------------------------------------------------- stats
+
+def add(stats, *others):
+    out = dict(stats)
+    for other in others:
+        for stat, value in other.items():
+            out[stat] = out.get(stat, 0) + value
+    return out
+
+
+def gain(profile, stat):
+    """Factor that the character applies to everything that changes this stat."""
+    gains = profile.get("gains", {})
+    percent = gains.get(stat, 0) + (gains.get("All Damage", 0) if stat in ALL_DAMAGE else 0)
+    return max(0, 1 + percent / 100)
+
+
+def final(raw, profile):
+    """Stats once the character has changed the gains and converted some stats into others."""
+    stats = {stat: value * gain(profile, stat) for stat, value in raw.items()} if "gains" in profile else raw
+    if rules := profile.get("per"):
+        given = [{stat: amount * int(stats.get(source, 0) / every) * gain(profile, stat)}
+                 for stat, amount, source, every in rules if stats.get(source, 0) > 0]
+        stats = add(stats, *given)
+    return stats
+
+
+def class_counts(loadout, profile):
+    held = sum(copies for _, copies in loadout)
+    counts = {}
+    for weapon, copies in loadout:
+        for name in weapon["classes"]:
+            counts[name] = held if profile.get("shared_classes") else counts.get(name, 0) + copies * profile.get("class_count", 1)
+    return {name: min(6, count) for name, count in counts.items() if count > 1}
+
+
+def class_stats(loadout, profile):
+    """Stats given by the weapon classes: each class counts its weapons, from two to six."""
+    stats = {}
+    for name, count in class_counts(loadout, profile).items():
+        for value, stat in re.findall(r"([+-]?\d+)%? ([A-Z][A-Za-z ]+?)(?=,| [+-]?\d|$)", CLASSES.get(name, {}).get(str(count), "")):
+            stat = ALIASES.get(stat, stat)
+            stats[stat] = stats.get(stat, 0) + int(value)
+    return stats
+
+
+def weapon_count_stats(loadout, profile):
+    """Stats that depend on how many weapons are held, on their tiers and on their variety."""
+    rules = profile.get("weapon_stats", {})
+    held = sum(copies for _, copies in loadout)
+    counts = {"weapon": held, "different": len(loadout), "duplicate": held - len(loadout)}
+    for weapon, copies in loadout:
+        counts[f"tier {weapon['tier']}"] = counts.get(f"tier {weapon['tier']}", 0) + copies
+    return add({}, *({s: v * counts.get(rule, 0) for s, v in gives.items()} for rule, gives in rules.items()))
+
+
+def level(wave, xp):
+    """Level reached at a wave. Usually one level per wave. Level n+1 needs (n+3)² experience."""
+    left = xp * sum((n + 3) ** 2 for n in range(wave))
+    reached = 0
+    while left >= (reached + 3) ** 2:
+        left -= (reached + 3) ** 2
+        reached += 1
+    return reached + left / (reached + 3) ** 2
+
+
+def start_stats(profile, loadout, wave):
+    """Stats at a wave before any upgrade, gains not applied yet."""
+    levels = level(wave, profile["xp"]) if "xp" in profile else wave
+    return add(BASE, {"Max HP": levels, "Level": levels}, profile.get("stats", {}), class_stats(loadout, profile),
+               weapon_count_stats(loadout, profile),
+               {k: v * levels for k, v in profile.get("level", {}).items()},
+               {k: v * (wave - 1) for k, v in profile.get("wave", {}).items()},
+               *({k: v * copies for k, v in weapon.get("gives", {}).items()} for weapon, copies in loadout))
+
+
+def budget(profile, point):
+    levels = level(point["wave"], profile["xp"]) if "xp" in profile else point["wave"]
+    return round(levels * profile.get("level_gain", 1) + point["items"] / profile.get("price", 1))
+
+
+# ---------------------------------------------------------------- score
+
+def scaled(source, stats):
+    return source["damage"] + sum(share * max(0, stats.get(stat, 0)) for stat, share in source["scaling"].items())
+
+
+def weapon_damage(weapon, copies, stats, profile, held):
+    """Damage per second of the copies of one weapon, on one enemy and on a crowd."""
+    stats = own_stats(weapon, stats, profile)
+    get = lambda stat: stats.get(stat, 0)
+    curse = profile.get("curse_scaling", 0) * get("Curse")
+    hit = weapon["damage"] + (copies - 1) * weapon.get("damagePerOtherCopy", 0) + curse + get("Hit")
+    hit += sum(share * get(stat) for stat, share in weapon["scaling"].items())
+    explode = weapon.get("explode", 0)
+    percent = max(0.05, 1 + (get("Damage") + explode * get("Explosion Damage")) / 100)
+    chance = min(1, max(0, weapon["crit"] + get("Crit Chance") / 100))
+    if every := weapon.get("critEvery"):
+        chance = (1 + (every - 1) * chance) / every
+    critical_factor = weapon["critFactor"] + get("Crit Damage") / 100
+    critical = 1 + chance * (critical_factor - 1)
+    times = max(1, get("Times"))
+    if "Elemental Damage" not in weapon["scaling"]:
+        times *= profile.get("burning_bonus", 1)
+    projectiles = weapon["projectiles"]
+    if weapon["kind"] == "ranged":
+        projectiles += profile.get("extra", {}).get("projectiles", 0)
+    share = chance * critical_factor / critical  # of the damage, from critical hits
+    targets = (1 - share) * enemies_hit(weapon, stats, profile) + share * enemies_hit(weapon, stats, profile, True)
+    hits = copies * projectiles * (1 / attack_seconds(weapon, stats, held) + profile.get("extra_attacks", 0))
+    one = max(1, hit * percent) * critical * hits * times
+    crowd = one * (explode * max(CROWD, targets) + (1 - explode) * targets)
+    if shot := weapon.get("onHit"):
+        extra = max(1, scaled(shot, stats) * percent) * hits * shot["count"] * (1 if shot["aimed"] else SCATTER)
+        one += extra
+        crowd += extra * targets * min(CROWD, 1 + shot["bounce"])
+    burn = max(1, scaled(weapon["burn"], stats)) * percent if "burn" in weapon else 0
+    if explode and (puddle := profile.get("explosion_burn")):
+        burn = max(burn, scaled(puddle, stats) * percent)
+    return SimpleNamespace(one=one, crowd=crowd, burn=burn, hits=hits)
+
+
+def spawn_damage(source, stats, structure):
+    """Damage per second of a turret, a mine, a pet or an effect of the character."""
+    get = lambda stat: stats.get(stat, 0)
+    bonus = get("Explosion Damage") if source.get("area") else 0
+    rate, crit = source["perSecond"], 1
+    if structure:
+        rate *= max(0.1, 1 + get("Structure Speed") / 100)
+    else:
+        bonus += get("Damage")
+        crit += 0.5 * min(1, max(0, get("Crit Chance") / 100))
+    hit = max(1, scaled(source, stats) * max(0.05, 1 + bonus / 100)) * crit
+    if source.get("scattered"):
+        rate *= SCATTER
+    targets = CROWD if source.get("area") else pierced(source.get("pierce") or (0, 0))
+    burn = max(1, scaled(source["burn"], stats)) if "burn" in source else 0
+    return hit * rate + burn, hit * rate * targets + burn * CROWD
+
+
+def pet_source(item):
+    """A pet of Beast Master, whose damage also grows with the four damage stats."""
+    grown = {stat: item["pet"]["scaling"].get(stat, 0) + PET_SHARE for stat in (*ALL_DAMAGE[1:], "Engineering")}
+    return {**item["pet"], "scaling": {**item["pet"]["scaling"], **grown}}
+
+
+def builder_turret(loadout, stats):
+    """The turret of Builder copies the best ranged weapon, and gains projectiles with its range."""
+    guns = [w for w, _ in loadout if w["kind"] == "ranged"]
+    if not guns:
+        return {"damage": 10, "scaling": {"Engineering": 0.8}, "perSecond": 60 / 32}
+    gun = max(guns, key=lambda w: w["damage"] * w["projectiles"] / w["cooldownFrames"])
+    more = sum(stats.get("Structure Speed", 0) >= step for step in (30, 150, 300))
+    return {"damage": gun["damage"], "scaling": {"Engineering": 0.8}, "area": "explode" in gun,
+            "perSecond": (gun["projectiles"] + more) * 60 / (gun["cooldownFrames"] + 12), "pierce": gun.get("pierce")}
+
+
+def damage(loadout, stats, profile, placed=()):
+    """Damage per second of everything: on one enemy, then on a crowd."""
+    if rule := profile.get("half_wave"):
+        source, target, amount = rule
+        moved = {**stats, source: 0, target: stats.get(target, 0) + amount * max(0, stats.get(source, 0))}
+        halves = [damage(loadout, s, {**profile, "half_wave": None}, placed) for s in (stats, moved)]
+        return (*((a + b) / 2 for a, b in zip(halves[0][:2], halves[1][:2])), halves[0][2])
+    held = sum(copies for _, copies in loadout)
+    parts = [weapon_damage(weapon, copies, stats, profile, held) for weapon, copies in loadout]
+    burn = max((p.burn for p in parts), default=0)  # burns do not stack: the strongest one counts, one tick per second
+    if "Scared Sausage" in profile.get("items", ()):
+        burn = max(burn, (1 + max(0, stats.get("Elemental Damage", 0))) * max(0.05, 1 + stats.get("Damage", 0) / 100))
+    one, crowd = sum(p.one for p in parts) + burn, sum(p.crowd for p in parts) + burn * CROWD
+    sources = [(s, copies) for weapon, copies in loadout if (s := weapon.get("spawn"))]
+    sources += [(ITEMS[name]["spawn"], 1) for name in profile.get("items", ()) if "spawn" in ITEMS.get(name, {})]
+    sources += [(s, 1) for s in placed]
+    if profile.get("builder_turret"):
+        sources.append((builder_turret(loadout, stats), 1))
+    for source, copies in sources:
+        single, group = spawn_damage(source, stats, True)
+        one, crowd = one + single * copies, crowd + group * copies
+    pets = [pet_source(ITEMS[name]) for name in stats if "pet" in ITEMS.get(name, {})]
+    for source in [*profile.get("spawns", ()), *pets]:
+        single, group = spawn_damage(source, stats, False)
+        one, crowd = one + single, crowd + group
+    if profile.get("heal_damage"):
+        hurt = healing(loadout, stats, parts) * (1 + max(0, stats.get("Max HP", 0))) * max(0.05, 1 + stats.get("Damage", 0) / 100)
+        one, crowd = one + hurt, crowd + hurt
+    return one, crowd, parts
+
+
+def healing(loadout, stats, parts):
+    """Health recovered per second."""
+    get = lambda stat: stats.get(stat, 0)
+    regeneration = get("HP Regeneration") / 11.25 + 1 / 9 if get("HP Regeneration") > 0 else 0
+    stolen = min(10, sum(part.hits * max(0, min(100, 100 * weapon["lifeSteal"] + get("Life Steal"))) / 100
+                         for (weapon, _), part in zip(loadout, parts)))
+    return regeneration + stolen
+
+
+def health(loadout, stats, parts, profile):
+    """Effective health: health and healing over a fight, through armor and dodge."""
+    get = lambda stat: stats.get(stat, 0)
+    rule = profile.get("health")
+    armor = get("Armor")
+    taken = 1 / (1 + armor / 15) if armor >= 0 else (15 - 2 * armor) / (15 - armor)
+    dodge = min(cap(profile, "Dodge"), max(0, get("Dodge"))) / 100
+    if rule == "one hit":
+        return 10 / (1 - dodge)
+    if rule == "materials":
+        return 10 / taken / (1 - dodge)
+    steal = [(w, SimpleNamespace(hits=p.hits)) for (w, _), p in zip(loadout, parts)]
+    healed = 0 if rule == "no healing" else healing([(w, 1) for w, _ in steal], add(stats, *(
+        {"Life Steal": profile["class_bonus"][c].get("Life Steal", 0)} for c in {c for w, _ in loadout for c in w["classes"]}
+        if c in profile.get("class_bonus", {}))), parts)
+    lost = rule if isinstance(rule, int) else 0
+    return max(1, max(1, get("Max HP")) + (healed - lost) * FIGHT_SECONDS) / taken / (1 - dodge)
+
+
+def cap(profile, stat):
+    return profile.get("caps", {}).get(stat, CAPS.get(stat))
+
+
+def score(loadout, raw, profile, placed=()):
+    """Damage and survival count equally. So do both damage cases, unless the character changes the crowds."""
+    stats = final(raw, profile)
+    single, crowd, parts = damage(loadout, stats, profile, placed)
+    life = math.log(health(loadout, stats, parts, profile))
+    if profile.get("health") == "peaceful":
+        return life
+    weight = profile.get("crowd", 0.5)
+    return (1 - weight) * math.log(single) + weight * math.log(crowd) + life
+
+
+def in_reach(loadout, raw, profile):
+    stats = final(raw, profile)
+    return all(reach(w, own_stats(w, stats, profile)) >= MIN_REACH[w["kind"]] for w, _ in loadout)
+
+
+# ---------------------------------------------------------------- builds
+
+def loadout_at(copies, profile, point):
+    """The weapons held at a checkpoint, with the tier that the character allows."""
+    low, high = profile.get("tiers", (1, 4))
+    tier = min(high, max(low, point["tier"]))
+    slots, total = profile.get("weapons", 6), sum(n for _, n in copies)
+    if isinstance(slots, tuple):
+        slots = slots[CHECKPOINTS.index(point)]
+        copies = [(w, max(1, round(n * slots / total))) for w, n in copies]
+    return [(read_weapon(weapon, tier), n) for weapon, n in copies]
+
+
+def special_items(copies, character):
+    """Items that change how the build works, and what they give: {name: stats}. One copy of each can be bought."""
+    profile, entry = CHARACTERS[character], ENTRIES[character]
+    if profile.get("pets"):
+        names = [i["name"] for i in DATA["items"] if "pet" in i and i["set"] in ("base", entry["set"])
+                 and i["name"] != "Ratzilla"]
+    elif any(read_weapon(w, 4)["kind"] == "ranged" for w, _ in copies):
+        names = SPECIAL_ITEMS
+    else:
+        return {}
+    return {n: item_stats(ITEMS[n], profile)[0] for n in names
+            if n not in entry["banned"]["items"] and not set(ITEMS[n]["tags"]) & set(entry["banned"]["groups"])}
+
+
+def evaluate(copies, character, without=()):
+    """Play the three phases with these weapons: [(weapon, copies), ...].
+
+    Each time, the most useful tier II upgrade is added. From the second phase, a special item can replace
+    several upgrades. Upgrades and items carry over to the next phase.
+    """
+    profile, never = CHARACTERS[character], ENTRIES[character]["banned"]["upgrades"]
+    upgrades = {s: v for s, v in UPGRADES.items() if gain(profile, s) and s not in {*never, *without, *profile.get("useless", ())}}
+    bought, runs, last, special, offered = {}, [], 0, {}, special_items(copies, character)
+    for point in CHECKPOINTS:
+        loadout = loadout_at(copies, profile, point)
+        before = dict(bought)
+        stats = add(start_stats(profile, loadout, point["wave"]), {s: n * upgrades[s] for s, n in bought.items()}, *special.values())
+        left = budget(profile, point) - sum(bought.values()) - SPECIAL_COST * len(special)
+        while left > 0:
+            if "Range" in upgrades and not in_reach(loadout, stats, profile) and profile.get("health") != "peaceful":
+                best = "Range"
+            else:
+                now = score(loadout, stats, profile)
+                gains = {s: score(loadout, add(stats, {s: v}), profile) - now for s, v in upgrades.items()}
+                # An effect such as "1 for every 3" can need two upgrades to show.
+                best = max(gains, key=gains.get)
+                last = gains[best]
+                if runs and left >= SPECIAL_COST and (waiting := [n for n in offered if n not in special]):
+                    worth = {n: (score(loadout, add(stats, offered[n]), profile) - now) / SPECIAL_COST for n in waiting}
+                    if worth[name := max(worth, key=worth.get)] > last:
+                        special[name], left = offered[name], left - SPECIAL_COST
+                        stats = add(stats, offered[name])
+                        continue
+            left -= 1
+            stats = add(stats, {best: upgrades[best]})
+            bought[best] = bought.get(best, 0) + 1
+        added = {s: n - before.get(s, 0) for s, n in bought.items() if n > before.get(s, 0)}
+        runs.append({"loadout": loadout, "raw": stats, "stats": final(stats, profile), "bought": dict(bought), "special": dict(special),
+                     "added": added, "gain": last, "score": score(loadout, stats, profile)})
+    return {"copies": copies, "runs": runs, "score": sum(r["score"] for r in runs) / len(runs)}
+
+
+def usable(weapon, profile, own_set):
+    """Can the character hold this weapon from the first waves, without another expansion?"""
+    low, high = profile.get("tiers", (1, 4))
+    first = min(int(t) for t in weapon["tiers"])
+    return (weapon["set"] in ("base", own_set) and first <= max(1, low)
+            and profile.get("kind") in (None, read_weapon(weapon, 1)["kind"]))
+
+
+def allowed(weapon, other, own_set):
+    """A weapon can join or replace another one: same kind, a shared class, no extra expansion."""
+    kinds = [read_weapon(w, 4)["kind"] for w in (weapon, other)]
+    return (other["name"] != weapon["name"] and other["set"] in ("base", own_set, weapon["set"])
+            and kinds[0] == kinds[1] and set(other["classes"]) & set(weapon["classes"]))
+
+
+def same_weapons(character):
+    """Copies of one starting weapon, and the mixes with a second weapon that score clearly higher."""
+    profile, entry = CHARACTERS[character], ENTRIES[character]
+    slots = profile.get("weapons", 6)
+    slots = max(slots) if isinstance(slots, tuple) else slots
+    starts = [WEAPONS[n] for n in entry["startingWeapons"]]
+    if mate := profile.get("companion"):
+        return [evaluate([(w, slots - 1), (WEAPONS[mate], 1)] if w["name"] != mate else [(w, slots)], character) for w in starts]
+    alone = {w["name"]: evaluate([(w, slots)], character) for w in starts}
+    out = list(alone.values())
+    if slots == 1:
+        return out
+    low = profile.get("tiers", (1, 4))[0]
+    # With fewer than three starting weapons outside the other expansions, every mix is a candidate.
+    least = MIX_GAIN if sum(w["set"] in ("base", entry["set"]) for w in starts) >= 3 else -math.inf
+    for weapon in sorted(starts, key=lambda w: -alone[w["name"]]["score"])[:MIX_STARTS]:
+        for other in DATA["weapons"]:
+            if min(int(t) for t in other["tiers"]) > low or not allowed(weapon, other, entry["set"]):
+                continue
+            for n in sorted({slots - 1, round(slots * 2 / 3), slots // 2}):
+                mix = evaluate([(weapon, n), (other, slots - n)], character)
+                if mix["score"] > alone[weapon["name"]]["score"] + least:
+                    out.append(mix)
+    return out
+
+
+def halves(character):
+    """Three copies of a melee weapon and three of a ranged weapon. One of them is the starting weapon."""
+    entry = ENTRIES[character]
+    kinds = {"melee": [], "ranged": []}
+    for name in entry["startingWeapons"]:
+        kinds[read_weapon(WEAPONS[name], 1)["kind"]].append(WEAPONS[name])
+    return [evaluate([(a, 3), (b, 3)], character) for a in kinds["melee"] for b in kinds["ranged"]]
+
+
+def different_weapons(character, own_only=False):
+    """Three groups of six different weapons. A group starts from a starting weapon and adds the best partner each time."""
+    profile, entry = CHARACTERS[character], ENTRIES[character]
+    pool = [w for w in DATA["weapons"] if usable(w, profile, entry["set"])]
+    builds, used = [], set()
+    for _ in range(3):
+        groups = []
+        for name in entry["startingWeapons"]:
+            if name in used or (own_only and WEAPONS[name]["set"] not in ("base", entry["set"])):
+                continue
+            raw = {s: n * UPGRADES[s] for s, n in evaluate([(WEAPONS[name], 6)], character)["runs"][-1]["bought"].items()}
+            group = [WEAPONS[name]]
+            while len(group) < 6:
+                tries = []
+                for other in pool:
+                    if other in group or other["name"] in used:
+                        continue
+                    loadout = [(read_weapon(w, 4), 1) for w in (*group, other)]
+                    stats = add(start_stats(profile, loadout, 20), raw)
+                    tries.append((score(loadout, stats, profile), other["name"]))
+                group.append(WEAPONS[max(tries)[1]])
+            groups.append(evaluate([(w, 1) for w in group], character))
+        best = max(groups, key=lambda b: b["score"])
+        builds.append(best)
+        used |= {w["name"] for w, _ in best["copies"]}
+    return builds
+
+
+def shop_weapons(character):
+    """The six best weapons to look for with each damage stat, when every shop replaces the weapons."""
+    profile, entry = CHARACTERS[character], ENTRIES[character]
+    pool = [w for w in DATA["weapons"] if w["set"] in ("base", entry["set"])]
+    builds = []
+    for stat in ALL_DAMAGE[1:]:
+        alone = [evaluate([(w, 6)], character) for w in pool if stat in read_weapon(w, 4)["scaling"]]
+        best = sorted(alone, key=lambda b: -b["score"])[:6]
+        builds.append({**evaluate([(b["copies"][0][0], 1) for b in best], character), "focus": stat})
+    return builds
+
+
+def without_weapons(character):
+    """Characters without weapons: each build protects itself with other stats."""
+    builds, without = [], []
+    for _ in range(3):
+        build = evaluate([], character, tuple(without))
+        bought = build["runs"][-1]["bought"]
+        guard = max((s for s in bought if s in DEFENSE), key=bought.get)
+        builds.append({**build, "focus": guard})
+        without.append(guard)
+    return builds
+
+
+def strength(build, best):
+    """Damage multiplied by survival, in percent of the best build."""
+    return round(100 * math.exp(build["score"] - best["score"]))
+
+
+def choose(builds, mate=None, count=3):
+    """The best builds, from the strongest to the weakest, each with weapons that the others do not use.
+
+    When the last one is clearly weaker, it may share one weapon with one other build.
+    The weapon that the character receives at the start (mate) does not count.
+    """
+    ranked = sorted(builds, key=lambda b: -b["score"])
+    names = lambda build: {w["name"] for w, _ in build["copies"]} - {mate}
+    chosen, used = [], set()
+    for build in ranked:
+        if len(chosen) < count and not names(build) & used:
+            chosen.append(build)
+            used |= names(build)
+    if len(chosen) == count and strength(chosen[-1], chosen[0]) >= WEAK_THIRD:
+        return chosen
+    others = chosen[:count - 1]
+    mains = {b["copies"][0][0]["name"] for b in others}
+    for build in ranked:
+        shared = [len(names(build) & names(b)) for b in others]
+        if build in others or build["copies"][0][0]["name"] in mains or sum(shared) > 1:
+            continue
+        if len(chosen) < count or build["score"] > chosen[-1]["score"] + MIX_GAIN:
+            return sorted([*others, {**build, "shares": sum(shared) == 1}], key=lambda b: -b["score"])
+        break
+    if len(chosen) < count:  # too few weapons for three separate builds
+        rest = [b for b in ranked if all(names(b) != names(c) for c in chosen)][:count - len(chosen)]
+        return sorted(chosen + [{**b, "shares": True} for b in rest], key=lambda b: -b["score"])
+    return chosen
+
+
+# ---------------------------------------------------------------- items
+
+WEAPON_LIMITS = {
+    "Boomerang": "The Boomerang throws at its normal attack rate and hits one enemy per throw. Piercing makes it stronger against groups. The hits on the way back are not counted.",
+    "Flail": "The attack rate of the Flail is an estimate, because its animation differs from the other weapons.",
+    "Whip": "The attack rate of the Whip is an estimate, because its animation differs from the other weapons."}
+
+EFFECT = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+)$")
+
+
+def item_stats(item, profile):
+    """What an item gives: stats, then turrets, traps or mines. None when an effect is outside the method."""
+    known, placed = {}, []
+    if profile.get("pets") and "pet" in item:
+        return {item["name"]: 1}, placed
+    for effect in item["effects"]:
+        found = EFFECT.match(effect)
+        if pierce := re.match(r"Projectiles pierce through (\d+) additional", effect):
+            known["Pierce"] = int(pierce[1])
+            continue
+        if bounce := re.match(r"Your projectiles gain \+(\d+) bounce", effect):
+            known["Bounce"] = int(bounce[1])
+            continue
+        if part := re.match(r"([+-]\d+)% Piercing Damage", effect):
+            known["Piercing Damage"] = int(part[1])
+            continue
+        if found and found[2] == "Knockback":  # pushes enemies away, without a figure to compare
+            continue
+        if not found and "spawn" in item and "pawns" in effect:
+            placed.append(item["spawn"])
+            continue
+        if not found or found[2] not in UPGRADES:
+            return None
+        known[found[2]] = known.get(found[2], 0) + int(found[1])
+    return known, placed
+
+
+def item_value(item, build, profile):
+    """Gain of an item at the last checkpoint, or None when an effect is outside the method."""
+    given = item_stats(item, profile)
+    if given is None:
+        return None
+    known, others, run = {}, 0, build["runs"][-1]
+    for stat, value in given[0].items():
+        if stat in OTHER_STATS and not any(stat == rule[2] for rule in profile.get("per", ())):
+            others += OTHER_STAT_WEIGHT * run["gain"] * value * gain(profile, stat) / UPGRADES[stat]
+        elif stat == "Range" and not any(stat == rule[2] for rule in profile.get("per", ())):
+            weight = 1 if "Range" in run["bought"] else OTHER_STAT_WEIGHT
+            others += weight * run["gain"] * value * gain(profile, stat) / UPGRADES[stat]
+        else:
+            known[stat] = value
+    return score(run["loadout"], add(run["raw"], known), profile, given[1]) - run["score"] + others
+
+
+def pick_items(build, character):
+    entry, profile = ENTRIES[character], CHARACTERS[character]
+    banned, own_set, wanted = entry["banned"], entry["set"], profile.get("wanted_tag")
+    core, good, avoid, favored, special = [], [], [], [], list(build["runs"][-1]["special"])
+    for item_set, n_core, n_good, n_avoid in (("base", 5, 4, 3), (own_set, 2, 2, 0)):
+        if item_set == "base" and core:
+            continue
+        rated = []
+        for item in DATA["items"]:
+            if (item["set"] != item_set or number(item["price"]) == 0 or item["name"] in banned["items"] + special
+                    or set(item["tags"]) & set(banned["groups"]) or (profile.get("builder_turret") and "spawn" in item)):
+                continue
+            value = item_value(item, build, profile)
+            if any(f"+{n}" in e and stat in e for stat in profile.get("useless", ()) for n in range(1, 10) for e in item["effects"][:1]):
+                continue
+            if value is not None:
+                rated.append((value, number(item["price"]), item["name"]))
+                if value > 0 and set(entry["tags"]) & set(item["tags"]):
+                    favored.append((value / number(item["price"]), item["name"]))
+        useful = [r for r in rated if r[0] > 1e-6]
+        first = sorted(useful, key=lambda r: -r[0] / r[1])[:n_core]
+        core += [r[2] for r in first]
+        good += [r[2] for r in sorted((r for r in useful if r not in first), key=lambda r: -r[0])[:n_good]]
+        avoid += [r[2] for r in sorted(rated)[:n_avoid] if r[0] < 0]
+    if wanted:
+        pets = [i for i in DATA["items"] if wanted in i["tags"] and i["set"] in ("base", own_set) and number(i["price"])
+                and i["name"] not in banned["items"]]
+        core = [i["name"] for i in sorted(pets, key=lambda i: number(i["price"]))][:6] + core[:3]
+    core = list(dict.fromkeys(special + core))
+    good = [name for name in dict.fromkeys(good) if name not in core]
+    return {"core": core, "good": good,
+            "favored": [n for _, n in sorted(favored, reverse=True) if n not in core + good][:4]}, avoid
+
+
+# ---------------------------------------------------------------- texts
+
+PLURALS = {"Scissors": "Scissors", "Knife": "Knives", "Sharp Tooth": "Sharp Teeth"}
+
+
+def plural(name):
+    if name in PLURALS:
+        return PLURALS[name]
+    if re.search("(s|sh|ch|x)$", name):
+        return name + "es"
+    return name[:-1] + "ves" if name.endswith("lf") else name + "s"
+
+
+def join(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+COUNTS = {1: "One", 6: "Six", 8: "Eight", 12: "Twelve", 16: "Sixteen"}
+
+
+def build_name(build, profile):
+    names = [w["name"] for w, _ in build["copies"]]
+    if "focus" in build:
+        bought = build["runs"][-1]["bought"]
+        attack = max((s for s in bought if s not in DEFENSE), key=bought.get)
+        return f"{build['focus']} upgrades" if names else f"{attack} and {build['focus']}"
+    if len(names) > 2:
+        return f"{names[0]} and five others"
+    held = sum(n for _, n in build["copies"])
+    if len(names) == 2:
+        return join([plural(n) if count > 1 else n for n, (_, count) in zip(names, build["copies"])])
+    return names[0] if held == 1 else f"{COUNTS[held]} {plural(names[0])}"
+
+
+def late_weapon(build, character):
+    """A weapon found late that beats the ones held, with the upgrades already bought."""
+    profile, entry, late = CHARACTERS[character], ENTRIES[character], build["runs"][-1]
+    if profile.get("loadout") or profile.get("companion") or not build["copies"] or isinstance(profile.get("weapons"), tuple):
+        return []
+    held, slots = {w["name"] for w, _ in build["copies"]}, sum(n for _, n in build["copies"])
+    high, found = profile.get("tiers", (1, 4))[1], []
+    for other in DATA["weapons"]:
+        if (other["name"] in held or other["name"] in entry["startingWeapons"] or min(map(int, other["tiers"])) > high
+                or not allowed(build["copies"][0][0], other, entry["set"])):
+            continue
+        swapped = [(read_weapon(other, high), slots)]
+        stats = add(start_stats(profile, swapped, 20), {s: n * UPGRADES[s] for s, n in late["bought"].items()},
+                    *late["special"].values())
+        if in_reach(swapped, stats, profile) and (value := score(swapped, stats, profile)) > late["score"]:
+            found.append((value, other["name"]))
+    return [max(found)[1]] if found else []
+
+
+def steps(build, character, later, phase):
+    """What to do in each of the three phases."""
+    profile, entry = CHARACTERS[character], ENTRIES[character]
+    weapons, mode = build["copies"], profile.get("loadout")
+    slots = profile.get("weapons", 6)
+    low, high = profile.get("tiers", (1, 4))
+    harvest = gain(profile, "Harvesting") > 0 and "Harvesting" not in entry["banned"]["upgrades"]
+    fresh = phase[0][:2]
+    main = weapons[0][0]["name"] if weapons else ""
+    if "Choose 1 additional starting weapon" in entry["effects"] and weapons:
+        partner = weapons[1][0]["name"] if len(weapons) > 1 and weapons[1][0]["name"] in entry["startingWeapons"] else ""
+        main = f"{main} and {partner}" if partner else f"two {plural(main)}"
+    if not weapons:
+        first = ["This character holds no weapon: spend materials on items from the first shop."]
+    elif mode == "shop":
+        first = [f"Start with {entry['startingWeapons'][0]}, then buy the best {build['focus']} weapons of each shop."]
+    elif slots == 1:
+        first = [f"Start with {main} and merge it into higher tiers as soon as possible."]
+    elif mode == "different":
+        first = [f"Start with {main} and buy a different weapon each time, until you hold six."]
+    elif character == "Survivor":
+        first = [f"Start with {main}. The shop sells no weapon: open crates to find more."]
+    elif isinstance(slots, tuple):
+        first = [f"Start with {main} and buy a weapon each time you get a slot."]
+    else:
+        first = [f"Start with {main} and buy weapons first, until you hold {COUNTS[sum(n for _, n in weapons)].lower()}."]
+    if profile.get("level_gain") == 0:
+        first.append(f"Look for items with {join(fresh)}{' and Harvesting' if harvest else ''}.")
+    else:
+        first.append(f"Take Harvesting early, then {join(fresh)}." if harvest else f"Take {join(fresh)}.")
+    second = [f"Add {join(phase[1][:4])}."] if phase[1] else []
+    if special := list(build["runs"][-1]["special"]):
+        second.append(f"Buy {join(special)} when the shop offers {'it' if len(special) == 1 else 'them'}.")
+    if shared := build.get("shared"):
+        second.insert(0, f"With any weapon, take {join(shared)}.")
+    if weapons and mode != "shop" and slots != 1:
+        second.append("Merge copies into tier II, the highest tier here, but keep every slot filled." if high == 2
+                      else "Replace a weapon only with a higher tier of the same one or a better different one." if mode == "different"
+                      else "Merge copies into higher tiers, but keep every slot filled.")
+    second.append("Be ready from wave 11: elites or hordes appear in three waves between 11 and 18.")
+    third = [f"Add {join(phase[2][:4])}."] if phase[2] else []
+    if later:
+        third.append(f"Replace {'it' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])} when the shop offers {'one' if slots == 1 else 'them'}.")
+    third.append(("Stop buying Harvesting. " if harvest else "") + "Two bosses appear on wave 20.")
+    if "tip" in profile:
+        second.append(profile["tip"])
+    return first, second, third
+
+
+def worth_showing(builds):
+    """The builds, without the third one when it is too weak. The second one always stays."""
+    return [b for i, b in enumerate(builds) if i < 2 or strength(b, builds[0]) >= WEAK_THIRD]
+
+
+def phase_strength(build, builds):
+    """Strength at waves 5, 14 and 20, in percent of the strongest of these builds at the same wave."""
+    scores = [[run["score"] for run in b["runs"]] for b in builds]
+    return [round(100 * math.exp(run["score"] - max(at))) for run, at in zip(build["runs"], zip(*scores))]
+
+
+def describe(build, character, builds):
+    entry, profile = ENTRIES[character], CHARACTERS[character]
+    early, middle, late = build["runs"]
+    loadout, weapons = late["loadout"], build["copies"]
+    order = sorted(late["bought"], key=lambda s: (-late["bought"][s], -early["bought"].get(s, 0)))
+    offense = [s for s in order if s not in DEFENSE and s != "Range"]
+    defense = [s for s in order if s in DEFENSE]
+    phase = [sorted(run["added"], key=lambda s: -run["added"][s]) for run in build["runs"]]
+    items, avoid = pick_items(build, character)
+    later = late_weapon(build, character)
+
+    single, crowd, _ = damage(loadout, late["stats"], profile)
+    sources = [s for w, _ in loadout for s in (w, w.get("burn"), w.get("spawn"), w.get("onHit")) if s] + profile.get("spawns", [])
+    sources += [s["burn"] for s in sources if "burn" in s and "classes" not in s]
+    used = {stat for s in sources for stat in s["scaling"]} | {rule[2] for rule in profile.get("per", ())} | set(order)
+    if {"Scared Sausage"} & set(profile.get("items", ())) or "explosion_burn" in profile:
+        used.add("Elemental Damage")
+    if profile.get("builder_turret") or "Turret" in profile.get("items", ()) or profile.get("half_wave"):
+        used.add("Engineering")
+    unused = [s for s in ("Melee Damage", "Ranged Damage", "Elemental Damage", "Engineering") if s not in used]
+    unused += [s for s in UPGRADES if (s in profile.get("useless", ()) or gain(profile, s) == 0 or s in entry["banned"]["upgrades"]) and s not in unused]
+    peaceful = profile.get("health") == "peaceful"
+    if peaceful:
+        unused += [s for s in ("Damage", "Attack Speed", "Crit Chance") if s not in unused + order]
+    targets = {}
+    for stat in order:
+        if stat == "Range":  # the reach of the weapon, among the figures, says more
+            continue
+        value, most = round(late["stats"][stat]), cap(profile, stat)
+        reached = most is not None and value >= most
+        targets[stat] = f"{most if reached else value}{'%' if stat in PERCENT else ''}{' (cap)' if reached else ''}"
+    first, second, third = steps(build, character, later, phase)
+
+    held, tier = sum(n for _, n in loadout), max((w["tier"] for w, _ in loadout), default=0)
+    subject = (f"{COUNTS[held]} tier {'I' * tier if tier < 4 else 'IV'} weapon{'s reach' if held > 1 else ' reaches'}" if held
+               else "The character reaches")
+    figures = [] if peaceful else [f"{subject} about {round(single, -1):,.0f} damage per second on one enemy "
+                                   f"and {round(crowd, -1):,.0f} on a group of {CROWD}."]
+    if loadout:
+        figures.append(f"Weapon reach at wave 20: {min(reach(w, own_stats(w, late['stats'], profile)) for w, _ in loadout):.0f}.")
+    if harvesting := sum(w.get("gives", {}).get("Harvesting", 0) * n for w, n in loadout):
+        figures.append(f"The weapons give +{harvesting:.0f} Harvesting, which the damage figures leave out.")
+    if "Life Steal" in order:
+        figures.append("Life Steal heals 10 HP per second at most.")
+    if build.get("shares"):
+        figures.append("This build shares a weapon with another one, because the other choices are clearly weaker.")
+    if "limit" in profile:
+        figures.append(profile["limit"])
+    figures += [WEAPON_LIMITS[w["name"]] for w, _ in weapons if w["name"] in WEAPON_LIMITS]
+
+    names = [plural(w["name"]) if n > 1 else w["name"] for w, n in weapons]
+    means = join(offense[:3]) if offense else ""
+    what = (join(names) if len(names) in (1, 2) else "Six different weapons" if names else "No weapon")
+    counts = class_counts(weapons and [({"classes": w["classes"]}, n) for w, n in weapons], profile)
+    start = entry["startingWeapons"][0] if profile.get("loadout") == "shop" else weapons[0][0]["name"] if weapons else ""
+    return {"name": build_name(build, profile), "mode": "danger-5", "strength": strength(build, builds[0]),
+            "requires": sorted({w["set"] for w, _ in weapons} - {"base", entry["set"]}),
+            "summary": f"{what}{(' with ' if names else ': ') + means if means else ''}{', protected by ' + join(defense[:2]) if defense else ''}.",
+            "start": start,
+            "weapons": [{"name": w["name"], "count": n} for w, n in weapons],
+            "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
+            "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
+            "avoidStats": unused, "avoidItems": avoid,
+            "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": todo}
+                       for point, percent, (waves, goal, todo) in zip(CHECKPOINTS, phase_strength(build, builds), (
+                           ("1 to 5", "Weapons and economy" if weapons else "Economy", first),
+                           ("6 to 14", "Growth and defense", second), ("15 to 20", "Survival", third)))],
+            "why": figures}
+
+
+def compute(character):
+    profile, own_set = CHARACTERS[character], ENTRIES[character]["set"]
+    if profile.get("weapons") == 0:
+        chosen = sorted(without_weapons(character), key=lambda b: -b["score"])
+        own = chosen
+    elif profile.get("loadout") == "shop":
+        chosen = own = sorted(shop_weapons(character), key=lambda b: -b["score"])
+        bought = [b["runs"][-1]["bought"] for b in worth_showing(chosen)]
+        for build in chosen:  # the upgrades that stay useful whatever the shop sells
+            build["shared"] = [s for s in sorted(bought[0], key=lambda s: -bought[0][s]) if all(s in b for b in bought)][:4]
+    elif profile.get("loadout") == "different":
+        chosen, own = (sorted(different_weapons(character, only), key=lambda b: -b["score"]) for only in (False, True))
+    else:
+        builds = halves(character) if profile.get("loadout") == "halves" else same_weapons(character)
+        # The choice is made again for a reader who leaves an expansion out.
+        chosen = choose(builds, profile.get("companion"))
+        own = choose([b for b in builds if {w["set"] for w, _ in b["copies"]} <= {"base", own_set}], profile.get("companion"))
+    chosen, own = worth_showing(chosen), worth_showing(own)
+    note = " ".join(profile[part] for part in ("rule", "tip") if part in profile)
+    result = {"character": character, "note": note, "builds": [describe(b, character, chosen) for b in chosen]}
+    if [b["copies"] for b in own] != [b["copies"] for b in chosen]:
+        result["withoutExpansions"] = [describe(b, character, own) for b in own]
+    return result
+
+
+def main():
+    names = sys.argv[1:] or list(CHARACTERS)
+    done = {}
+    if sys.argv[1:]:
+        done = {c["character"]: c for c in json.loads((DATA_FOLDER / "builds.json").read_text(encoding="utf-8"))["characters"]}
+    with Pool() as pool:
+        for result in pool.imap(compute, names):
+            done[result["character"]] = result
+            print(result["character"], [(b["name"], b["strength"]) for b in result["builds"]], flush=True)
+    result = {"meta": {"gameVersion": DATA["statistics"]["gameVersion"], "generated": date.today().isoformat(),
+                       "expansions": sorted({c["set"] for c in DATA["characters"]} - {"base"}),
+                       "thresholds": {"thirdBuild": WEAK_THIRD, "strong": STRONG, "average": AVERAGE}},
+              "notice": "Worked out from the game statistics. Not tested in the game.",
+              "strength": "Strength multiplies the estimated damage by the estimated survival.",
+              "characters": [done[c["name"]] for c in DATA["characters"] if c["name"] in done]}
+    (DATA_FOLDER / "builds.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

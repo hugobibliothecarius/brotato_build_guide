@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brotato Build Guide: two or three Danger 5 builds for each character, with weapons, upgrades, stats and items.">
+<title>Brotato Build Guide</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <p id="message" role="status">Loading the builds…</p>
+
+  <section id="list-screen" aria-labelledby="title" hidden>
+    <div class="top">
+      <h1 id="title">Brotato Builds</h1>
+      <div class="chips" role="group" aria-label="Expansions included">
+        <button type="button" class="chip" id="abyssal-terrors" title="Abyssal Terrors" aria-label="Abyssal Terrors"><span>Abyssal</span></button>
+        <button type="button" class="chip" id="primal-dread" title="Primal Dread" aria-label="Primal Dread"><span>Primal</span></button>
+      </div>
+    </div>
+    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false"></div>
+    <p class="visually-hidden" id="found" role="status"></p>
+    <p class="muted" id="none" hidden>No character has this name in the chosen expansions.</p>
+    <ul class="characters" id="characters" aria-label="Characters"></ul>
+  </section>
+
+  <section id="character-screen" aria-labelledby="name" hidden>
+    <div class="identity">
+      <a class="back" href="#" aria-label="All characters">←</a>
+      <span id="portrait" style="display: contents"></span>
+      <div><h1 id="name" tabindex="-1"></h1><ul class="labels" id="labels" aria-label="Main effects"></ul></div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Danger 5 builds"></div>
+    <div id="build" role="tabpanel" aria-labelledby="tab-0">
+      <div class="block"><h3 id="weapons-title">Weapons</h3>
+        <ul class="weapons" id="weapons" aria-labelledby="weapons-title"></ul>
+        <div class="weapon-notes" id="weapon-notes"></div></div>
+      <div class="block"><h3 id="stats-title">Stats to raise</h3><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
+      <div class="block"><h3 id="core-title"><span class="star" aria-hidden="true">★</span> Key items in the shop</h3><ul class="key-items" id="core" aria-labelledby="core-title"></ul></div>
+      <div class="block"><h3 id="phases-title">Strength by wave</h3>
+        <ul class="phases" id="phases" aria-labelledby="phases-title"></ul>
+        <p class="muted small" style="margin-top: 6px">Compared with the best build of this character at the same wave. In theory: not tested in the game.</p>
+        <p class="note" id="note"></p></div>
+      <details id="details">
+        <summary>Details</summary>
+        <div class="details-body">
+          <div><h3 id="build-name"></h3><p id="summary"></p></div>
+          <div><h3 id="plan-title">Plan, by waves</h3><ol class="plan" id="plan" aria-labelledby="plan-title"></ol></div>
+          <div><h3 id="upgrades-title">All upgrades, with their value by tier</h3><ol id="upgrades" aria-labelledby="upgrades-title"></ol></div>
+          <div><h3 id="good-title">Other useful items</h3><ul id="good" aria-labelledby="good-title"></ul></div>
+          <div id="favored-box"><h3 id="favored-title">Items the shop favors</h3><p class="muted small" id="tags"></p><ul id="favored" aria-labelledby="favored-title"></ul></div>
+          <div><h3 id="avoid-title"><span class="neg" aria-hidden="true">✕</span> Avoid</h3><ul id="avoid" aria-labelledby="avoid-title"></ul></div>
+          <div><h3>Character</h3><p class="muted small" id="origin"></p><div class="effects" id="effects"></div></div>
+          <div><h3 id="why-title">Calculation</h3><p id="evidence"></p><ul class="bullets" id="why" aria-labelledby="why-title" style="margin-top: 6px"></ul></div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Unofficial fan guide by <a href="https://hugobernier.info/">Hugo Bernier</a> for Brotato version <span id="game-version"></span>, not affiliated with Blobfish Games. Builds calculated on <span id="generated"></span>. Figures can differ in another version of the game.</p>
+  <p>Brotato is a game developed by Blobfish Games. Its name, characters and images belong to their respective owners. The icons come from the <a href="https://blobfishgames.notion.site/Brotato-cb88a14520ba4703ae9aed4ab438427c">Blobfish Games press kit</a>. They only identify the characters, weapons and items. This guide is free and has no advertising.</p>
+  <p>Statistics extracted from the game by <a href="https://github.com/mojimoon/brotato">mojimoon</a>. Other game data adapted from the <a href="https://brotato.wiki.spellsandguns.com/">Brotato Wiki</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+  <p>The code, the data and the method are in the <a href="https://github.com/hugobibliothecarius/brotato_build_guide">GitHub repository</a>.</p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

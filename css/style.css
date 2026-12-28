@@ -1,0 +1,141 @@
+/* Two screens, designed for a phone of 360 px: the grid of characters, then the plan of one character.
+   Blocks are separated by space and background, without borders. Every touch target is at least 44 px high. */
+
+/* Lilita One, SIL Open Font License 1.1 (assets/fonts/OFL.txt), for headings only. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("../assets/fonts/LilitaOne-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Dark theme only, restful for the eyes. Green, gray and red always come with a sign and a word.
+   The colors t1 to t4 are the item tiers of the game. */
+:root {
+  color-scheme: dark;
+  --bg: #111317;
+  --surface: #1a1d24;
+  --surface-alt: #232730;
+  --text: #f0f2f5;
+  --text-muted: #a3aab7;
+  --border: #2c313c;
+  --control: #6f7889;
+  --accent: #e5a93c;
+  --on-accent: #111317;
+  --pos: #4ade80;
+  --pos-bg: rgba(74, 222, 128, 0.12);
+  --neg: #f87171;
+  --neg-bg: rgba(248, 113, 113, 0.12);
+  --neu: #b4bdcb;
+  --neu-bg: rgba(148, 163, 184, 0.14);
+  --t1: #c9c2ba;
+  --t2: #74b3f2;
+  --t3: #c497f3;
+  --t4: #ff8b80;
+}
+
+/* Base. */
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+.app, .footer { max-width: 440px; margin: 0 auto; padding: 12px; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { font-family: "Lilita One", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; line-height: 1.2; }
+h1 { font-size: 20px; }
+h2 { font-size: 20px; }
+h3 { margin-bottom: 8px; color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+h4 { font-size: 14px; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; }
+.muted { color: var(--text-muted); }
+.small { font-size: 12px; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#name:focus { outline: none; }
+
+/* Screen 1: title, expansions, search that stays visible, grid. */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chips { display: flex; gap: 4px; }
+.chip { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.chip span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip[aria-pressed="true"] span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.chip[aria-pressed="true"] span::before { content: "✓ " / ""; }
+.search-row { position: sticky; top: 0; z-index: 1; padding: 4px 0 12px; background: var(--bg); }
+.search { width: 100%; height: 44px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 10px; }
+.search::placeholder { color: var(--text-muted); opacity: 1; }
+.characters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.characters a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 6px 4px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
+.characters a:hover { background: var(--surface-alt); }
+.characters .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Screen 2: name, builds in tabs, then the blocks in the order of a run. */
+.identity { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 8px; }
+.back { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 20px; text-decoration: none; }
+.labels { display: flex; gap: 4px; margin-top: 2px; }
+.labels li { padding: 0 5px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button { flex: 1; min-height: 44px; padding: 2px 4px; border: 1px solid transparent; border-radius: 10px; background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--surface-alt); color: var(--text); }
+.tabs span { display: block; color: var(--accent); font-size: 12px; }
+.block { margin-bottom: 16px; }
+.weapons { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
+.weapons li { display: flex; flex: 1; align-items: center; gap: 8px; }
+.weapons li + li::before { content: "+"; color: var(--text-muted); font-weight: 700; }
+.weapons strong { display: block; line-height: 1.2; }
+.weapons.many { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 8px; }
+.weapons.many li + li::before { content: none; }
+.count { color: var(--accent); font-size: 18px; font-weight: 800; line-height: 1.2; }
+.weapon-notes { margin-top: 6px; font-size: 12px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.stats li { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 10px; background: var(--surface); font-size: 13px; }
+.stats b { margin-right: 4px; color: var(--accent); }
+.stats .value { font-size: 12px; }
+.key-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.key-items button { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 72px; padding: 6px 2px; border: 0; border-radius: 10px; background: var(--surface); font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
+.star { color: var(--accent); }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.phases li { padding: 6px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; }
+.state-pos { background: var(--pos-bg); color: var(--pos); }
+.state-neu { background: var(--neu-bg); color: var(--neu); }
+.state-neg { background: var(--neg-bg); color: var(--neg); }
+.note { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 13px; }
+
+/* Details, closed at first. */
+summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--surface); font-weight: 600; cursor: pointer; }
+summary::after { content: "＋" / ""; color: var(--accent); }
+details[open] summary::after { content: "−" / ""; }
+.details-body > * { margin-top: 20px; }
+.details-body p + p, .details-body h4 + * { margin-top: 4px; }
+.effects > div + div, .plan > li + li { margin-top: 12px; }
+.item { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.item-body { flex: 1; }
+.value { flex: none; margin-left: auto; padding-left: 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.rank { flex: none; width: 16px; color: var(--text-muted); text-align: right; }
+.tier { flex: none; width: 24px; height: 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
+.t1 { color: var(--t1); } .t2 { color: var(--t2); } .t3 { color: var(--t3); } .t4 { color: var(--t4); }
+.tier-values { display: inline-flex; gap: 8px; }
+.bullets li + li { margin-top: 6px; }
+
+/* Icon: one cell of assets/icons/icons.webp. */
+.icon { --size: 28px; flex: none; display: inline-block; width: var(--size); height: var(--size); background: url("../assets/icons/icons.webp") calc(var(--x) * var(--size) * -1) calc(var(--y) * var(--size) * -1) / calc(var(--icon-columns) * var(--size)) calc(var(--icon-rows) * var(--size)) no-repeat; }
+.icon.medium { --size: 32px; }
+.icon.large { --size: 48px; }
+.icon.portrait { --size: 64px; }
+
+/* Term: a weapon or an item with a tooltip. */
+.term { padding: 0; border: 0; background: none; font: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: help; }
+.item .term { min-height: 40px; }
+.term:hover { color: var(--accent); }
+.tooltip { position: fixed; z-index: 2; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 12px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface-alt); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.tooltip .title { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+
+.footer { padding-bottom: 24px; color: var(--text-muted); font-size: 12px; }
+.footer p + p { margin-top: 4px; }
+
+/* Wider screen: more columns in the grid, more room for the plan. */
+@media (min-width: 720px) {
+  .app, .footer { max-width: 880px; }
+  .characters { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  #character-screen { max-width: 560px; margin: 0 auto; }
+}
