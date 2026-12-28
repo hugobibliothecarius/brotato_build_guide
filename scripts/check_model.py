@@ -1,8 +1,10 @@
-"""Check four rules of the calculation in generate_builds.py: negative armor, enemies hit, dodge cap, Endless factor.
+"""Check the rules of the calculation in generate_builds.py: negative armor, enemies hit, dodge cap, Endless factor,
+enemies, Giant Belt, Tardigrade.
 
 Usage: python3 scripts/check_model.py
 """
 import json
+import re
 import sys
 
 import generate_builds as model
@@ -16,9 +18,17 @@ DAMAGE_TAKEN = {-100: 1.87, -30: 1.67, -15: 1.5, 0: 1, 15: 0.5, 30: 0.33}
 ENDLESS_FACTOR = {20: 0, 21: 0.02, 25: 0.3, 30: 1.1, 35: 2.4, 36: 2.99, 40: 6.3}
 
 
+# Effect that Giant Belt keeps, in percent.
+# Source: https://brotato.wiki.spellsandguns.com/Giant_Belt
+BELT_EFFECT = {38: 100, 39: 94, 40: 79, 45: 38, 50: 22, 60: 9, 75: 3, 100: 1}
+
+# Health and damage on Danger 5, worked out by hand from https://brotato.wiki.spellsandguns.com/Enemies
+ENEMY_VALUES = {("Baby Alien", 20): (57.4, 17.36), ("Helmet Alien", 30): (603.26, 88.2), ("Bruiser", 40): (9539.0, 359.23)}
+
+
 def check_armor():
     """The survival stays positive and follows the values of the wiki, below zero too."""
-    life = lambda armor: model.health([], {"Max HP": 100, "Armor": armor}, [], {})
+    life = lambda armor: model.survival([], {"Max HP": 100, "Armor": armor}, [], {})[0]
     problems = [f"Armor {armor}: {life(0) / life(armor):.3f} of the damage taken instead of {expected}"
                 for armor, expected in DAMAGE_TAKEN.items() if abs(life(0) / life(armor) - expected) > 0.006]
     lives = [life(armor) for armor in range(-200, 201)]
@@ -69,6 +79,30 @@ def check_endless():
             for wave, expected in ENDLESS_FACTOR.items() if abs(model.endless_factor(wave) - expected) > 0.006]
 
 
+def check_enemies():
+    """The effect of Giant Belt follows the table of the wiki, and the growth of an enemy its example."""
+    problems = [f"Giant Belt, wave {wave}: {model.belt_effect(wave):.1%} instead of {expected}%"
+                for wave, expected in BELT_EFFECT.items() if abs(100 * model.belt_effect(wave) - expected) > 0.6]
+    for (name, wave), expected in ENEMY_VALUES.items():
+        found = model.enemy(name, wave)
+        if any(abs(a - b) > 0.01 for a, b in zip(found, expected)):
+            problems.append(f"{name}, wave {wave}: {found} instead of {expected}")
+    return problems
+
+
+def check_tardigrade():
+    """No build that loses health every second has Tardigrade."""
+    harmful = [e["name"] for e in model.DATA["items"] + model.DATA["weapons"] + model.DATA["characters"]
+               if re.search(r"You take \d+ damage per second", " ".join([*e.get("effects", []), e.get("special") or ""]))]
+    problems = [] if len(harmful) == 5 else [f"Sources of self-damage changed: {', '.join(harmful)}"]
+    for entry in json.loads((model.DATA_FOLDER / "builds_endless.json").read_text(encoding="utf-8"))["characters"]:
+        for build in entry["builds"] + entry.get("withoutExpansions", []):
+            if "Tardigrade" in json.dumps(build["items"]) and (
+                    entry["character"] in harmful or any(f'"{name}"' in json.dumps(build) for name in harmful)):
+                problems.append(f"{entry['character']} / {build['name']}")
+    return problems
+
+
 def check_dodge(mode):
     """No upgrade is spent on dodge once the cap is reached, and no build aims above the cap."""
     model.use(mode.name)
@@ -93,8 +127,9 @@ def check_dodge(mode):
 
 if __name__ == "__main__":
     armor, (targets, alone), endless = check_armor(), check_targets(), check_endless()
+    enemies, tardigrade = check_enemies(), check_tardigrade()
     dodge = [problem for mode in model.MODES.values() for problem in check_dodge(mode)]
     print(f"Weapons that hit one enemy at a time: {', '.join(alone)}")
-    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless)):
+    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies and Giant Belt", enemies), ("Tardigrade and self-damage", tardigrade)):
         print(f"{title}: {'; '.join(found) or 'correct'}")
-    sys.exit(bool(armor or targets or dodge or endless))
+    sys.exit(bool(armor or targets or dodge or endless or enemies or tardigrade))

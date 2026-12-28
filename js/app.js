@@ -80,7 +80,7 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return "<li>" + icon("weapons", name, size) + '<div><span class="count">' + count + "×</span> <strong>" + term(name, name) + "</strong></div></li>";
 }
-const keyItem = item => '<li><button type="button" class="term" data-term="' + escapeHtml(item.name) + '">' + tierBadge(item.tier) + icon("items", item.name, "medium") +
+const keyItem = item => '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '">' + tierBadge(item.tier) + icon("items", item.name, "medium") +
   "<span>" + escapeHtml(item.name) + "</span></button></li>";
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
@@ -179,7 +179,7 @@ function renderList() {
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
-const STATS_SHOWN = 4, KEY_ITEMS = 5, LABEL_LENGTH = 32;
+const STATS_SHOWN = 5, KEY_ITEMS = 5, LABEL_LENGTH = 32;
 
 /* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
 function mainEffects(character) {
@@ -194,7 +194,7 @@ function renderCharacter(entry) {
   $("portrait").innerHTML = icon("characters", entry.character, "large");
   $("labels").innerHTML = mainEffects(character).map(([tone, e]) => '<li class="state-' + TONES[tone][1] + '">' + TONES[tone][2] + " " + escapeHtml(e) + "</li>").join("");
   $("origin").textContent = (EXPANSIONS[character.set] || "Base game") + ". " + character.unlockedBy + ".";
-  $("tags").textContent = "Item tags: " + character.tags.join(", ") + ". Each item in the shop has a 5% chance to come from them.";
+  $("tags").textContent = "Item tags: " + character.tags.join(", ") + ". Each item in the shop has a 5% chance to come from them. Best value for this build among the items with these tags:";
   $("effects").innerHTML = Object.entries(TONES).map(([tone, [title, color, sign]]) => {
     const effects = character.effects.filter((e, i) => character.tones[i] === tone);
     return effects.length ? '<div><h4 class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + title + "</h4><ul>" +
@@ -236,7 +236,9 @@ function renderBuild(entry) {
   $("stats").innerHTML = build.upgrades.slice(0, STATS_SHOWN).map((stat, i) =>
     "<li><span><b>#" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
   const last = build.phases[build.phases.length - 1].at;
-  $("stats-hint").textContent = "Target values by wave " + last + ".";
+  const more = build.upgrades.length - STATS_SHOWN;
+  $("stats-hint").textContent = "Target values by wave " + last + "." + (more > 0 ? " +" + more + " more in Details." : "");
+  $("note-weight").hidden = $("note-items").hidden = state.mode !== "endless";
   const core = itemsOf(build.items.core);
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
@@ -342,6 +344,12 @@ function openBuild(button) {
   render();
   $("tabs").querySelector('[aria-selected="true"]').focus({ preventScroll: true });
 }
+$("close-details").addEventListener("click", () => {
+  const box = $("details"), title = box.querySelector("summary");
+  box.open = false;
+  title.scrollIntoView({ block: "center" });
+  title.focus({ preventScroll: true });
+});
 $("tabs").addEventListener("click", event => { if (event.target.closest("button")) openBuild(event.target.closest("button")); });
 $("tabs").addEventListener("keydown", event => {
   const tabs = [...$("tabs").children], now = tabs.indexOf(event.target.closest("button"));

@@ -15,6 +15,7 @@
   --bg: #111317;
   --surface: #1a1d24;
   --surface-alt: #232730;
+  --mode: #3d4553;
   --text: #f0f2f5;
   --text-muted: #a3aab7;
   --text-off: #858d9b;
@@ -65,7 +66,9 @@ button { font: inherit; color: inherit; }
 .chips { display: flex; gap: 4px; }
 .modes { display: flex; padding: 2px; border-radius: 10px; background: var(--surface); }
 .modes a { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--text-muted); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.modes a[aria-current] { background: var(--surface-alt); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+/* The gold frame is kept for the chosen build. */
+.modes a[aria-current] { background: var(--mode); color: var(--text); }
+.modes a[aria-current]::before { content: "✓" / ""; margin-right: 5px; }
 .modes a:hover { color: var(--text); }
 .chip { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .chip span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-off); font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -114,19 +117,20 @@ button { font: inherit; color: inherit; }
 .hint-icons { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 24px; color: var(--text-muted); font-size: 12px; }
 .hint { margin: -6px 0 8px; }
 .block { margin-bottom: 16px; }
-.weapons { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
-.weapons li { display: flex; flex: 1; align-items: center; gap: 8px; }
-.weapons li + li::before { content: "+"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-alt); font-size: 16px; font-weight: 700; line-height: 23px; text-align: center; }
+.weapons { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
+.weapons li { display: flex; align-items: center; gap: 8px; }
+.weapons li + li::before { content: "+"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-alt); font-size: 16px; font-weight: 700; line-height: 23px; text-align: center; margin-right: 4px; }
 .weapons strong { display: block; line-height: 1.2; overflow-wrap: anywhere; }
 .weapons.many { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 8px; }
 .weapons.many li + li::before { content: none; }
 .count { color: var(--accent); font-size: 18px; font-weight: 800; line-height: 1.2; }
 .weapon-notes { margin-top: 6px; font-size: 12px; }
 .stats { display: grid; grid-template-columns: 1fr; gap: 4px; }
-.stats li { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 10px; background: var(--surface); font-size: 13px; }
+.stats li { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 30px; padding: 3px 10px; border-radius: 10px; background: var(--surface); font-size: 13px; }
 .stats b { margin-right: 4px; color: var(--accent); }
 .stats .value { font-size: 12px; }
 .key-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.key-items button { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tier, transparent) 40%, transparent); }
 .key-items .tier { position: absolute; top: 4px; left: 4px; }
 .key-items button:not(:has(.icon)) .tier { position: static; }
 .key-items button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 72px; padding: 6px 2px; border: 0; border-radius: 10px; background: var(--surface); font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
@@ -139,6 +143,8 @@ button { font: inherit; color: inherit; }
 
 /* Details, closed at first. */
 summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--surface); font-weight: 600; cursor: pointer; }
+.close-details { width: 100%; min-height: 44px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text-muted); font: inherit; font-size: 13px; cursor: pointer; }
+.close-details:hover { color: var(--text); }
 summary::after { content: "＋" / ""; color: var(--accent); }
 details[open] summary::after { content: "−" / ""; }
 .details-body > * { margin-top: 20px; }
@@ -149,8 +155,9 @@ details[open] summary::after { content: "−" / ""; }
 .value { flex: none; margin-left: auto; padding-left: 8px; text-align: right; font-variant-numeric: tabular-nums; }
 .rank { flex: none; width: 16px; color: var(--text-muted); text-align: right; }
 .tier { flex: none; width: 24px; height: 20px; border: 1px solid currentColor; border-radius: 4px; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
-.t1 { color: var(--t1); } .t2 { color: var(--t2); } .t3 { color: var(--t3); } .t4 { color: var(--t4); }
-.tier-values { display: inline-flex; gap: 8px; }
+.t1 { --tier: var(--t1); } .t2 { --tier: var(--t2); } .t3 { --tier: var(--t3); } .t4 { --tier: var(--t4); }
+.tier, .tier-values span { color: var(--tier); }
+.tier-values { display: inline-grid; grid-template-columns: repeat(4, 3.6ch); gap: 8px; text-align: right; font-variant-numeric: tabular-nums; }
 .bullets li + li { margin-top: 6px; }
 .parameters { margin: 0; }
 .parameters div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--border); }
@@ -177,6 +184,7 @@ tbody th { font-weight: 600; }
 .tooltip .title { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 
 .footer { padding-bottom: 24px; color: var(--text-muted); font-size: 12px; }
+.footer p:first-child { border-top: 1px solid rgb(255 255 255 / 8%); padding-top: 16px; }
 .footer p + p { margin-top: 4px; }
 
 /* Narrow phone: smaller names, so that the longest one fits on its card. */
@@ -191,6 +199,7 @@ tbody th { font-weight: 600; }
   .app, .footer { max-width: 880px; }
   .characters { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
   #character-screen { max-width: 680px; margin: 0 auto; }
+  .app:has(#character-screen:not([hidden])) + .footer { max-width: 704px; }  /* same column as the character */
   .back { gap: 6px; width: auto; padding: 0 12px; }
   .back span { display: inline; font-size: 14px; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 6px; }

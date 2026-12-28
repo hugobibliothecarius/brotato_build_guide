@@ -11,7 +11,7 @@ No build is copied from another guide. The calculation has four steps:
 3. The most useful tier II upgrade is added, one at a time, up to the last wave measured.
 4. Items are compared by everything they add and remove, for their price.
 
-The score of a build multiplies its damage by its survival. For Danger 5, it is measured at waves 5, 14 and 20, with tier I, III and IV weapons. The page shows the strength of each build in percent of the strongest one, overall and at each of these waves. At a wave, a build is strong from 90% of the best build of the character, average from 75% and weak below.
+The score of a build multiplies its damage by its survival. In Endless, survival counts less after wave 20. For Danger 5, it is measured at waves 5, 14 and 20, with tier I, III and IV weapons. The page shows the strength of each build in percent of the strongest one, overall and at each of these waves. At a wave, a build is strong from 90% of the best build of the character, average from 75% and weak below.
 
 The builds of a character use different weapons. When the third build falls below 75% of the first, it can share one weapon with one other build, if this makes it stronger. A third build that stays below 75% is left out.
 
@@ -51,7 +51,42 @@ The formulas come from the [Endless Mode](https://brotato.wiki.spellsandguns.com
 | Prices | × (1 + factor ÷ 5) | × 1.22 | × 2.26 |
 | Chance of a material per enemy | 100% − 1.5% per wave, 50% at least | 55% | 50% |
 
-Enemy damage and health multiply the result of every build equally. They do not change the order of the builds, except through healing.
+Enemy damage and health multiply the result of every build equally. They do not change the order of the builds, except through healing and the weights below.
+
+### Weight of damage and survival
+
+After wave 20, the health of the enemies grows faster than their damage, and one hit ends up taking all the health of the character. The weight of health, Armor and healing then falls. Damage and Dodge keep a weight of 1.
+
+| Wave | Weight of health, Armor and healing | Damage compared with them |
+| --- | --- | --- |
+| 20 | 1 | 1 to 1 |
+| 30 | 2 ÷ 3 | 1.5 to 1 |
+| 40 | 1 ÷ 2 | 2 to 1 |
+
+The formula is 1 ÷ (1 + waves after 20 ÷ 20). The weights are a choice, not a value of the game. Pacifist deals no damage, so its survival keeps its whole weight.
+
+Max HP still counts in the damage of the weapons that use it, such as Excalibur and Potato Thrower. Speed has no value in survival, because no formula links it to the hits avoided.
+
+### Giant Belt and Tardigrade
+
+The value of these two items depends on the enemies. Giant Belt removes a part of the current health of an enemy, and Tardigrade cancels one hit. They are judged in three steps, for Endless only:
+
+1. The bans and limits of the game apply. Tardigrade is also left out when the character loses health every second, because each loss breaks one protection, according to its [wiki page](https://brotato.wiki.spellsandguns.com/Tardigrade). The sources are Blood Donation, Bloody Hand, Magma Boots, Scythe and the character Sick.
+2. The item must add more to the score than the tier II upgrades of the same base price. An upgrade is worth 37 materials: this is the median of the 73 items that only change stats. Giant Belt costs 110 materials, or 3 upgrades. Tardigrade costs 50 materials, or 1.4 upgrades.
+3. The item must pass this test against each of three enemies: Baby Alien (low health), Helmet Alien (strong hits) and Bruiser (high health). Its lowest value then ranks it among the other items.
+
+The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above. The items are judged at wave 40:
+
+| Enemy | Health, base and growth | Damage, base and growth | Health at wave 40 | Damage at wave 40 |
+| --- | --- | --- | --- | --- |
+| Baby Alien | 3 + 2 | 1 + 0.6 | 1,721 | 249 |
+| Helmet Alien | 8 + 4 | 1 + 1 | 3,484 | 409 |
+| Bruiser | 20 + 11 | 2 + 0.85 | 9,539 | 359 |
+
+- Giant Belt: a critical hit also removes 10% of the current health. The gain is the time saved to kill the enemy, and a kill takes at least one attack. The effect is multiplied by 5 ÷ Endless factor, 1 at most. This formula was deduced from the table of the [Giant Belt](https://brotato.wiki.spellsandguns.com/Giant_Belt) page, and gives 79% at wave 40. The 1% against bosses and elites is not counted.
+- Tardigrade: the hits that the character can take are health and healing ÷ damage of a hit after Armor, rounded up. Tardigrade adds one hit. Dodge applies apart. Because of the rounding, a small change of health can change the value of the item.
+
+### Assumptions of Endless
 
 The calculation of Endless adds these assumptions:
 
@@ -72,7 +107,7 @@ The calculation of Endless adds these assumptions:
 - “Damage modifications” cover % Damage, Melee Damage, Ranged Damage and Elemental Damage.
 - A projectile bounces first, then pierces, and stops after three enemies. Each step loses the share of damage that the game gives to the weapon. An explosion counts once per projectile.
 - From wave 14, Ricochet, Bandana or Sharp Bullet can replace three tier II upgrades, once each, for builds with ranged weapons. The pets of Beast Master follow the same rule.
-- The other items with special effects are not compared, except turrets, traps and mines. Cyberball, Rip and Tear and Spicy Sauce depend on the enemies killed or the consumables picked up, which the calculation does not know. Knockback is not counted.
+- The other items with special effects are not compared, except turrets, traps and mines, and Giant Belt and Tardigrade in Endless. Cyberball, Rip and Tear and Spicy Sauce depend on the enemies killed or the consumables picked up, which the calculation does not know. Knockback is not counted.
 - The Boomerang throws at its normal attack rate, without waiting for its return. The hits on the way back are not counted.
 
 The “Calculation” section of each build names the character effects that the calculation supposes or leaves out.
@@ -89,4 +124,4 @@ The “Calculation” section of each build names the character effects that the
 
 ## Checks
 
-`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap and the Endless factor.
+`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the effect of Giant Belt and the self-damage with Tardigrade.

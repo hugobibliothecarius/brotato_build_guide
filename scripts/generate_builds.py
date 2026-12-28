@@ -33,6 +33,7 @@ CHECKPOINTS = [{"wave": 5, "tier": 1, "items": 1}, {"wave": 14, "tier": 3, "item
                {"wave": 20, "tier": 4, "items": 20}]
 ENDLESS_WAVES = (30, 40)   # with wave 20, the waves where the two bosses appear together
 LAST_NORMAL = 20
+TOUGHNESS_HALVED = 20 # waves after wave 20 until damage counts twice as much as health, Armor and healing
 MIX_GAIN = 0.02       # score that a second weapon must add to be recommended
 MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones first
 STRONG, AVERAGE = 90, 75   # strength at one wave, in percent of the best build, for these two words on the page
@@ -46,6 +47,10 @@ SPECIAL_COST = 3      # tier II upgrades given up for one of these items
 PET_SHARE = 0.5       # part of each damage stat that a pet of Beast Master gains: supposed, the game does not show it
 FIGHT_SECONDS = 10    # healing counted in the effective health, up to wave 20
 MIN_REACH = {"melee": 125, "ranged": 250}
+# Enemies used to judge Giant Belt and Tardigrade: health, health per wave, damage, damage per wave, before Danger 5.
+# Source: page "Enemies" of the Brotato Wiki. The growth starts after the first wave.
+ENEMIES = {"Baby Alien": (3, 2, 1, 0.6), "Helmet Alien": (8, 4, 1, 1), "Bruiser": (20, 11, 2, 0.85)}
+DANGER_5 = 1.4        # health and damage of the enemies
 OTHER_STAT_WEIGHT = 0.25   # value of a stat outside the model, compared with a modelled upgrade
 OTHER_STATS = {"Speed", "Luck", "Harvesting"}
 
@@ -74,6 +79,27 @@ def endless_factor(wave):
     """How much stronger the enemies are after wave 20. Their damage is multiplied by 1 + this factor."""
     after = max(0, wave - LAST_NORMAL)
     return after * (after + 1) / 200 * (2 + 0.2 * max(0, wave - 35))
+
+
+def enemy(name, wave):
+    """Health of an enemy, and damage of one of its hits before armor."""
+    health, more_health, hit, more_damage = ENEMIES[name]
+    factor = endless_factor(wave)
+    return ((health + more_health * (wave - 1)) * DANGER_5 * (1 + 2.25 * factor),
+            (hit + more_damage * (wave - 1)) * DANGER_5 * (1 + factor))
+
+
+def belt_effect(wave):
+    """Share of its effect that Giant Belt keeps. This formula gives the table of its wiki page."""
+    return min(1, 5 / max(1, endless_factor(wave)))
+
+
+def toughness_weight(wave):
+    """Weight of health, Armor and healing in the score: 1 until wave 20, 2/3 at wave 30 and 1/2 at wave 40.
+
+    Damage and Dodge keep a weight of 1. After wave 20, one hit ends up taking all the health, but Dodge still avoids it.
+    """
+    return 1 / (1 + max(0, wave - LAST_NORMAL) / TOUGHNESS_HALVED)
 
 
 def material_chance(wave):
@@ -271,7 +297,7 @@ def level(wave, profile):
 def start_stats(profile, loadout, wave):
     """Stats at a wave before any upgrade, gains not applied yet."""
     levels = level(wave, profile)
-    return add(BASE, {"Max HP": levels, "Level": levels, "Endless Factor": endless_factor(wave)}, profile.get("stats", {}), class_stats(loadout, profile),
+    return add(BASE, {"Max HP": levels, "Level": levels, "Wave": wave}, profile.get("stats", {}), class_stats(loadout, profile),
                weapon_count_stats(loadout, profile),
                {k: v * levels for k, v in profile.get("level", {}).items()},
                {k: v * (wave - 1) for k, v in profile.get("wave", {}).items()},
@@ -320,7 +346,7 @@ def weapon_damage(weapon, copies, stats, profile, held):
     burn = max(1, scaled(weapon["burn"], stats)) * percent if "burn" in weapon else 0
     if explode and (puddle := profile.get("explosion_burn")):
         burn = max(burn, scaled(puddle, stats) * percent)
-    return SimpleNamespace(one=one, crowd=crowd, burn=burn, hits=hits)
+    return SimpleNamespace(one=one, crowd=crowd, burn=burn, hits=hits, chance=chance)
 
 
 def spawn_damage(source, stats, structure):
@@ -398,27 +424,27 @@ def healing(loadout, stats, parts):
     return regeneration + stolen
 
 
-def health(loadout, stats, parts, profile):
-    """Effective health: health and healing over a fight, through armor and dodge.
+def survival(loadout, stats, parts, profile):
+    """Effective health in two parts: health and healing over a fight through armor, then what Dodge multiplies.
 
     After wave 20, the same fight does more damage, so it leaves less time to heal.
     """
     get = lambda stat: stats.get(stat, 0)
-    seconds = FIGHT_SECONDS / (1 + get("Endless Factor"))
+    seconds = FIGHT_SECONDS / (1 + endless_factor(get("Wave")))
     rule = profile.get("health")
     armor = get("Armor")
     taken = 1 / (1 + armor / 15) if armor >= 0 else (15 - 2 * armor) / (15 - armor)
-    dodge = min(cap(profile, "Dodge"), max(0, get("Dodge"))) / 100
+    avoided = 1 / (1 - min(cap(profile, "Dodge"), max(0, get("Dodge"))) / 100)
     if rule == "one hit":
-        return 10 / (1 - dodge)
+        return 10, avoided
     if rule == "materials":
-        return 10 / taken / (1 - dodge)
+        return 10 / taken, avoided
     steal = [(w, SimpleNamespace(hits=p.hits)) for (w, _), p in zip(loadout, parts)]
     healed = 0 if rule == "no healing" else healing([(w, 1) for w, _ in steal], add(stats, *(
         {"Life Steal": profile["class_bonus"][c].get("Life Steal", 0)} for c in {c for w, _ in loadout for c in w["classes"]}
         if c in profile.get("class_bonus", {}))), parts)
     lost = rule if isinstance(rule, int) else 0
-    return max(1, max(1, get("Max HP")) + (healed - lost) * seconds) / taken / (1 - dodge)
+    return max(1, max(1, get("Max HP")) + (healed - lost) * seconds) / taken, avoided
 
 
 def cap(profile, stat):
@@ -426,14 +452,17 @@ def cap(profile, stat):
 
 
 def score(loadout, raw, profile, placed=()):
-    """Damage and survival count equally. So do both damage cases, unless the character changes the crowds."""
+    """Damage and survival count equally until wave 20, then toughness_weight applies.
+
+    Both damage cases count equally, unless the character changes the crowds.
+    """
     stats = final(raw, profile)
     single, crowd, parts = damage(loadout, stats, profile, placed)
-    life = math.log(health(loadout, stats, parts, profile))
-    if profile.get("health") == "peaceful":
-        return life
+    tough, avoided = map(math.log, survival(loadout, stats, parts, profile))
+    if profile.get("health") == "peaceful":  # no damage to compare: survival keeps its whole weight
+        return tough + avoided
     weight = profile.get("crowd", 0.5)
-    return (1 - weight) * math.log(single) + weight * math.log(crowd) + life
+    return (1 - weight) * math.log(single) + weight * math.log(crowd) + toughness_weight(stats["Wave"]) * tough + avoided
 
 
 def in_reach(loadout, raw, profile):
@@ -712,6 +741,71 @@ def item_value(item, build, profile):
     return score(run["loadout"], add(run["raw"], known), profile, given[1]) - run["score"] + others
 
 
+def belt_gain(build, profile, foe):
+    """Giant Belt: a critical hit also removes 10% of the current health of an ordinary enemy.
+
+    The enemy then loses health at the rate D + B × health, instead of D. An attack is still needed to kill it.
+    """
+    run = build["runs"][-1]
+    wave = run["raw"]["Wave"]
+    single, _, parts = damage(run["loadout"], run["stats"], profile)
+    hits = sum(p.hits for p in parts)
+    share = 0.1 * belt_effect(wave) * sum(p.hits * p.chance for p in parts)
+    if not share or profile.get("health") == "peaceful":
+        return 0
+    life = enemy(foe, wave)[0]
+    before, after = life / single, math.log(1 + share * life / single) / share
+    return math.log(max(before, 1 / hits) / max(after, 1 / hits))
+
+
+def tardigrade_gain(build, profile, foe):
+    """Tardigrade: one more hit taken. Health already counts armor here, and Dodge applies apart."""
+    run = build["runs"][-1]
+    wave = run["raw"]["Wave"]
+    parts = damage(run["loadout"], run["stats"], profile)[2]
+    hits = math.ceil(survival(run["loadout"], run["stats"], parts, profile)[0] / enemy(foe, wave)[1])
+    weight = 1 if profile.get("health") == "peaceful" else toughness_weight(wave)
+    return weight * math.log((hits + 1) / hits)
+
+
+ENEMY_ITEMS = {"Giant Belt": belt_gain, "Tardigrade": tardigrade_gain}   # their value depends on the enemy
+
+
+def upgrade_price():
+    """Materials that a tier II upgrade is worth: median of the items that only change stats, at their base price."""
+    prices = []
+    for item in DATA["items"]:
+        effects = [EFFECT.match(e) for e in item["effects"]]
+        if number(item["price"]) and all(e and e[2] in UPGRADES for e in effects):
+            worth = sum(int(e[1]) / UPGRADES[e[2]] for e in effects)
+            if worth > 0:
+                prices.append(number(item["price"]) / worth)
+    return median(prices)
+
+
+def hurts_itself(build, character):
+    """Does the character lose health every second? Each loss breaks one protection of Tardigrade."""
+    held = [WEAPONS[w["name"]] for w, _ in build["copies"]] + [WEAPONS[n] for n in late_weapon(build, character)]
+    owned = [ITEMS[n] for n in (*CHARACTERS[character].get("items", ()), *build["runs"][-1]["special"]) if n in ITEMS]
+    return any(re.search(r"You take \d+ damage per second", text)
+               for source in (ENTRIES[character], *held, *owned) for text in [*source.get("effects", ()), source.get("special") or ""])
+
+
+def enemy_item(item, build, character):
+    """Lowest value of an item whose effect depends on the enemy, or None when it is not worth its price.
+
+    Against each of the three enemies, it must add more than the tier II upgrades of the same price.
+    """
+    if item["name"] == "Tardigrade" and hurts_itself(build, character):
+        return None
+    values = [ENEMY_ITEMS[item["name"]](build, CHARACTERS[character], foe) for foe in ENEMIES]
+    least = number(item["price"]) / UPGRADE_PRICE * build["runs"][-1]["gain"]
+    return min(values) if min(values) > max(least, 0) else None
+
+
+UPGRADE_PRICE = upgrade_price()
+
+
 def pick_items(build, character):
     entry, profile = ENTRIES[character], CHARACTERS[character]
     banned, own_set, wanted = entry["banned"], entry["set"], profile.get("wanted_tag")
@@ -724,7 +818,10 @@ def pick_items(build, character):
             if (item["set"] != item_set or number(item["price"]) == 0 or item["name"] in banned["items"] + special
                     or set(item["tags"]) & set(banned["groups"]) or (profile.get("builder_turret") and "spawn" in item)):
                 continue
-            value = item_value(item, build, profile)
+            if mode.endless and item["name"] in ENEMY_ITEMS:
+                value = enemy_item(item, build, character)
+            else:
+                value = item_value(item, build, profile)
             if any(f"+{n}" in e and stat in e for stat in profile.get("useless", ()) for n in range(1, 10) for e in item["effects"][:1]):
                 continue
             if value is not None:
