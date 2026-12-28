@@ -128,7 +128,8 @@ function showTooltip(button) {
   hideTooltip();
   openTerm = button;
   const tip = $("tooltip");
-  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" : tooltipHtml(button.dataset.term);
+  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" +
+    (button.dataset.help === "tiers" && !$("tardigrade").hidden ? "<p>Tardigrade blocks one hit per wave. It is recommended for almost every Endless build.</p>" : "") : tooltipHtml(button.dataset.term);
   tip.hidden = false;
   button.setAttribute("aria-describedby", "tooltip");
   /* Below the term, or above it when the space is too small. */
@@ -245,7 +246,7 @@ function renderBuild(entry) {
   const core = itemsOf(build.items.core);
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
   $("tardigrade").hidden = build.tardigrade !== "buy";
-  $("tardigrade").innerHTML = "Also buy " + term("Tardigrade", "Tardigrade") + ": it blocks one hit per wave. Recommended for almost every Endless build.";
+  $("tardigrade").innerHTML = "Also buy " + term("Tardigrade", "Tardigrade") + " (blocks 1 hit/wave).";
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
   $("build-name").textContent = build.name;
