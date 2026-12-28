@@ -91,14 +91,14 @@ def check_enemies():
 
 
 def check_tardigrade():
-    """No build that loses health every second has Tardigrade."""
+    """Tardigrade is never bought by a build that loses health every second, nor listed among its items."""
     harmful = [e["name"] for e in model.DATA["items"] + model.DATA["weapons"] + model.DATA["characters"]
                if re.search(r"You take \d+ damage per second", " ".join([*e.get("effects", []), e.get("special") or ""]))]
     problems = [] if len(harmful) == 5 else [f"Sources of self-damage changed: {', '.join(harmful)}"]
     for entry in json.loads((model.DATA_FOLDER / "builds_endless.json").read_text(encoding="utf-8"))["characters"]:
         for build in entry["builds"] + entry.get("withoutExpansions", []):
-            if "Tardigrade" in json.dumps(build["items"]) and (
-                    entry["character"] in harmful or any(f'"{name}"' in json.dumps(build) for name in harmful)):
+            hurt = entry["character"] in harmful or any(f'"{name}"' in json.dumps(build) for name in harmful)
+            if "Tardigrade" in json.dumps(build["items"]) or (build.get("tardigrade") == "buy" and hurt):
                 problems.append(f"{entry['character']} / {build['name']}")
     return problems
 

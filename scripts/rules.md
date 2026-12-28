@@ -75,6 +75,8 @@ The value of these two items depends on the enemies. Giant Belt removes a part o
 2. The item must add more to the score than the tier II upgrades of the same base price. An upgrade is worth 37 materials: this is the median of the 73 items that only change stats. Giant Belt costs 110 materials, or 3 upgrades. Tardigrade costs 50 materials, or 1.4 upgrades.
 3. The item must pass this test against each of three enemies: Baby Alien (low health), Helmet Alien (strong hits) and Bruiser (high health). Its lowest value then ranks it among the other items.
 
+Tardigrade passes the test for almost every build of Endless. A note above the key items recommends it to these builds, and the next item takes its place in the list. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
+
 The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above. The items are judged at wave 40:
 
 | Enemy | Health, base and growth | Damage, base and growth | Health at wave 40 | Damage at wave 40 |

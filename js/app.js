@@ -106,6 +106,9 @@ function withTerms(text) {
   }
   return html + escapeHtml(text.slice(end));
 }
+const HELP = {
+  tiers: "I to IV: tier of the item.",
+  strength: "Compared to this character’s best build at each wave. Not tested in game." };
 function tooltipHtml(name) {
   const weapon = game.weapons[name];
   if (!weapon) {
@@ -125,7 +128,7 @@ function showTooltip(button) {
   hideTooltip();
   openTerm = button;
   const tip = $("tooltip");
-  tip.innerHTML = tooltipHtml(button.dataset.term);
+  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" : tooltipHtml(button.dataset.term);
   tip.hidden = false;
   button.setAttribute("aria-describedby", "tooltip");
   /* Below the term, or above it when the space is too small. */
@@ -241,6 +244,8 @@ function renderBuild(entry) {
   $("note-weight").hidden = $("note-items").hidden = state.mode !== "endless";
   const core = itemsOf(build.items.core);
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
+  $("tardigrade").hidden = build.tardigrade !== "buy";
+  $("tardigrade").innerHTML = "Also buy " + term("Tardigrade", "Tardigrade") + ": it blocks one hit per wave. Recommended for almost every Endless build.";
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
   $("build-name").textContent = build.name;
@@ -252,7 +257,8 @@ function renderBuild(entry) {
   $("favored").innerHTML = itemsOf(build.items.favored).map(itemRow).join("");
   $("favored-box").hidden = !$("favored").innerHTML;
   $("avoid").innerHTML = build.avoidStats.map(stat => row("", "<strong>" + escapeHtml(stat) + '</strong> <span class="muted">upgrades</span>')).join("") +
-    itemsOf(build.avoidItems).map(itemRow).join("");
+    itemsOf(build.avoidItems).map(itemRow).join("") +
+    (build.tardigrade === "avoid" ? itemsOf(["Tardigrade"]).map(itemRow).join("") + '<li class="muted small">Self-damage breaks its protection.</li>' : "");
   $("parameters").innerHTML = [["Mode", MODES[state.mode].name], ["Waves measured", guide.meta.waves.join(", ")],
     ["Upgrade strategy", "Best gain first, " + build.upgradeCount + " tier II upgrades, items included"], ["Game version", guide.meta.gameVersion]]
     .map(([key, value]) => "<div><dt>" + key + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");

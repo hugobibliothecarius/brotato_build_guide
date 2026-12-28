@@ -65,11 +65,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -89,6 +89,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -245,11 +246,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -269,6 +270,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -428,17 +430,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Coffee",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Banner"
+       "Banner",
+       "Poisonous Tonic"
       ],
       "good": [
-       "Poisonous Tonic",
        "Exoskeleton",
        "Night Goggles",
-       "Potato"
+       "Potato",
+       "Panda"
       ],
       "favored": []
      },
@@ -453,6 +455,7 @@
       "Robot Arm",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -610,11 +613,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -639,6 +642,7 @@
       "Toxic Sludge",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -787,11 +791,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Cyclops Worm"
       ],
       "good": [
        "Exoskeleton",
@@ -816,6 +820,7 @@
       "Toolbox",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -972,11 +977,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Robot Arm",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -1001,6 +1006,7 @@
       "Bowler Hat",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -1147,11 +1153,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Potato",
@@ -1176,6 +1182,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -1351,11 +1358,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Insanity",
-       "Pumpkin"
+       "Pumpkin",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -1380,6 +1387,7 @@
       "Sharp Bullet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -1557,11 +1565,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Pumpkin",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Night Goggles",
@@ -1586,6 +1594,7 @@
       "Sharp Bullet",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -1756,17 +1765,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Giant Belt",
-       "Insanity"
+       "Insanity",
+       "Wolf Helmet"
       ],
       "good": [
-       "Wolf Helmet",
        "Night Goggles",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Poisonous Tonic"
       ],
       "favored": [
        "Fuel Tank",
@@ -1785,6 +1794,7 @@
       "Bowler Hat",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -1932,11 +1942,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Wolf Helmet",
-       "Fuel Tank"
+       "Fuel Tank",
+       "Insanity"
       ],
       "good": [
        "Giant Belt",
@@ -1961,6 +1971,7 @@
       "Tractor",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -2113,11 +2124,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Sunglasses"
+       "Sunglasses",
+       "Injection"
       ],
       "good": [
        "Night Goggles",
@@ -2142,6 +2153,7 @@
       "Toolbox",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -2300,17 +2312,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Giant Belt",
-       "Insanity"
+       "Insanity",
+       "Wolf Helmet"
       ],
       "good": [
-       "Wolf Helmet",
        "Night Goggles",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Poisonous Tonic"
       ],
       "favored": [
        "Fuel Tank",
@@ -2329,6 +2341,7 @@
       "Bowler Hat",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -2476,11 +2489,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Wolf Helmet",
-       "Fuel Tank"
+       "Fuel Tank",
+       "Insanity"
       ],
       "good": [
        "Giant Belt",
@@ -2505,6 +2518,7 @@
       "Tractor",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -2648,11 +2662,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Insanity",
        "Broken Mouth",
-       "Blindfold"
+       "Blindfold",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -2678,6 +2692,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -2810,10 +2825,10 @@
      "items": {
       "core": [
        "Vigilante Ring",
-       "Tardigrade",
        "Insanity",
        "Blindfold",
-       "Broken Mouth"
+       "Broken Mouth",
+       "Cyclops Worm"
       ],
       "good": [
        "Night Goggles",
@@ -2839,6 +2854,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -2982,10 +2998,10 @@
      "items": {
       "core": [
        "Vigilante Ring",
-       "Tardigrade",
        "Insanity",
        "Blindfold",
-       "Broken Mouth"
+       "Broken Mouth",
+       "Cyclops Worm"
       ],
       "good": [
        "Night Goggles",
@@ -3011,6 +3027,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -3155,10 +3172,10 @@
      "items": {
       "core": [
        "Vigilante Ring",
-       "Tardigrade",
        "Insanity",
        "Blindfold",
-       "Helmet"
+       "Helmet",
+       "Peaceful Bee"
       ],
       "good": [
        "Night Goggles",
@@ -3185,6 +3202,7 @@
       "Robot Arm",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -3335,11 +3353,11 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Sunglasses"
+       "Sunglasses",
+       "Injection"
       ],
       "good": [
        "Night Goggles",
@@ -3359,6 +3377,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -3521,11 +3540,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -3545,6 +3564,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -3712,11 +3732,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -3736,6 +3756,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -3914,11 +3935,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -3938,6 +3959,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -4105,11 +4127,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -4129,6 +4151,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -4294,11 +4317,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -4318,6 +4341,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -4491,11 +4515,11 @@
      "items": {
       "core": [
        "Bandana",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Coffee",
-       "Injection"
+       "Injection",
+       "Cyclops Worm"
       ],
       "good": [
        "Potato",
@@ -4521,6 +4545,7 @@
       "Robot Arm",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -4654,23 +4679,23 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Panda"
       ],
       "favored": [
-       "Panda",
        "Shady Potion",
        "Lost Duck",
-       "Clover"
+       "Clover",
+       "Wolf Helmet"
       ]
      },
      "avoidStats": [
@@ -4683,6 +4708,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -4833,11 +4859,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -4862,6 +4888,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -5021,23 +5048,23 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Panda"
       ],
       "favored": [
-       "Panda",
        "Shady Potion",
        "Lost Duck",
-       "Clover"
+       "Clover",
+       "Wolf Helmet"
       ]
      },
      "avoidStats": [
@@ -5050,6 +5077,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -5191,11 +5219,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -5220,6 +5248,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -5384,11 +5413,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -5413,6 +5442,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -5579,11 +5609,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -5603,6 +5633,7 @@
       "Decomposing Flesh",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -5747,10 +5778,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Exoskeleton"
+       "Exoskeleton",
+       "Defective Steroids"
       ],
       "good": [
        "Mammoth",
@@ -5769,6 +5800,7 @@
       "Alloy",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -5923,11 +5955,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Robot Arm"
+       "Robot Arm",
+       "Injection"
       ],
       "good": [
        "Exoskeleton",
@@ -5947,6 +5979,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -6099,11 +6132,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -6123,6 +6156,7 @@
       "Decomposing Flesh",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -6276,11 +6310,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Robot Arm"
+       "Robot Arm",
+       "Injection"
       ],
       "good": [
        "Exoskeleton",
@@ -6300,6 +6334,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -6452,11 +6487,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Pumpkin",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Night Goggles",
@@ -6476,6 +6511,7 @@
       "Robot Arm",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -6649,11 +6685,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Big Arms"
+       "Big Arms",
+       "Defective Steroids"
       ],
       "good": [
        "Mammoth",
@@ -6662,10 +6698,10 @@
        "Potato"
       ],
       "favored": [
-       "Defective Steroids",
        "Hedgehog",
        "Goat Skull",
-       "Claw Tree"
+       "Claw Tree",
+       "Little Muscley Dude"
       ]
      },
      "avoidStats": [
@@ -6677,6 +6713,7 @@
       "Sharp Bullet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -6826,11 +6863,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Big Arms"
+       "Big Arms",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -6854,6 +6891,7 @@
       "Sharp Bullet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -7024,11 +7062,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Big Arms"
+       "Big Arms",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -7052,6 +7090,7 @@
       "Toxic Sludge",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -7219,11 +7258,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Big Arms"
+       "Big Arms",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -7247,6 +7286,7 @@
       "Sharp Bullet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -7417,17 +7457,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Coffee",
        "Robot Arm",
        "Vigilante Ring",
-       "Gummy Berserker"
+       "Gummy Berserker",
+       "Grind's Magical Leaf"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Big Arms",
        "Potato",
-       "Mammoth"
+       "Mammoth",
+       "Poisonous Tonic"
       ],
       "favored": [
        "Small Magazine",
@@ -7445,6 +7485,7 @@
       "Sharp Bullet",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -7611,11 +7652,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Big Arms"
+       "Big Arms",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -7639,6 +7680,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -7805,16 +7847,16 @@
      "items": {
       "core": [
        "Coffee",
-       "Tardigrade",
        "Banner",
        "Gummy Berserker",
-       "Vigilante Ring"
+       "Vigilante Ring",
+       "Poisonous Tonic"
       ],
       "good": [
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Poisonous Tonic",
-       "Potato"
+       "Potato",
+       "Small Magazine"
       ],
       "favored": []
      },
@@ -7828,6 +7870,7 @@
       "Bandana",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -7969,11 +8012,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -7993,6 +8036,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -8151,11 +8195,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -8175,6 +8219,7 @@
       "Bandana",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -8317,11 +8362,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -8341,6 +8386,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -8499,11 +8545,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -8523,6 +8569,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -8681,17 +8728,17 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Insanity",
-       "Coffee"
+       "Coffee",
+       "Bandana"
       ],
       "good": [
-       "Bandana",
        "Ricochet",
        "Night Goggles",
-       "Exoskeleton"
+       "Exoskeleton",
+       "Poisonous Tonic"
       ],
       "favored": []
      },
@@ -8705,6 +8752,7 @@
       "Decomposing Flesh",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -8847,11 +8895,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -8871,6 +8919,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -9013,11 +9062,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -9037,6 +9086,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -9186,11 +9236,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -9210,6 +9260,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -9362,23 +9413,23 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Cake",
        "Broken Mouth",
-       "Helmet"
+       "Helmet",
+       "Warrior Helmet"
       ],
       "good": [
        "Panda",
        "Octopus",
-       "Warrior Helmet",
-       "Potato"
+       "Potato",
+       "Acid"
       ],
       "favored": [
        "Metal Plate",
        "Medal",
-       "Acid",
-       "Shmoop"
+       "Shmoop",
+       "Defective Steroids"
       ]
      },
      "avoidStats": [
@@ -9394,6 +9445,7 @@
       "Glass Cannon",
       "Jet Pack"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -9525,17 +9577,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Cake",
        "Broken Mouth",
-       "Helmet"
+       "Helmet",
+       "Warrior Helmet"
       ],
       "good": [
        "Panda",
        "Octopus",
-       "Warrior Helmet",
-       "Potato"
+       "Potato",
+       "Alien Magic"
       ],
       "favored": [
        "Metal Plate",
@@ -9557,6 +9609,7 @@
       "Glass Cannon",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -9690,17 +9743,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Cake",
        "Broken Mouth",
-       "Helmet"
+       "Helmet",
+       "Warrior Helmet"
       ],
       "good": [
        "Panda",
        "Octopus",
-       "Warrior Helmet",
-       "Potato"
+       "Potato",
+       "Alien Magic"
       ],
       "favored": [
        "Metal Plate",
@@ -9722,6 +9775,7 @@
       "Decomposing Flesh",
       "Glass Cannon"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -9898,11 +9952,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -9911,10 +9965,10 @@
        "Potato"
       ],
       "favored": [
-       "Claw Tree",
        "Defective Steroids",
        "Mastery",
-       "Charcoal"
+       "Charcoal",
+       "Little Muscley Dude"
       ]
      },
      "avoidStats": [
@@ -9927,6 +9981,7 @@
       "Tractor",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -10120,11 +10175,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -10133,10 +10188,10 @@
        "Potato"
       ],
       "favored": [
-       "Claw Tree",
        "Defective Steroids",
        "Charcoal",
-       "Mastery"
+       "Mastery",
+       "Little Muscley Dude"
       ]
      },
      "avoidStats": [
@@ -10147,6 +10202,7 @@
       "Decomposing Flesh",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -10328,11 +10384,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -10341,10 +10397,10 @@
        "Potato"
       ],
       "favored": [
-       "Claw Tree",
        "Defective Steroids",
        "Mastery",
-       "Little Muscley Dude"
+       "Little Muscley Dude",
+       "Charcoal"
       ]
      },
      "avoidStats": [
@@ -10357,6 +10413,7 @@
       "Tractor",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -10530,11 +10587,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -10543,10 +10600,10 @@
        "Potato"
       ],
       "favored": [
-       "Claw Tree",
        "Defective Steroids",
        "Charcoal",
-       "Mastery"
+       "Mastery",
+       "Little Muscley Dude"
       ]
      },
      "avoidStats": [
@@ -10557,6 +10614,7 @@
       "Decomposing Flesh",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -10711,11 +10769,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Coffee"
       ],
       "good": [
        "Potato",
@@ -10735,6 +10793,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -10876,11 +10935,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Night Goggles",
@@ -10900,6 +10959,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -11067,11 +11127,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -11091,6 +11151,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -11252,11 +11313,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Coffee"
       ],
       "good": [
        "Potato",
@@ -11276,6 +11337,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -11417,11 +11479,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Night Goggles",
@@ -11441,6 +11503,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -11603,11 +11666,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -11626,6 +11689,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -12363,11 +12427,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -12389,6 +12453,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -12549,11 +12614,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Insanity",
-       "Pumpkin"
+       "Pumpkin",
+       "Broken Mouth"
       ],
       "good": [
        "Giant Belt",
@@ -12575,6 +12640,7 @@
       "Ricochet",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -12745,11 +12811,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Defective Steroids"
       ],
       "good": [
        "Mammoth",
@@ -12771,6 +12837,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -12929,17 +12996,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Pumpkin",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Glass Cannon"
       ],
       "good": [
        "Giant Belt",
-       "Glass Cannon",
        "Big Arms",
-       "Night Goggles"
+       "Night Goggles",
+       "Heavy Bullets"
       ],
       "favored": [
        "Blindfold",
@@ -12956,6 +13023,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -13125,6 +13193,7 @@
       "Toxic Sludge",
       "Acid"
      ],
+     "tardigrade": "avoid",
      "phases": [
       {
        "waves": "1 to 20",
@@ -13275,23 +13344,23 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Terrified Onion"
+       "Terrified Onion",
+       "Bandana"
       ],
       "good": [
        "Exoskeleton",
-       "Bandana",
        "Night Goggles",
-       "Ricochet"
+       "Ricochet",
+       "Potato"
       ],
       "favored": [
        "Beanie",
        "Fin",
        "Wings",
-       "Potato"
+       "Jet Pack"
       ]
      },
      "avoidStats": [
@@ -13304,6 +13373,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -13458,11 +13528,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -13487,6 +13557,7 @@
       "Bandana",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -13641,11 +13712,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -13670,6 +13741,7 @@
       "Bandana",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -13819,11 +13891,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -13848,6 +13920,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -14006,11 +14079,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -14035,6 +14108,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -14193,11 +14267,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Giant Belt",
-       "Coffee"
+       "Coffee",
+       "Insanity"
       ],
       "good": [
        "Exoskeleton",
@@ -14219,6 +14293,7 @@
       "Bandana",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -14356,11 +14431,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Giant Belt",
        "Vigilante Ring",
-       "Grind's Magical Leaf"
+       "Grind's Magical Leaf",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -14381,6 +14456,7 @@
       "Scope",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -14523,16 +14599,16 @@
      "items": {
       "core": [
        "Turret",
-       "Tardigrade",
        "Robot Arm",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Grind's Magical Leaf"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Tyler",
        "Exoskeleton",
-       "Panda"
+       "Panda",
+       "Warrior Helmet"
       ],
       "favored": [
        "Book",
@@ -14550,6 +14626,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -14673,11 +14750,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Turret"
       ],
       "good": [
        "Mammoth",
@@ -14686,10 +14763,10 @@
        "Night Goggles"
       ],
       "favored": [
-       "Turret",
        "Exoskeleton",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Tyler"
       ]
      },
      "avoidStats": [
@@ -14702,6 +14779,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -14870,16 +14948,16 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Giant Belt",
        "Vigilante Ring",
-       "Grind's Magical Leaf"
+       "Grind's Magical Leaf",
+       "Exoskeleton"
       ],
       "good": [
-       "Exoskeleton",
        "Mammoth",
        "Panda",
-       "Potato"
+       "Potato",
+       "Night Goggles"
       ],
       "favored": [
        "Pencil",
@@ -14897,6 +14975,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -15036,16 +15115,16 @@
      "items": {
       "core": [
        "Turret",
-       "Tardigrade",
        "Robot Arm",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Grind's Magical Leaf"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Tyler",
        "Exoskeleton",
-       "Panda"
+       "Panda",
+       "Warrior Helmet"
       ],
       "favored": [
        "Book",
@@ -15063,6 +15142,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -15186,11 +15266,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Turret"
       ],
       "good": [
        "Mammoth",
@@ -15199,10 +15279,10 @@
        "Night Goggles"
       ],
       "favored": [
-       "Turret",
        "Exoskeleton",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Tyler"
       ]
      },
      "avoidStats": [
@@ -15215,6 +15295,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -15374,16 +15455,16 @@
      "items": {
       "core": [
        "Turret",
-       "Tardigrade",
        "Robot Arm",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Grind's Magical Leaf"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Tyler",
        "Vigilante Ring",
-       "Exoskeleton"
+       "Exoskeleton",
+       "Potato"
       ],
       "favored": [
        "Book",
@@ -15401,6 +15482,7 @@
       "Toxic Sludge",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -15537,17 +15619,17 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Sunglasses"
+       "Sunglasses",
+       "Bandana"
       ],
       "good": [
        "Night Goggles",
-       "Bandana",
        "Exoskeleton",
-       "Robot Arm"
+       "Robot Arm",
+       "Ricochet"
       ],
       "favored": [
        "Potato",
@@ -15566,6 +15648,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -15709,11 +15792,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -15738,6 +15821,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -15889,11 +15973,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -15918,6 +16002,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -16067,11 +16152,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -16096,6 +16181,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -16265,11 +16351,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -16293,6 +16379,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -16455,11 +16542,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Plant",
-       "Robot Arm"
+       "Robot Arm",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -16484,6 +16571,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -16647,11 +16735,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -16676,6 +16764,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -16842,11 +16931,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -16871,6 +16960,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -17039,11 +17129,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -17068,6 +17158,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -17230,11 +17321,11 @@
      "items": {
       "core": [
        "Bandana",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Insanity",
-       "Giant Belt"
+       "Giant Belt",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -17259,6 +17350,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -17433,17 +17525,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Coffee"
+       "Coffee",
+       "Giant Belt"
       ],
       "good": [
-       "Giant Belt",
        "Exoskeleton",
        "Potato",
-       "Poisonous Tonic"
+       "Poisonous Tonic",
+       "Mammoth"
       ],
       "favored": [
        "Claw Tree",
@@ -17463,6 +17555,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -17603,11 +17696,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -17633,6 +17726,7 @@
       "Alloy",
       "Night Goggles"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -17794,11 +17888,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Giant Belt",
-       "Insanity"
+       "Insanity",
+       "Pumpkin"
       ],
       "good": [
        "Night Goggles",
@@ -17824,6 +17918,7 @@
       "Ricochet",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -17990,11 +18085,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Turret",
        "Explosive Turret",
-       "Grind's Magical Leaf"
+       "Grind's Magical Leaf",
+       "Book"
       ],
       "good": [
        "Exoskeleton",
@@ -18015,6 +18110,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -18140,17 +18236,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Explosive Turret",
-       "Turret"
+       "Turret",
+       "Grind's Magical Leaf"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Exoskeleton",
        "Night Goggles",
-       "Mammoth"
+       "Mammoth",
+       "Glass Cannon"
       ],
       "favored": [
        "Landmines"
@@ -18165,6 +18261,7 @@
       "Bowler Hat",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -18361,6 +18458,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "avoid",
      "phases": [
       {
        "waves": "1 to 20",
@@ -18543,11 +18641,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Broken Mouth"
+       "Broken Mouth",
+       "Sunglasses"
       ],
       "good": [
        "Exoskeleton",
@@ -18566,6 +18664,7 @@
       "Sharp Bullet",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -18742,11 +18841,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Injection"
+       "Injection",
+       "Cyclops Worm"
       ],
       "good": [
        "Exoskeleton",
@@ -18772,6 +18871,7 @@
       "Robot Arm",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -18923,17 +19023,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Potato",
-       "Panda"
+       "Panda",
+       "Glass Cannon"
       ],
       "favored": [
        "Turret",
@@ -18952,6 +19052,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -19102,17 +19203,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Night Goggles"
+       "Night Goggles",
+       "Potato"
       ],
       "favored": [
        "Turret",
@@ -19131,6 +19232,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -19276,11 +19378,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Turret",
-       "Insanity"
+       "Insanity",
+       "Pumpkin"
       ],
       "good": [
        "Night Goggles",
@@ -19289,10 +19391,10 @@
        "Poisonous Tonic"
       ],
       "favored": [
-       "Pumpkin",
        "Lens",
        "Laser Turret",
-       "Small Magazine"
+       "Small Magazine",
+       "Heavy Bullets"
       ]
      },
      "avoidStats": [
@@ -19304,6 +19406,7 @@
       "Sharp Bullet",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -19466,11 +19569,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Turret",
-       "Cyclops Worm"
+       "Cyclops Worm",
+       "Injection"
       ],
       "good": [
        "Heavy Bullets",
@@ -19494,6 +19597,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -19632,10 +19736,10 @@
      "items": {
       "core": [
        "Turret",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Broken Mouth"
       ],
       "good": [
        "Heavy Bullets",
@@ -19659,6 +19763,7 @@
       "Glass Cannon",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -19791,11 +19896,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Turret",
-       "Insanity"
+       "Insanity",
+       "Pumpkin"
       ],
       "good": [
        "Night Goggles",
@@ -19804,10 +19909,10 @@
        "Poisonous Tonic"
       ],
       "favored": [
-       "Pumpkin",
        "Lens",
        "Laser Turret",
-       "Small Magazine"
+       "Small Magazine",
+       "Heavy Bullets"
       ]
      },
      "avoidStats": [
@@ -19819,6 +19924,7 @@
       "Sharp Bullet",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -19974,10 +20080,10 @@
      "items": {
       "core": [
        "Turret",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Laser Turret",
-       "Explosive Turret"
+       "Explosive Turret",
+       "Broken Mouth"
       ],
       "good": [
        "Heavy Bullets",
@@ -20001,6 +20107,7 @@
       "Glass Cannon",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -20133,11 +20240,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Turret",
-       "Insanity"
+       "Insanity",
+       "Injection"
       ],
       "good": [
        "Night Goggles",
@@ -20161,6 +20268,7 @@
       "Sharp Bullet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -20319,11 +20427,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Coffee"
       ],
       "good": [
        "Potato",
@@ -20348,6 +20456,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -20507,11 +20616,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Mammoth"
+       "Mammoth",
+       "Claw Tree"
       ],
       "good": [
        "Big Arms",
@@ -20520,10 +20629,10 @@
        "Exoskeleton"
       ],
       "favored": [
-       "Claw Tree",
        "Defective Steroids",
        "Mastery",
-       "Charcoal"
+       "Charcoal",
+       "Little Muscley Dude"
       ]
      },
      "avoidStats": [
@@ -20536,6 +20645,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -20693,11 +20803,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Night Goggles",
@@ -20722,6 +20832,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -20875,11 +20986,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Coffee"
       ],
       "good": [
        "Potato",
@@ -20904,6 +21015,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -21045,11 +21157,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Night Goggles",
@@ -21074,6 +21186,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -21227,11 +21340,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -21240,10 +21353,10 @@
        "Night Goggles"
       ],
       "favored": [
-       "Claw Tree",
        "Mastery",
        "Charcoal",
-       "Little Muscley Dude"
+       "Little Muscley Dude",
+       "Big Arms"
       ]
      },
      "avoidStats": [
@@ -21256,6 +21369,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -21414,11 +21528,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Sharp Bullet",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Bandana"
+       "Bandana",
+       "Insanity"
       ],
       "good": [
        "Night Goggles",
@@ -21438,6 +21552,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -21581,11 +21696,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -21605,6 +21720,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -21749,11 +21865,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -21773,6 +21889,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -21919,10 +22036,10 @@
      "items": {
       "core": [
        "Coffee",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Gummy Berserker"
       ],
       "good": [
        "Potato",
@@ -21943,6 +22060,7 @@
       "Robot Arm",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -22085,11 +22203,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -22109,6 +22227,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -22259,16 +22378,16 @@
      "items": {
       "core": [
        "Grind's Magical Leaf",
-       "Tardigrade",
        "Vigilante Ring",
        "Plant",
-       "Cyclops Worm"
+       "Cyclops Worm",
+       "Octopus"
       ],
       "good": [
-       "Octopus",
        "Potato",
        "Panda",
-       "Warrior Helmet"
+       "Warrior Helmet",
+       "Alien Magic"
       ],
       "favored": [
        "Cake",
@@ -22287,6 +22406,7 @@
       "Robot Arm",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -22439,11 +22559,11 @@
      "items": {
       "core": [
        "Bandana",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Sharp Bullet",
        "Vigilante Ring",
-       "Insanity"
+       "Insanity",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -22468,6 +22588,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -22644,10 +22765,10 @@
      "items": {
       "core": [
        "Grind's Magical Leaf",
-       "Tardigrade",
        "Vigilante Ring",
        "Cyclops Worm",
-       "Octopus"
+       "Octopus",
+       "Head Injury"
       ],
       "good": [
        "Potato",
@@ -22672,6 +22793,7 @@
       "Robot Arm",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -22836,16 +22958,16 @@
      "items": {
       "core": [
        "Grind's Magical Leaf",
-       "Tardigrade",
        "Vigilante Ring",
        "Plant",
-       "Cyclops Worm"
+       "Cyclops Worm",
+       "Octopus"
       ],
       "good": [
-       "Octopus",
        "Potato",
        "Panda",
-       "Warrior Helmet"
+       "Warrior Helmet",
+       "Alien Magic"
       ],
       "favored": [
        "Cake",
@@ -22864,6 +22986,7 @@
       "Robot Arm",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -23023,16 +23146,16 @@
      "items": {
       "core": [
        "Grind's Magical Leaf",
-       "Tardigrade",
        "Vigilante Ring",
        "Octopus",
-       "Cyclops Worm"
+       "Cyclops Worm",
+       "Potato"
       ],
       "good": [
-       "Potato",
        "Panda",
        "Warrior Helmet",
-       "Alien Magic"
+       "Alien Magic",
+       "Glass Cannon"
       ],
       "favored": [
        "Medal",
@@ -23051,6 +23174,7 @@
       "Robot Arm",
       "Ricochet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -23209,11 +23333,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -23233,6 +23357,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -23397,11 +23522,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Robot Arm",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -23421,6 +23546,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -23588,11 +23714,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Potato",
@@ -23611,6 +23737,7 @@
       "Bowler Hat",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -23778,11 +23905,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Robot Arm",
        "Insanity",
-       "Night Goggles"
+       "Night Goggles",
+       "Peaceful Bee"
       ],
       "good": [
        "Giant Belt",
@@ -23791,10 +23918,10 @@
        "Exoskeleton"
       ],
       "favored": [
-       "Peaceful Bee",
        "Blindfold",
        "Leather Vest",
-       "Clover"
+       "Clover",
+       "Gambling Token"
       ]
      },
      "avoidStats": [
@@ -23807,6 +23934,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -23969,17 +24097,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Insanity",
-       "Peaceful Bee"
+       "Peaceful Bee",
+       "Night Goggles"
       ],
       "good": [
-       "Night Goggles",
        "Mammoth",
        "Potato",
-       "Big Arms"
+       "Big Arms",
+       "Exoskeleton"
       ],
       "favored": [
        "Blindfold",
@@ -23998,6 +24126,7 @@
       "Ricochet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -24167,17 +24296,17 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Injection"
+       "Injection",
+       "Bandana"
       ],
       "good": [
        "Night Goggles",
-       "Bandana",
        "Exoskeleton",
-       "Robot Arm"
+       "Robot Arm",
+       "Ricochet"
       ],
       "favored": []
      },
@@ -24191,6 +24320,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -24342,11 +24472,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -24366,6 +24496,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -24526,11 +24657,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -24550,6 +24681,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -24710,11 +24842,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -24734,6 +24866,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -24894,11 +25027,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -24918,6 +25051,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -25079,17 +25213,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Coffee",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Banner"
+       "Banner",
+       "Poisonous Tonic"
       ],
       "good": [
-       "Poisonous Tonic",
        "Exoskeleton",
        "Night Goggles",
-       "Potato"
+       "Potato",
+       "Panda"
       ],
       "favored": []
      },
@@ -25104,6 +25238,7 @@
       "Robot Arm",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -25435,11 +25570,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Insanity",
-       "Claw Tree"
+       "Claw Tree",
+       "Cyclops Worm"
       ],
       "good": [
        "Night Goggles",
@@ -25466,6 +25601,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -25607,11 +25743,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Insanity",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Claw Tree"
       ],
       "good": [
        "Big Arms",
@@ -25638,6 +25774,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -25787,11 +25924,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Pumpkin",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Giant Belt",
@@ -25811,6 +25948,7 @@
       "Robot Arm",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -25981,11 +26119,11 @@
      "items": {
       "core": [
        "Bandana",
-       "Tardigrade",
        "Sharp Bullet",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Insanity"
+       "Insanity",
+       "Sunglasses"
       ],
       "good": [
        "Ricochet",
@@ -26005,6 +26143,7 @@
       "Toxic Sludge",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -26168,11 +26307,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Mammoth"
+       "Mammoth",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -26192,6 +26331,7 @@
       "Ricochet",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -26342,11 +26482,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -26366,6 +26506,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -26523,11 +26664,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -26547,6 +26688,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -26729,11 +26871,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Pumpkin",
        "Insanity",
-       "Vigilante Ring"
+       "Vigilante Ring",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -26753,6 +26895,7 @@
       "Ricochet",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -26924,11 +27067,11 @@
      "items": {
       "core": [
        "Bandana",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Insanity",
        "Giant Belt",
-       "Vigilante Ring"
+       "Vigilante Ring",
+       "Broken Mouth"
       ],
       "good": [
        "Night Goggles",
@@ -26947,6 +27090,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -27111,11 +27255,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Pumpkin",
        "Insanity",
-       "Vigilante Ring"
+       "Vigilante Ring",
+       "Coffee"
       ],
       "good": [
        "Giant Belt",
@@ -27135,6 +27279,7 @@
       "Ricochet",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -27308,17 +27453,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Giant Belt",
        "Grind's Magical Leaf",
        "Pumpkin",
-       "Insanity"
+       "Insanity",
+       "Vigilante Ring"
       ],
       "good": [
-       "Vigilante Ring",
        "Big Arms",
        "Exoskeleton",
-       "Panda"
+       "Panda",
+       "Heavy Bullets"
       ],
       "favored": []
      },
@@ -27332,6 +27477,7 @@
       "Ricochet",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -27503,11 +27649,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -27532,6 +27678,7 @@
       "Toolbox",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -27671,11 +27818,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -27700,6 +27847,7 @@
       "Alloy",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -27841,11 +27989,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Pumpkin"
+       "Pumpkin",
+       "Coffee"
       ],
       "good": [
        "Big Arms",
@@ -27870,6 +28018,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -28436,11 +28585,11 @@
      "items": {
       "core": [
        "Bandana",
-       "Tardigrade",
        "Sharp Bullet",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -28460,6 +28609,7 @@
       "Toxic Sludge",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -28603,17 +28753,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Potato",
-       "Glass Cannon"
+       "Glass Cannon",
+       "Warrior Helmet"
       ],
       "favored": []
      },
@@ -28627,6 +28777,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -28778,17 +28929,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Defective Steroids"
+       "Defective Steroids",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Potato",
-       "Glass Cannon"
+       "Glass Cannon",
+       "Warrior Helmet"
       ],
       "favored": []
      },
@@ -28802,6 +28953,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -28955,11 +29107,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Pumpkin",
-       "Insanity"
+       "Insanity",
+       "Cyclops Worm"
       ],
       "good": [
        "Giant Belt",
@@ -28979,6 +29131,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -29153,17 +29306,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Cape",
        "Grind's Magical Leaf",
-       "Leather Vest"
+       "Leather Vest",
+       "Blindfold"
       ],
       "good": [
        "Potato",
        "Jet Pack",
        "Exoskeleton",
-       "Blindfold"
+       "Clover"
       ],
       "favored": [
        "Helmet",
@@ -29184,6 +29337,7 @@
       "Robot Arm",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -29341,11 +29495,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Cape"
+       "Cape",
+       "Leather Vest"
       ],
       "good": [
        "Mammoth",
@@ -29354,10 +29508,10 @@
        "Jet Pack"
       ],
       "favored": [
-       "Leather Vest",
        "Defective Steroids",
        "Broken Mouth",
-       "Little Muscley Dude"
+       "Little Muscley Dude",
+       "Cake"
       ]
      },
      "avoidStats": [
@@ -29371,6 +29525,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -29515,11 +29670,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Blindfold",
-       "Cape"
+       "Cape",
+       "Pumpkin"
       ],
       "good": [
        "Giant Belt",
@@ -29545,6 +29700,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -29710,10 +29866,10 @@
      "items": {
       "core": [
        "Vigilante Ring",
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Exoskeleton",
@@ -29738,6 +29894,7 @@
       "Decomposing Flesh",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -29881,11 +30038,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Exoskeleton",
@@ -29910,6 +30067,7 @@
       "Decomposing Flesh",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -30065,11 +30223,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Cyclops Worm"
+       "Cyclops Worm",
+       "Defective Steroids"
       ],
       "good": [
        "Potato",
@@ -30093,6 +30251,7 @@
       "Toolbox",
       "Jet Pack"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -30240,11 +30399,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -30264,6 +30423,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -30406,11 +30566,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -30430,6 +30590,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -30597,17 +30758,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Insanity"
+       "Insanity",
+       "Mammoth"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Potato",
-       "Night Goggles"
+       "Night Goggles",
+       "Exoskeleton"
       ],
       "favored": []
      },
@@ -30621,6 +30782,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -30774,11 +30936,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -30798,6 +30960,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -30960,11 +31123,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -30983,6 +31146,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -31145,11 +31309,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Giant Belt"
+       "Giant Belt",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -31169,6 +31333,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -31320,10 +31485,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Glass Cannon",
@@ -31343,6 +31508,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -31489,11 +31655,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Coffee",
-       "Injection"
+       "Injection",
+       "Cyclops Worm"
       ],
       "good": [
        "Robot Arm",
@@ -31513,6 +31679,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -31661,11 +31828,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -31685,6 +31852,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -31848,10 +32016,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Glass Cannon",
@@ -31871,6 +32039,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -32017,11 +32186,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Coffee",
-       "Injection"
+       "Injection",
+       "Cyclops Worm"
       ],
       "good": [
        "Robot Arm",
@@ -32041,6 +32210,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -32185,11 +32355,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -32209,6 +32379,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -32416,11 +32587,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -32439,6 +32610,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -32658,11 +32830,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -32680,6 +32852,7 @@
       "Scope",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -32898,11 +33071,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -32921,6 +33094,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -33131,17 +33305,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Big Arms"
       ],
       "good": [
        "Giant Belt",
-       "Big Arms",
        "Mammoth",
-       "Night Goggles"
+       "Night Goggles",
+       "Exoskeleton"
       ],
       "favored": []
      },
@@ -33153,6 +33327,7 @@
       "Cape",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -33312,17 +33487,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Turret",
        "Book",
        "Grind's Magical Leaf",
-       "Tyler"
+       "Tyler",
+       "Laser Turret"
       ],
       "good": [
        "Explosive Turret",
        "Wolf Helmet",
        "Exoskeleton",
-       "Laser Turret"
+       "Panda"
       ],
       "favored": [
        "Pencil",
@@ -33340,6 +33515,7 @@
       "Decomposing Flesh",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -33480,11 +33656,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Giant Belt"
+       "Giant Belt",
+       "Coffee"
       ],
       "good": [
        "Wolf Helmet",
@@ -33508,6 +33684,7 @@
       "Toolbox",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -33658,11 +33835,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Wolf Helmet",
-       "Fuel Tank"
+       "Fuel Tank",
+       "Insanity"
       ],
       "good": [
        "Giant Belt",
@@ -33686,6 +33863,7 @@
       "Decomposing Flesh",
       "Cape"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -33838,11 +34016,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Robot Arm",
        "Insanity",
-       "Coffee"
+       "Coffee",
+       "Cyclops Worm"
       ],
       "good": [
        "Giant Belt",
@@ -33867,6 +34045,7 @@
       "Bandana",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -34021,17 +34200,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Pumpkin",
        "Insanity",
-       "Broken Mouth"
+       "Broken Mouth",
+       "Giant Belt"
       ],
       "good": [
-       "Giant Belt",
        "Exoskeleton",
        "Night Goggles",
-       "Panda"
+       "Panda",
+       "Poisonous Tonic"
       ],
       "favored": [
        "Ritual",
@@ -34048,6 +34227,7 @@
       "Robot Arm",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -34213,14 +34393,13 @@
        "Ratzilla",
        "Catling Gun",
        "Jellyshield",
-       "Tardigrade",
        "Robot Arm"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Big Arms",
        "Mammoth",
-       "Exoskeleton"
+       "Exoskeleton",
+       "Wolf Helmet"
       ],
       "favored": []
      },
@@ -34230,6 +34409,7 @@
       "Decomposing Flesh",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -34354,14 +34534,14 @@
        "Ratzilla",
        "Catling Gun",
        "Jellyshield",
-       "Tardigrade",
-       "Grind's Magical Leaf"
+       "Grind's Magical Leaf",
+       "Robot Arm"
       ],
       "good": [
-       "Vigilante Ring",
        "Big Arms",
        "Octopus",
-       "Mammoth"
+       "Mammoth",
+       "Panda"
       ],
       "favored": []
      },
@@ -34371,6 +34551,7 @@
       "Ricochet",
       "Jet Pack"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -34518,17 +34699,17 @@
       "core": [
        "Sharp Bullet",
        "Bandana",
-       "Tardigrade",
        "Vigilante Ring",
        "Pumpkin",
        "Robot Arm",
-       "Injection"
+       "Injection",
+       "Glass Cannon"
       ],
       "good": [
        "Night Goggles",
-       "Glass Cannon",
        "Sunglasses",
-       "Cyclops Worm"
+       "Cyclops Worm",
+       "Exoskeleton"
       ],
       "favored": []
      },
@@ -34546,6 +34727,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -34685,17 +34867,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Coffee",
        "Vigilante Ring",
-       "Injection"
+       "Injection",
+       "Banner"
       ],
       "good": [
        "Mammoth",
        "Glass Cannon",
        "Big Arms",
-       "Banner"
+       "Poisonous Tonic"
       ],
       "favored": []
      },
@@ -34713,6 +34895,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -34860,17 +35043,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Coffee",
        "Vigilante Ring",
-       "Injection"
+       "Injection",
+       "Banner"
       ],
       "good": [
        "Mammoth",
        "Glass Cannon",
        "Big Arms",
-       "Banner"
+       "Poisonous Tonic"
       ],
       "favored": []
      },
@@ -34888,6 +35071,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -35035,17 +35219,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Pumpkin",
        "Injection",
-       "Insanity"
+       "Insanity",
+       "Sunglasses"
       ],
       "good": [
        "Giant Belt",
        "Night Goggles",
        "Glass Cannon",
-       "Sunglasses"
+       "Poisonous Tonic"
       ],
       "favored": []
      },
@@ -35063,6 +35247,7 @@
       "Sharp Bullet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -35217,11 +35402,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Injection",
-       "Claw Tree"
+       "Claw Tree",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -35245,6 +35430,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -35405,17 +35591,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Coffee"
+       "Coffee",
+       "Potato"
       ],
       "good": [
-       "Potato",
        "Mammoth",
        "Night Goggles",
-       "Exoskeleton"
+       "Exoskeleton",
+       "Panda"
       ],
       "favored": []
      },
@@ -35430,6 +35616,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -35571,11 +35758,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -35596,6 +35783,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -35779,18 +35967,18 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Coffee",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
+       "Banner",
        "Baby Squid"
       ],
       "good": [
        "Mammoth",
        "Poisonous Tonic",
        "Big Arms",
-       "Banner"
+       "Exoskeleton"
       ],
       "favored": [
        "Potato",
@@ -35808,6 +35996,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -35981,17 +36170,17 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Giant Belt"
       ],
       "good": [
-       "Giant Belt",
        "Exoskeleton",
        "Night Goggles",
-       "Potato"
+       "Potato",
+       "Warrior Helmet"
       ],
       "favored": [
        "Panda",
@@ -36008,6 +36197,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -36170,11 +36360,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Book",
        "Pencil",
+       "Cog",
        "Baby Squid"
       ],
       "good": [
@@ -36184,10 +36374,10 @@
        "Warrior Helmet"
       ],
       "favored": [
-       "Cog",
        "Toolbox",
        "Compass",
-       "Duct Tape"
+       "Duct Tape",
+       "Reinforced Steel"
       ]
      },
      "avoidStats": [
@@ -36199,6 +36389,7 @@
       "Toxic Sludge",
       "Glass Cannon"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -36373,11 +36564,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Book",
        "Pencil",
+       "Cog",
        "Baby Squid"
       ],
       "good": [
@@ -36387,10 +36578,10 @@
        "Warrior Helmet"
       ],
       "favored": [
-       "Cog",
        "Toolbox",
        "Compass",
-       "Duct Tape"
+       "Duct Tape",
+       "Reinforced Steel"
       ]
      },
      "avoidStats": [
@@ -36402,6 +36593,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -36563,11 +36755,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Book",
        "Pencil",
+       "Cog",
        "Baby Squid"
       ],
       "good": [
@@ -36577,10 +36769,10 @@
        "Warrior Helmet"
       ],
       "favored": [
-       "Cog",
        "Toolbox",
        "Compass",
-       "Duct Tape"
+       "Duct Tape",
+       "Reinforced Steel"
       ]
      },
      "avoidStats": [
@@ -36592,6 +36784,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -36750,23 +36943,23 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Book",
-       "Pencil"
+       "Pencil",
+       "Exoskeleton"
       ],
       "good": [
-       "Exoskeleton",
        "Panda",
        "Warrior Helmet",
-       "Octopus"
+       "Octopus",
+       "Toolbox"
       ],
       "favored": [
        "Cog",
-       "Toolbox",
        "Duct Tape",
-       "Compass"
+       "Compass",
+       "Reinforced Steel"
       ]
      },
      "avoidStats": [
@@ -36778,6 +36971,7 @@
       "Toxic Sludge",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -36927,11 +37121,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Exoskeleton",
+       "Book",
        "Baby Squid"
       ],
       "good": [
@@ -36941,10 +37135,10 @@
        "Night Goggles"
       ],
       "favored": [
-       "Book",
        "Pencil",
        "Cog",
-       "Duct Tape"
+       "Duct Tape",
+       "Compass"
       ]
      },
      "avoidStats": [
@@ -36956,6 +37150,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -37108,11 +37303,11 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Bandana"
+       "Bandana",
+       "Cyclops Worm"
       ],
       "good": [
        "Ricochet",
@@ -37132,6 +37327,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -37276,18 +37472,18 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Defective Steroids",
+       "Mammoth",
        "Baby Squid"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Potato",
-       "Glass Cannon"
+       "Glass Cannon",
+       "Warrior Helmet"
       ],
       "favored": []
      },
@@ -37301,6 +37497,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -37443,11 +37640,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -37467,6 +37664,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -37611,18 +37809,18 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Defective Steroids",
+       "Mammoth",
        "Baby Squid"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Potato",
-       "Glass Cannon"
+       "Glass Cannon",
+       "Warrior Helmet"
       ],
       "favored": []
      },
@@ -37636,6 +37834,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -37778,11 +37977,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -37802,6 +38001,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -37944,11 +38144,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Broken Mouth"
       ],
       "good": [
        "Exoskeleton",
@@ -37968,6 +38168,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -38129,11 +38330,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Coffee",
        "Vigilante Ring",
        "Banner",
        "Gummy Berserker",
+       "Glasses",
        "Ashes"
       ],
       "good": [
@@ -38154,6 +38355,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -38298,18 +38500,18 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Cape",
        "Peaceful Bee",
        "Glasses",
+       "Grind's Magical Leaf",
        "Ashes"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Night Goggles",
        "Jet Pack",
-       "Robot Arm"
+       "Robot Arm",
+       "Potato"
       ],
       "favored": []
      },
@@ -38323,6 +38525,7 @@
       "Toolbox",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -38474,11 +38677,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Glasses"
+       "Glasses",
+       "Coffee"
       ],
       "good": [
        "Night Goggles",
@@ -38497,6 +38700,7 @@
       "Alloy",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -38645,11 +38849,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Coffee",
        "Vigilante Ring",
        "Banner",
        "Gummy Berserker",
+       "Glasses",
        "Ashes"
       ],
       "good": [
@@ -38670,6 +38874,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -38820,11 +39025,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Glasses"
+       "Glasses",
+       "Coffee"
       ],
       "good": [
        "Night Goggles",
@@ -38843,6 +39048,7 @@
       "Alloy",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -38986,11 +39192,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Gummy Berserker",
        "Grind's Magical Leaf",
+       "Glasses",
        "Ashes"
       ],
       "good": [
@@ -39011,6 +39217,7 @@
       "Bandana",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -39159,11 +39366,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Baby Squid"
       ],
       "good": [
@@ -39183,6 +39390,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -39332,11 +39540,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -39355,6 +39563,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -39515,11 +39724,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -39538,6 +39747,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -39698,16 +39908,16 @@
      "items": {
       "core": [
        "Coffee",
-       "Tardigrade",
        "Banner",
        "Gummy Berserker",
-       "Vigilante Ring"
+       "Vigilante Ring",
+       "Poisonous Tonic"
       ],
       "good": [
        "Robot Arm",
-       "Poisonous Tonic",
        "Small Magazine",
-       "Giant Belt"
+       "Giant Belt",
+       "Exoskeleton"
       ],
       "favored": [
        "Panda",
@@ -39726,6 +39936,7 @@
       "Bandana",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -39894,11 +40105,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Insanity",
-       "Claw Tree"
+       "Claw Tree",
+       "Sunglasses"
       ],
       "good": [
        "Night Goggles",
@@ -39923,6 +40134,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -40103,10 +40315,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Turret",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -40131,6 +40343,7 @@
       "Decomposing Flesh",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -40275,16 +40488,16 @@
       "core": [
        "Turret",
        "Robot Arm",
-       "Tardigrade",
        "Laser Turret",
        "Explosive Turret",
+       "Grind's Magical Leaf",
        "Baby Squid"
       ],
       "good": [
-       "Grind's Magical Leaf",
        "Tyler",
        "Exoskeleton",
-       "Vigilante Ring"
+       "Vigilante Ring",
+       "Panda"
       ],
       "favored": [
        "Pencil",
@@ -40302,6 +40515,7 @@
       "Ricochet",
       "Wolf Helmet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -40440,10 +40654,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Turret"
+       "Turret",
+       "Insanity"
       ],
       "good": [
        "Mammoth",
@@ -40467,6 +40681,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -40632,11 +40847,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Baby Squid"
       ],
       "good": [
@@ -40657,6 +40872,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -40810,17 +41026,17 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Defective Steroids",
+       "Mammoth",
        "Baby Squid"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Night Goggles"
       ],
       "favored": []
      },
@@ -40833,6 +41049,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -40999,11 +41216,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Mammoth"
+       "Mammoth",
+       "Injection"
       ],
       "good": [
        "Big Arms",
@@ -41023,6 +41240,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -41175,11 +41393,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Baby Squid"
       ],
       "good": [
@@ -41200,6 +41418,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -41352,11 +41571,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Pumpkin",
-       "Insanity"
+       "Insanity",
+       "Injection"
       ],
       "good": [
        "Giant Belt",
@@ -41376,6 +41595,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -41535,11 +41755,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Baby Squid"
       ],
       "good": [
@@ -41559,6 +41779,7 @@
       "Toolbox",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -41725,11 +41946,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Claw Tree"
+       "Claw Tree",
+       "Coffee"
       ],
       "good": [
        "Potato",
@@ -41753,6 +41974,7 @@
       "Tractor",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -41915,11 +42137,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Claw Tree",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -41929,10 +42151,10 @@
        "Glass Cannon"
       ],
       "favored": [
-       "Defective Steroids",
        "Little Muscley Dude",
        "Mastery",
-       "Charcoal"
+       "Charcoal",
+       "Poisonous Tonic"
       ]
      },
      "avoidStats": [
@@ -41944,6 +42166,7 @@
       "Decomposing Flesh",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -42111,17 +42334,17 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Injection"
+       "Injection",
+       "Bandana"
       ],
       "good": [
        "Night Goggles",
-       "Bandana",
        "Robot Arm",
-       "Exoskeleton"
+       "Exoskeleton",
+       "Ricochet"
       ],
       "favored": [
        "Potato",
@@ -42140,6 +42363,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -42291,11 +42515,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
        "Insanity",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -42321,6 +42545,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -42472,11 +42697,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
        "Insanity",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -42502,6 +42727,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -42655,11 +42881,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -42684,6 +42910,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -42831,11 +43058,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Baby Squid"
       ],
       "good": [
@@ -42861,6 +43088,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -43008,10 +43236,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Exoskeleton",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -43031,6 +43259,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -43181,11 +43410,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Baby Squid"
       ],
       "good": [
@@ -43206,6 +43435,7 @@
       "Alloy",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -43357,18 +43587,18 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Insanity",
+       "Mammoth",
        "Baby Squid"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Night Goggles",
-       "Potato"
+       "Potato",
+       "Exoskeleton"
       ],
       "favored": []
      },
@@ -43382,6 +43612,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -43542,10 +43773,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Exoskeleton",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -43565,6 +43796,7 @@
       "Alloy",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -43711,18 +43943,18 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Defective Steroids",
+       "Mammoth",
        "Baby Squid"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Night Goggles"
       ],
       "favored": []
      },
@@ -43736,6 +43968,7 @@
       "Ricochet",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -43879,11 +44112,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
        "Bandana",
+       "Sunglasses",
        "Baby Squid"
       ],
       "good": [
@@ -43904,6 +44137,7 @@
       "Ricochet",
       "Mastery"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -44062,10 +44296,10 @@
      "items": {
       "core": [
        "Robot Arm",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Exoskeleton",
+       "Defective Steroids",
        "Baby Squid"
       ],
       "good": [
@@ -44075,10 +44309,10 @@
        "Night Goggles"
       ],
       "favored": [
-       "Defective Steroids",
        "Claw Tree",
        "Mastery",
-       "Broken Mouth"
+       "Broken Mouth",
+       "Little Muscley Dude"
       ]
      },
      "avoidStats": [
@@ -44090,6 +44324,7 @@
       "Alloy",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -44232,18 +44467,18 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Defective Steroids",
+       "Mammoth",
        "Baby Squid"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Night Goggles"
+       "Night Goggles",
+       "Potato"
       ],
       "favored": [
        "Claw Tree",
@@ -44262,6 +44497,7 @@
       "Decomposing Flesh",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -44415,11 +44651,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -44428,10 +44664,10 @@
        "Potato"
       ],
       "favored": [
-       "Claw Tree",
        "Mastery",
        "Charcoal",
-       "Little Muscley Dude"
+       "Little Muscley Dude",
+       "Broken Mouth"
       ]
      },
      "avoidStats": [
@@ -44444,6 +44680,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -44605,11 +44842,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Night Goggles",
@@ -44629,6 +44866,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -44774,11 +45012,11 @@
      "items": {
       "core": [
        "Sharp Bullet",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
-       "Injection"
+       "Injection",
+       "Cyclops Worm"
       ],
       "good": [
        "Robot Arm",
@@ -44798,6 +45036,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -44951,11 +45190,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -44975,6 +45214,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -45132,11 +45372,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Robot Arm",
-       "Insanity"
+       "Insanity",
+       "Coffee"
       ],
       "good": [
        "Night Goggles",
@@ -45156,6 +45396,7 @@
       "Bandana",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -45307,11 +45548,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
-       "Insanity"
+       "Insanity",
+       "Claw Tree"
       ],
       "good": [
        "Mammoth",
@@ -45331,6 +45572,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -45489,11 +45731,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Pumpkin",
        "Insanity",
        "Coffee",
+       "Sunglasses",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -45515,6 +45757,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -45689,11 +45932,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Pumpkin",
        "Giant Belt",
        "Insanity",
+       "Sunglasses",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -45715,6 +45958,7 @@
       "Sharp Bullet",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -45893,11 +46137,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Insanity",
        "Pumpkin",
        "Cyclops Worm",
+       "Injection",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -45919,6 +46163,7 @@
       "Ricochet",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -46100,11 +46345,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -46126,6 +46371,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -46268,11 +46514,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -46294,6 +46540,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -46436,11 +46683,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Robot Arm",
        "Insanity",
+       "Broken Mouth",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -46462,6 +46709,7 @@
       "Alloy",
       "Decomposing Flesh"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -46622,11 +46870,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Injection",
        "Pumpkin",
        "Insanity",
+       "Cyclops Worm",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -46651,6 +46899,7 @@
       "Sharp Bullet",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -46792,11 +47041,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Injection",
        "Cyclops Worm",
        "Insanity",
+       "Pumpkin",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -46821,6 +47070,7 @@
       "Sharp Bullet",
       "Mastery"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -46956,11 +47206,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Turret",
        "Laser Turret",
        "Explosive Turret",
+       "Book",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -46984,6 +47234,7 @@
       "Toxic Sludge",
       "Wolf Helmet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -47109,11 +47360,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Insanity",
+       "Coffee",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -47141,6 +47392,7 @@
       "Toolbox",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -47272,11 +47524,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Claw Tree",
+       "Defective Steroids",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -47304,6 +47556,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -47465,11 +47718,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Mammoth",
+       "Insanity",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -47491,6 +47744,7 @@
       "Alloy",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -47645,11 +47899,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
        "Pumpkin",
+       "Sunglasses",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -47671,6 +47925,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -47839,11 +48094,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -47864,6 +48119,7 @@
       "Bowler Hat",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -48019,11 +48275,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -48045,6 +48301,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -48200,19 +48457,19 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
        "Cyclops Worm",
+       "Exoskeleton",
        "Bleeding Turret",
        "Dart Trap"
       ],
       "good": [
        "Robot Arm",
-       "Exoskeleton",
        "Night Goggles",
-       "Warrior Helmet"
+       "Warrior Helmet",
+       "Potato"
       ],
       "favored": []
      },
@@ -48226,6 +48483,7 @@
       "Toolbox",
       "Scope"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -48371,19 +48629,19 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Defective Steroids",
+       "Mammoth",
        "Bleeding Turret",
        "Dart Trap"
       ],
       "good": [
-       "Mammoth",
        "Big Arms",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Night Goggles"
       ],
       "favored": []
      },
@@ -48397,6 +48655,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -48550,11 +48809,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Giant Belt",
        "Insanity",
+       "Coffee",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -48581,6 +48840,7 @@
       "Decomposing Flesh",
       "Tractor"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -48740,19 +49000,19 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Giant Belt",
        "Insanity",
+       "Wolf Helmet",
        "Bleeding Turret",
        "Dart Trap"
       ],
       "good": [
-       "Wolf Helmet",
        "Night Goggles",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Poisonous Tonic"
       ],
       "favored": [
        "Fuel Tank",
@@ -48771,6 +49031,7 @@
       "Tractor",
       "Toxic Sludge"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -48941,19 +49202,19 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Coffee",
+       "Mammoth",
        "Bleeding Turret",
        "Dart Trap"
       ],
       "good": [
-       "Mammoth",
        "Potato",
        "Big Arms",
-       "Poisonous Tonic"
+       "Poisonous Tonic",
+       "Night Goggles"
       ],
       "favored": []
      },
@@ -48967,6 +49228,7 @@
       "Alloy",
       "Bandana"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -49122,11 +49384,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Pumpkin",
        "Insanity",
+       "Injection",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -49148,6 +49410,7 @@
       "Sharp Bullet",
       "Robot Arm"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -49294,11 +49557,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Injection",
        "Insanity",
+       "Cyclops Worm",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -49320,6 +49583,7 @@
       "Robot Arm",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -49468,11 +49732,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Defective Steroids",
+       "Coffee",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -49494,6 +49758,7 @@
       "Ricochet",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -49636,11 +49901,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -49662,6 +49927,7 @@
       "Bowler Hat",
       "Toolbox"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -49817,19 +50083,19 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Grind's Magical Leaf",
        "Vigilante Ring",
        "Pumpkin",
        "Insanity",
+       "Giant Belt",
        "Bleeding Turret",
        "Dart Trap"
       ],
       "good": [
-       "Giant Belt",
        "Night Goggles",
        "Exoskeleton",
-       "Potato"
+       "Potato",
+       "Panda"
       ],
       "favored": []
      },
@@ -49843,6 +50109,7 @@
       "Robot Arm",
       "Sharp Bullet"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -50026,11 +50293,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -50052,6 +50319,7 @@
       "Alloy",
       "Bowler Hat"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -50211,11 +50479,11 @@
      },
      "items": {
       "core": [
-       "Tardigrade",
        "Robot Arm",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Claw Tree",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -50237,6 +50505,7 @@
       "Toolbox",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",
@@ -50383,10 +50652,10 @@
      "items": {
       "core": [
        "Coffee",
-       "Tardigrade",
        "Vigilante Ring",
        "Grind's Magical Leaf",
        "Insanity",
+       "Gummy Berserker",
        "Bleeding Turret",
        "Dart Trap"
       ],
@@ -50409,6 +50678,7 @@
       "Robot Arm",
       "Alloy"
      ],
+     "tardigrade": "buy",
      "phases": [
       {
        "waves": "1 to 20",

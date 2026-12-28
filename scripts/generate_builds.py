@@ -796,14 +796,22 @@ def enemy_item(item, build, character):
 
     Against each of the three enemies, it must add more than the tier II upgrades of the same price.
     """
-    if item["name"] == "Tardigrade" and hurts_itself(build, character):
-        return None
     values = [ENEMY_ITEMS[item["name"]](build, CHARACTERS[character], foe) for foe in ENEMIES]
     least = number(item["price"]) / UPGRADE_PRICE * build["runs"][-1]["gain"]
     return min(values) if min(values) > max(least, 0) else None
 
 
 UPGRADE_PRICE = upgrade_price()
+
+
+def tardigrade_advice(build, character):
+    """Almost every build of Endless buys Tardigrade, so a common note replaces it among the key items."""
+    banned, item = ENTRIES[character]["banned"], ITEMS["Tardigrade"]
+    if not mode.endless or item["name"] in banned["items"] or set(item["tags"]) & set(banned["groups"]):
+        return None
+    if hurts_itself(build, character):
+        return "avoid"
+    return "buy" if enemy_item(item, build, character) else None
 
 
 def pick_items(build, character):
@@ -817,6 +825,8 @@ def pick_items(build, character):
         for item in DATA["items"]:
             if (item["set"] != item_set or number(item["price"]) == 0 or item["name"] in banned["items"] + special
                     or set(item["tags"]) & set(banned["groups"]) or (profile.get("builder_turret") and "spawn" in item)):
+                continue
+            if mode.endless and item["name"] == "Tardigrade":  # see tardigrade_advice
                 continue
             if mode.endless and item["name"] in ENEMY_ITEMS:
                 value = enemy_item(item, build, character)
@@ -1050,7 +1060,7 @@ def describe(build, character, builds):
             "weapons": [{"name": w["name"], "count": n} for w, n in weapons],
             "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
             "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
-            "avoidStats": unused, "avoidItems": avoid,
+            "avoidStats": unused, "avoidItems": avoid, **({"tardigrade": advice} if (advice := tardigrade_advice(build, character)) else {}),
             "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": todo}
                        for point, percent, (waves, goal, todo) in zip(mode.points[-mode.measured:], phase_strength(build, builds), (
                            ("1 to 20", "Preparation", first), ("21 to 30", "Growth", second), ("31 to 40", "Survival", third))

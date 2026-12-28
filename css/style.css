@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 .key-items button { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tier, transparent) 40%, transparent); }
 .key-items .tier { position: absolute; top: 4px; left: 4px; }
 .key-items button:not(:has(.icon)) .tier { position: static; }
-.key-items button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 72px; padding: 6px 2px; border: 0; border-radius: 10px; background: var(--surface); font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
+.key-items button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 72px; padding: 6px 2px; border: 0; border-radius: 10px; background: var(--surface); font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
 .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .phases li { padding: 6px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; }
 .state-pos { background: var(--pos-bg); color: var(--pos); }
@@ -180,6 +180,11 @@ tbody th { font-weight: 600; }
 .term { padding: 0; border: 0; background: none; font: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: help; }
 .item .term { min-height: 40px; }
 .term:hover { color: var(--accent); }
+/* Help on a section: the target is 44 px, mostly above the title so that it does not cover the cards below. */
+.heading { display: flex; align-items: flex-start; }
+.help { width: 44px; height: 44px; margin: -18px 0 -8px -8px; padding-top: 9px; text-align: center; text-decoration: none; }
+.help span { display: inline-block; width: 18px; height: 18px; border: 1px solid var(--control); border-radius: 50%; color: var(--text-muted); font-size: 11px; font-weight: 700; line-height: 16px; }
+.help:hover span { border-color: var(--accent); color: var(--accent); }
 .tooltip { position: fixed; z-index: 2; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 12px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface-alt); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
 .tooltip .title { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 
