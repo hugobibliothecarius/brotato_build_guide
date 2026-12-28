@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Brotato Build Guide: two or three Danger 5 builds for each character, with weapons, upgrades, stats and items.">
+<meta name="description" content="Select a Brotato character to see its calculated Danger 5 builds: weapons, stats, upgrades and items, for the base game, Abyssal Terrors and Primal Dread.">
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,13 +18,17 @@
     <div class="top">
       <h1 id="title">Brotato Builds</h1>
       <div class="chips" role="group" aria-label="Expansions included">
-        <button type="button" class="chip" id="abyssal-terrors" title="Abyssal Terrors" aria-label="Abyssal Terrors"><span>Abyssal</span></button>
-        <button type="button" class="chip" id="primal-dread" title="Primal Dread" aria-label="Primal Dread"><span>Primal</span></button>
+        <button type="button" class="chip abyssal-terrors" id="abyssal-terrors" title="Abyssal Terrors" aria-label="Abyssal Terrors"><span>Abyssal</span></button>
+        <button type="button" class="chip primal-dread" id="primal-dread" title="Primal Dread" aria-label="Primal Dread"><span>Primal</span></button>
       </div>
     </div>
+    <p class="muted small">Select a character: Danger 5 weapons, stats and items.</p>
     <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false"></div>
-    <p class="visually-hidden" id="found" role="status"></p>
-    <p class="muted" id="none" hidden>No character has this name in the chosen expansions.</p>
+    <p class="muted small found" id="found" role="status"></p>
+    <div id="none" hidden>
+      <p>No character has this name in the chosen expansions.</p>
+      <button type="button" class="reset" id="reset">Reset filters</button>
+    </div>
     <ul class="characters" id="characters" aria-label="Characters"></ul>
   </section>
 

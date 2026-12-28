@@ -2,6 +2,7 @@
 
 const STORAGE_KEY = "brotato-build-guide";
 const EXPANSIONS = { "abyssal-terrors": "Abyssal Terrors", "primal-dread": "Primal Dread" };
+const SHORT_NAMES = { "abyssal-terrors": "Abyssal", "primal-dread": "Primal" };
 const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 
 /* Page state. The address keeps the character and the build, such as #brawler or #brawler--six-fists.
@@ -147,13 +148,15 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") hide
 document.addEventListener("scroll", hideTooltip, { passive: true });
 window.addEventListener("resize", hideTooltip);
 
-/* Screen 1. */
+/* Screen 1. The badge names the expansion of a character, so that the color is never alone. */
+const badge = set => set === "base" ? "" : '<span class="badge ' + set + '" title="' + EXPANSIONS[set] + '">' + SHORT_NAMES[set] + "</span>";
 function renderList() {
   const words = slug($("search").value).split("-").filter(Boolean);
   const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
   $("characters").innerHTML = found.map(c => '<li><a href="' + address(c.character) + '">' + icon("characters", c.character, "portrait") +
-    '<span class="name" title="' + escapeHtml(c.character) + '">' + escapeHtml(c.character) + "</span></a></li>").join("");
-  $("found").textContent = found.length + (found.length === 1 ? " character" : " characters");
+    '<span class="name">' + escapeHtml(c.character) + "</span>" + badge(game.characters[c.character].set) + "</a></li>").join("");
+  const total = guide.characters.length;
+  $("found").textContent = (found.length < total ? found.length + " of " : "") + total + " characters";
   $("none").hidden = found.length > 0;
 }
 
@@ -266,6 +269,13 @@ $("search").addEventListener("input", () => { if (guide) renderList(); });
 $("search").addEventListener("keydown", event => {
   const first = $("characters").querySelector("a");
   if (event.key === "Enter" && $("search").value && first) go(first.getAttribute("href"));
+});
+$("reset").addEventListener("click", () => {
+  $("search").value = "";
+  state.expansions = new Set(Object.keys(EXPANSIONS));
+  saveExpansions();
+  render();
+  $("search").focus();
 });
 function openBuild(button) {
   const first = button === $("tabs").firstElementChild;

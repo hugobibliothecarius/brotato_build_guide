@@ -27,6 +27,8 @@
   --neg-bg: rgba(248, 113, 113, 0.12);
   --neu: #b4bdcb;
   --neu-bg: rgba(148, 163, 184, 0.14);
+  --abyssal: #67d4e8;
+  --primal: #f4a3d0;
   --t1: #c9c2ba;
   --t2: #74b3f2;
   --t3: #c497f3;
@@ -54,20 +56,26 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #name:focus { outline: none; }
 
-/* Screen 1: title, expansions, search that stays visible, grid. */
+/* Screen 1: title, expansions, search that stays visible, number of characters, grid.
+   An expansion has the same color on its filter and on its characters. */
+.abyssal-terrors { --set: var(--abyssal); }
+.primal-dread { --set: var(--primal); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .chips { display: flex; gap: 4px; }
 .chip { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .chip span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.chip[aria-pressed="true"] span { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.chip[aria-pressed="true"] span { border-color: var(--set); background: var(--set); color: var(--on-accent); }
 .chip[aria-pressed="true"] span::before { content: "✓ " / ""; }
-.search-row { position: sticky; top: 0; z-index: 1; padding: 4px 0 12px; background: var(--bg); }
+.search-row { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--bg); }
+.found { margin-bottom: 8px; }
+.reset { min-height: 44px; margin-top: 12px; padding: 0 16px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); font-weight: 600; cursor: pointer; }
 .search { width: 100%; height: 44px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 10px; }
 .search::placeholder { color: var(--text-muted); opacity: 1; }
 .characters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.characters a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 6px 4px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
+.characters a { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; min-height: 92px; padding: 6px 2px 8px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
 .characters a:hover { background: var(--surface-alt); }
-.characters .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.characters .name { max-width: 100%; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.badge { margin-top: auto; padding: 0 5px; border: 1px solid var(--set); border-radius: 4px; color: var(--set); font-size: 10px; line-height: 14px; }
 
 /* Screen 2: name, builds in tabs, then the blocks in the order of a run. */
 .identity { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 8px; }
@@ -132,6 +140,10 @@ details[open] summary::after { content: "−" / ""; }
 
 .footer { padding-bottom: 24px; color: var(--text-muted); font-size: 12px; }
 .footer p + p { margin-top: 4px; }
+
+/* Narrow phone: smaller names, so that the longest one fits on its card. */
+@media (max-width: 399px) { .characters { gap: 6px; } .characters a { padding-inline: 1px; font-size: 11px; } }
+@media (max-width: 339px) { .characters { grid-template-columns: repeat(3, 1fr); } }
 
 /* Wider screen: more columns in the grid, more room for the plan. */
 @media (min-width: 720px) {
