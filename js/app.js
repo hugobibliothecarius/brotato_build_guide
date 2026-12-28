@@ -5,11 +5,15 @@ const EXPANSIONS = { "abyssal-terrors": "Abyssal Terrors", "primal-dread": "Prim
 const SHORT_NAMES = { "abyssal-terrors": "Abyssal", "primal-dread": "Primal" };
 const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 
-/* Page state. The address keeps the character and the build, such as #brawler or #brawler--six-fists.
+const MODES = { "danger-5": { name: "Danger 5", file: "./data/builds.json", address: "" }, endless: { name: "Endless", file: "./data/builds_endless.json", address: "endless" } };
+
+/* Page state. The address keeps the mode, the character and the build, such as #brawler, #brawler--six-fists
+   or #endless/brawler.
    Without a character, the page shows the grid. The browser keeps the expansions and the last characters opened. */
-const state = { character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)), recent: [] };
+const state = { mode: "danger-5", character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)), recent: [] };
 const RECENT = 4;
-let guide = null;   // data/builds.json
+const guides = {};  // data/builds.json and data/builds_endless.json, by mode. The second one loads when it is chosen.
+let guide = null;   // the one of the chosen mode
 const game = {};    // data/game.json, by name
 let icons = null;   // assets/icons/icons.json. Without the icons folder, the page shows no icon.
 
@@ -38,9 +42,14 @@ function saveChoices() {
 }
 
 /* Address of a character or of one of its builds. The first build is the default one. */
-const address = (character, build) => "#" + slug(character) + (build ? "--" + slug(build) : "");
+const address = (character, build, mode = state.mode) =>
+  "#" + [MODES[mode].address, character && slug(character) + (build ? "--" + slug(build) : "")].filter(Boolean).join("/");
+const inEndless = () => /^#endless(\/|$)/.test(location.hash);
+const readMode = () => { state.mode = inEndless() ? "endless" : "danger-5"; };
+/* The builds of the mode must be loaded first. */
 function readAddress() {
-  const [character, build] = location.hash.slice(1).split("--");
+  const [character, build] = location.hash.replace(/^#(endless(\/|$))?/, "").split("--");
+  guide = guides[state.mode];
   const entry = guide.characters.find(c => slug(c.character) === character);
   state.character = entry ? entry.character : null;
   const found = entry && [...entry.builds, ...(entry.withoutExpansions || [])].find(b => slug(b.name) === build);
@@ -71,7 +80,7 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return "<li>" + icon("weapons", name, size) + '<div><span class="count">' + count + "×</span> <strong>" + term(name, name) + "</strong></div></li>";
 }
-const keyItem = item => '<li><button type="button" class="term" data-term="' + escapeHtml(item.name) + '">' + icon("items", item.name, "medium") +
+const keyItem = item => '<li><button type="button" class="term" data-term="' + escapeHtml(item.name) + '">' + tierBadge(item.tier) + icon("items", item.name, "medium") +
   "<span>" + escapeHtml(item.name) + "</span></button></li>";
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
@@ -200,12 +209,21 @@ function phaseBadge(phase) {
   const [color, sign, word] = phase.strength >= guide.meta.thresholds.strong ? ["pos", "▲", "Strong"] : phase.strength >= guide.meta.thresholds.average ? ["neu", "=", "Average"] : ["neg", "▼", "Weak"];
   return '<li class="state-' + color + '">Wave ' + phase.at + " · " + phase.strength + "%<br>" + sign + " " + word + "</li>";
 }
+/* Under the name of the build: its weapons, or the stat that protects it when it has no weapon. */
+const buildHint = build => icons && build.weapons.length ? build.weapons.slice(0, 3).map(w => icon("weapons", w.name, "small")).join("") :
+  build.weapons.length ? "" : escapeHtml(build.name.split(" and ").pop());
+const percent = (value, isPercent) => value + (isPercent ? "%" : "");
+function breakdownRow(line) {
+  const part = value => "<td>" + (value ? (value > 0 ? "+" : "−") + percent(Math.abs(value), line.percent) : "–") + "</td>";
+  return '<tr><th scope="row">' + escapeHtml(line.stat) + "</th>" + part(line.character) + part(line.weapons) + part(line.upgrades) + "<td><strong>" + percent(line.total, line.percent) + "</strong></td></tr>";
+}
 function renderBuild(entry) {
   const builds = buildsOf(entry), chosen = Math.max(0, builds.findIndex(b => b.name === state.build)), build = builds[chosen];
   $("tabs").hidden = builds.length < 2;
   $("tabs").innerHTML = builds.map((b, i) =>
     '<button type="button" role="tab" id="tab-' + i + '" aria-controls="build" aria-selected="' + (i === chosen) + '" tabindex="' + (i === chosen ? 0 : -1) +
-    '" title="' + escapeHtml(b.name) + '" data-build="' + escapeHtml(b.name) + '">Build ' + (i + 1) + "<span>" + b.strength + "%</span></button>").join("");
+    '" title="' + escapeHtml(b.name) + '" aria-label="Build ' + (i + 1) + ", " + b.strength + "%, " + escapeHtml(b.name) + '" data-build="' + escapeHtml(b.name) + '">Build ' + (i + 1) +
+    ' <span class="percent">' + b.strength + '%</span><span class="hint-icons">' + buildHint(b) + "</span></button>").join("");
   $("build").setAttribute("aria-labelledby", "tab-" + chosen);
 
   const many = build.weapons.length > 2;
@@ -217,6 +235,8 @@ function renderBuild(entry) {
       (build.lateWeapons.length ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "");
   $("stats").innerHTML = build.upgrades.slice(0, STATS_SHOWN).map((stat, i) =>
     "<li><span><b>#" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
+  const last = build.phases[build.phases.length - 1].at;
+  $("stats-hint").textContent = "Target values by wave " + last + ".";
   const core = itemsOf(build.items.core);
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
@@ -231,21 +251,33 @@ function renderBuild(entry) {
   $("favored-box").hidden = !$("favored").innerHTML;
   $("avoid").innerHTML = build.avoidStats.map(stat => row("", "<strong>" + escapeHtml(stat) + '</strong> <span class="muted">upgrades</span>')).join("") +
     itemsOf(build.avoidItems).map(itemRow).join("");
-  $("evidence").textContent = guide.notice + " " + guide.strength;
+  $("parameters").innerHTML = [["Mode", MODES[state.mode].name], ["Waves measured", guide.meta.waves.join(", ")],
+    ["Upgrade strategy", "Best gain first, " + build.upgradeCount + " tier II upgrades, items included"], ["Game version", guide.meta.gameVersion]]
+    .map(([key, value]) => "<div><dt>" + key + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");
+  $("breakdown-hint").textContent = "Estimated values at wave " + last + ". “Character” includes levels, waves and converted stats.";
+  $("breakdown").innerHTML = build.stats.map(breakdownRow).join("");
   $("why").innerHTML = build.why.map(reason => "<li>" + withTerms(reason) + "</li>").join("");
 }
 
 function render() {
   hideTooltip();
   for (const id of Object.keys(EXPANSIONS)) $(id).setAttribute("aria-pressed", state.expansions.has(id));
+  $("game-version").textContent = guide.meta.gameVersion;
+  $("generated").textContent = guide.meta.generated;
+  $("mode-name").textContent = MODES[state.mode].name;
   const entry = guide.characters.find(c => c.character === state.character);
+  document.querySelectorAll(".modes").forEach(nav => {
+    nav.innerHTML = Object.entries(MODES).map(([mode, { name }]) =>
+      '<a href="' + address(state.character, "", mode) + '"' + (mode === state.mode ? ' aria-current="true"' : "") + ">" + name + "</a>").join("");
+  });
+  document.querySelector(".back").setAttribute("href", address());
   const missing = entry && !owned(game.characters[entry.character].set);
   const shown = entry && !missing;
   $("message").hidden = !missing;
   if (missing) $("message").textContent = entry.character + " needs the expansion " + EXPANSIONS[game.characters[entry.character].set] + ".";
   $("list-screen").hidden = shown;
   $("character-screen").hidden = !shown;
-  document.title = (shown ? entry.character + " – " : "") + "Brotato Build Guide";
+  document.title = (shown ? entry.character + " – " : "") + (state.mode === "endless" ? "Endless – " : "") + "Brotato Build Guide";
   if (shown && state.recent[0] !== entry.character) {
     state.recent = [entry.character, ...state.recent.filter(name => name !== entry.character)].slice(0, 2 * RECENT);
     saveChoices();
@@ -263,7 +295,9 @@ function go(hash) {
   history.pushState(null, "", hash);
   follow(before);
 }
-function follow(before) {
+async function follow(before) {
+  readMode();
+  if (!guides[state.mode] && !await loadMode()) return;
   readAddress();
   render();
   if (state.character === before) return;
@@ -329,8 +363,21 @@ async function load(file) {
   if (!response.ok) throw new Error(file + ": " + response.status);
   return response.json();
 }
-Promise.all([load("./data/builds.json"), load("./data/game.json"), load("./assets/icons/icons.json").catch(() => null)]).then(([builds, data, places]) => {
-  guide = builds;
+function showError(error) {
+  console.error(error);
+  $("message").textContent = "The builds could not be loaded. Reload the page to try again.";
+  $("message").hidden = false;
+}
+async function loadMode() {
+  const mode = state.mode;
+  try {
+    guides[mode] = await load(MODES[mode].file);
+    return mode === state.mode;
+  } catch (error) { showError(error); return false; }
+}
+readMode();
+Promise.all([loadMode(), load("./data/game.json"), load("./assets/icons/icons.json").catch(() => null)]).then(([ready, data, places]) => {
+  if (!ready) return;
   icons = places;
   if (icons) {
     document.documentElement.style.setProperty("--icon-columns", icons.columns);
@@ -340,12 +387,7 @@ Promise.all([load("./data/builds.json"), load("./data/game.json"), load("./asset
   for (const part of ["characters", "weapons", "items", "classes"]) game[part] = byName(data[part]);
   game.upgrades = byName(data.upgrades, "stat");
   prepareTerms();
-  $("game-version").textContent = guide.meta.gameVersion;
-  $("generated").textContent = guide.meta.generated;
   loadChoices();
   readAddress();
   render();
-}).catch(error => {
-  console.error(error);
-  $("message").textContent = "The builds could not be loaded. Reload the page to try again.";
-});
+}).catch(showError);

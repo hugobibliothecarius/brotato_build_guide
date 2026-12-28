@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Select a Brotato character to see its calculated Danger 5 builds: weapons, stats, upgrades and items, for the base game, Abyssal Terrors and Primal Dread.">
+<meta name="description" content="Select a Brotato character to see its calculated builds for Danger 5 and Endless: weapons, stats, upgrades and items, with Abyssal Terrors and Primal Dread.">
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +17,10 @@
   <section id="list-screen" aria-labelledby="title" hidden>
     <div class="top">
       <h1 id="title">Brotato Builds</h1>
-      <p class="muted small">Select a character: Danger 5 weapons, stats and items.</p>
+      <p class="muted small">Select a character: <span id="mode-name">Danger 5</span> weapons, stats and items.</p>
+    </div>
+    <div class="toolbar">
+      <nav class="modes" aria-label="Game mode"></nav>
       <div class="chips" role="group" aria-label="Expansions included">
         <button type="button" class="chip abyssal-terrors" id="abyssal-terrors" title="Abyssal Terrors" aria-label="Abyssal Terrors"><span>Abyssal</span></button>
         <button type="button" class="chip primal-dread" id="primal-dread" title="Primal Dread" aria-label="Primal Dread"><span>Primal</span></button>
@@ -40,20 +43,21 @@
 
   <section id="character-screen" aria-labelledby="name" hidden>
     <div class="identity">
-      <a class="back" href="#" aria-label="All characters">←</a>
+      <a class="back" href="#" aria-label="All characters">←<span> All characters</span></a>
       <span id="portrait" style="display: contents"></span>
       <div><h1 id="name" tabindex="-1"></h1><ul class="labels" id="labels" aria-label="Main effects"></ul></div>
     </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Danger 5 builds"></div>
+    <nav class="modes" aria-label="Game mode"></nav>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Builds"></div>
     <div id="build" role="tabpanel" aria-labelledby="tab-0">
       <div class="block"><h3 id="weapons-title">Weapons</h3>
         <ul class="weapons" id="weapons" aria-labelledby="weapons-title"></ul>
         <div class="weapon-notes" id="weapon-notes"></div></div>
-      <div class="block"><h3 id="stats-title">Stats to raise</h3><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
-      <div class="block"><h3 id="core-title"><span class="star" aria-hidden="true">★</span> Key items in the shop</h3><ul class="key-items" id="core" aria-labelledby="core-title"></ul></div>
+      <div class="block"><h3 id="stats-title">Stats to raise</h3><p class="muted small hint" id="stats-hint"></p><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
+      <div class="block"><h3 id="core-title">Key items in the shop</h3><p class="muted small hint">I to IV: tier of the item.</p><ul class="key-items" id="core" aria-labelledby="core-title"></ul></div>
       <div class="block"><h3 id="phases-title">Strength by wave</h3>
         <ul class="phases" id="phases" aria-labelledby="phases-title"></ul>
-        <p class="muted small" style="margin-top: 6px">Compared with the best build of this character at the same wave. In theory: not tested in the game.</p>
+        <p class="muted small" style="margin-top: 6px">Theoretical score vs. this character’s best build at each wave. Not tested in game.</p>
         <p class="note" id="note"></p></div>
       <details id="details">
         <summary>Details</summary>
@@ -65,7 +69,11 @@
           <div id="favored-box"><h3 id="favored-title">Items the shop favors</h3><p class="muted small" id="tags"></p><ul id="favored" aria-labelledby="favored-title"></ul></div>
           <div><h3 id="avoid-title"><span class="neg" aria-hidden="true">✕</span> Avoid</h3><ul id="avoid" aria-labelledby="avoid-title"></ul></div>
           <div><h3>Character</h3><p class="muted small" id="origin"></p><div class="effects" id="effects"></div></div>
-          <div><h3 id="why-title">Calculation</h3><p id="evidence"></p><ul class="bullets" id="why" aria-labelledby="why-title" style="margin-top: 6px"></ul></div>
+          <div><h3>Simulation parameters</h3><dl class="parameters" id="parameters"></dl></div>
+          <div><h3 id="breakdown-title">Full stat breakdown</h3><p class="muted small hint" id="breakdown-hint"></p>
+            <table aria-labelledby="breakdown-title"><thead><tr><th scope="col">Stat</th><th scope="col">Character</th><th scope="col">Weapons</th><th scope="col">Upgrades</th><th scope="col">Total</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+          <div><h3>Methodology note</h3><p>Strength multiplies the estimated damage per second by the estimated survival, at three waves. The <a href="https://github.com/hugobibliothecarius/brotato_build_guide/blob/main/scripts/rules.md">calculation rules</a> give the formulas and the assumptions.</p></div>
+          <div><h3 id="why-title">Limits and figures</h3><ul class="bullets" id="why" aria-labelledby="why-title"></ul></div>
         </div>
       </details>
     </div>

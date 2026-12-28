@@ -3,7 +3,7 @@
 Usage: python3 scripts/make_icons.py path/to/press_kit
 
 The input folder is a copy of the Blobfish Games press kit, with the same subfolders. Only the icons of
-the characters, weapons and items named by data/builds.json are kept, reduced to the size of the page.
+the characters, weapons and items named by the two files of builds are kept, reduced to the size of the page.
 The original images stay out of the repository. The page also works without the icons folder.
 This script needs Pillow. Run it after generate_builds.py.
 """
@@ -39,7 +39,7 @@ def key(name):
 def shown():
     """Names that the page shows: every character, and what the builds and the character effects name."""
     data = json.loads((ROOT / "data" / "game.json").read_text(encoding="utf-8"))
-    builds = json.loads((ROOT / "data" / "builds.json").read_text(encoding="utf-8"))
+    builds = [json.loads((ROOT / "data" / file).read_text(encoding="utf-8")) for file in ("builds.json", "builds_endless.json")]
     texts = json.dumps(builds, ensure_ascii=False) + json.dumps([c["effects"] for c in data["characters"]], ensure_ascii=False)
     for part in FOLDERS:
         for entry in data[part]:

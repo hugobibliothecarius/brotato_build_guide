@@ -1,4 +1,4 @@
-"""Check that data/builds.json only names content that exists in data/game.json.
+"""Check that the two files of builds only name content that exists in data/game.json.
 
 Usage: python3 scripts/check_builds.py
 """
@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from characters import CHARACTERS
+from generate_builds import CHARACTERS, MODES, slot_count, use
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 OTHER_STATS = {"Curse", "Knockback", "Evolution", "Weapon Range"}
@@ -24,8 +24,7 @@ def check(data, builds):
         if name not in characters:
             problems.append(f"{name}: unknown character")
             continue
-        slots = CHARACTERS[name].get("weapons", 6)
-        slots = max(slots) if isinstance(slots, tuple) else slots
+        slots = slot_count(CHARACTERS[name])
         for part in ("builds", "withoutExpansions"):
             listed = entry.get(part, [])
             if len(listed) not in ((2, 3) if part in entry or part == "builds" else (0,)):
@@ -63,13 +62,21 @@ def check(data, builds):
                     problems.append(f"{where}: unknown stat {stat}")
             if len(build["phases"]) != 3:
                 problems.append(f"{where}: {len(build['phases'])} phases instead of 3")
-            for part in ("why", "upgrades", "targets"):
+            for line in build["stats"]:
+                total = line["character"] + line["weapons"] + line["upgrades"]
+                if line["total"] != total and not (line["stat"] in ("Dodge", "Crit Chance") and line["total"] < total):
+                    problems.append(f"{where}: the {line['stat']} breakdown does not add up")
+            for part in ("why", "upgrades", "targets", "stats"):
                 if not build[part]:
                     problems.append(f"{where}: {part} is empty")
     return problems
 
 
 if __name__ == "__main__":
-    found = check(*(json.loads((DATA_FOLDER / f).read_text(encoding="utf-8")) for f in ("game.json", "builds.json")))
-    print("\n".join(found) or "builds.json is valid")
-    sys.exit(bool(found))
+    game, failed = json.loads((DATA_FOLDER / "game.json").read_text(encoding="utf-8")), False
+    for mode in MODES.values():
+        use(mode.name)
+        found = check(game, json.loads((DATA_FOLDER / mode.file).read_text(encoding="utf-8")))
+        failed = failed or bool(found)
+        print("\n".join(found) or f"{mode.file} is valid")
+    sys.exit(failed)

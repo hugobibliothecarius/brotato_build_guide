@@ -1,8 +1,10 @@
-"""Work out two or three Danger 5 builds per character from data/game.json, then write data/builds.json.
+"""Work out two or three builds per character and per mode from data/game.json.
+
+Danger 5 goes to data/builds.json, Endless to data/builds_endless.json.
 
 Usage: python3 scripts/generate_builds.py [character ...]
 
-With names, only these characters are computed again. The others stay as they are in data/builds.json.
+With names, only these characters are computed again. The others stay as they are.
 No build is copied from a guide. The reasoning follows the one that guides explain:
 1. Read what the character boosts or removes (characters.py).
 2. Compare weapons by the damage they really deal with those stats.
@@ -18,16 +20,19 @@ from collections import Counter
 from datetime import date
 from multiprocessing import Pool
 from pathlib import Path
+from statistics import median
 from types import SimpleNamespace
 
 from characters import ALL_DAMAGE, CHARACTERS
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 
-# The run has three phases. At the end of each one: the wave, the weapon tier and the number of
+# Points of the run where the build is measured: the wave, the weapon tier and the number of
 # upgrades that the items bought since the start are worth. Each level adds one more upgrade.
 CHECKPOINTS = [{"wave": 5, "tier": 1, "items": 1}, {"wave": 14, "tier": 3, "items": 10},
                {"wave": 20, "tier": 4, "items": 20}]
+ENDLESS_WAVES = (30, 40)   # with wave 20, the waves where the two bosses appear together
+LAST_NORMAL = 20
 MIX_GAIN = 0.02       # score that a second weapon must add to be recommended
 MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones first
 STRONG, AVERAGE = 90, 75   # strength at one wave, in percent of the best build, for these two words on the page
@@ -39,7 +44,7 @@ SCATTER = 1 / 3       # share of the projectiles that hit when they leave in all
 SPECIAL_ITEMS = ("Ricochet", "Bandana", "Sharp Bullet")   # change the enemies hit by the projectiles
 SPECIAL_COST = 3      # tier II upgrades given up for one of these items
 PET_SHARE = 0.5       # part of each damage stat that a pet of Beast Master gains: supposed, the game does not show it
-FIGHT_SECONDS = 10    # healing counted in the effective health
+FIGHT_SECONDS = 10    # healing counted in the effective health, up to wave 20
 MIN_REACH = {"melee": 125, "ranged": 250}
 OTHER_STAT_WEIGHT = 0.25   # value of a stat outside the model, compared with a modelled upgrade
 OTHER_STATS = {"Speed", "Luck", "Harvesting"}
@@ -60,6 +65,52 @@ ENTRIES = {c["name"]: c for c in DATA["characters"]}
 
 def number(text):
     return float(re.search(r"-?[\d.]+", text)[0])
+
+
+# ---------------------------------------------------------------- modes
+# The formulas come from the pages "Endless Mode", "Materials" and "Experience" of the Brotato Wiki.
+
+def endless_factor(wave):
+    """How much stronger the enemies are after wave 20. Their damage is multiplied by 1 + this factor."""
+    after = max(0, wave - LAST_NORMAL)
+    return after * (after + 1) / 200 * (2 + 0.2 * max(0, wave - 35))
+
+
+def material_chance(wave):
+    """Chance that an enemy drops a material."""
+    return max(0.5, 1 - 0.015 * wave)
+
+
+def price(wave, base):
+    return (base + wave + base * wave / 10) * (1 + endless_factor(wave) / 5)
+
+
+def endless_items(wave):
+    """Upgrades that the items are worth after wave 20: fewer materials, higher prices."""
+    middle, last = CHECKPOINTS[-2:]
+    pace = (last["items"] - middle["items"]) / (last["wave"] - middle["wave"])
+    typical = median(number(i["price"]) for i in DATA["items"] if number(i["price"]))
+    return last["items"] + sum(pace * material_chance(w) / material_chance(LAST_NORMAL) * price(LAST_NORMAL, typical) / price(w, typical)
+                               for w in range(LAST_NORMAL + 1, wave + 1))
+
+
+# "measured" is the number of points that count in the score, from the last one: the page shows them.
+MODES = {"danger-5": SimpleNamespace(name="danger-5", file="builds.json", points=CHECKPOINTS, measured=3, endless=False),
+         "endless": SimpleNamespace(name="endless", file="builds_endless.json", measured=3, endless=True, points=[
+             *CHECKPOINTS, *({"wave": w, "tier": 4, "items": endless_items(w)} for w in ENDLESS_WAVES)])}
+mode = MODES["danger-5"]
+
+
+def use(name):
+    """Choose the mode of the next calculations."""
+    global mode
+    mode = MODES[name]
+
+
+def slot_count(profile):
+    """Most weapons held at the points of the mode."""
+    slots = profile.get("weapons", 6)
+    return max(slots[:len(mode.points)]) if isinstance(slots, tuple) else slots
 
 
 # ---------------------------------------------------------------- weapons
@@ -167,7 +218,8 @@ def final(raw, profile):
         given = [{stat: amount * int(stats.get(source, 0) / every) * gain(profile, stat)}
                  for stat, amount, source, every in rules if stats.get(source, 0) > 0]
         stats = add(stats, *given)
-    return stats
+    # Above its cap, Dodge gives nothing more, not even to the Railgun, whose damage grows with it.
+    return {**stats, "Dodge": min(cap(profile, "Dodge"), stats["Dodge"])} if "Dodge" in stats else stats
 
 
 def class_counts(loadout, profile):
@@ -199,9 +251,16 @@ def weapon_count_stats(loadout, profile):
     return add({}, *({s: v * counts.get(rule, 0) for s, v in gives.items()} for rule, gives in rules.items()))
 
 
-def level(wave, xp):
-    """Level reached at a wave. Usually one level per wave. Level n+1 needs (n+3)² experience."""
-    left = xp * sum((n + 3) ** 2 for n in range(wave))
+def level(wave, profile):
+    """Level reached at a wave. Usually one level per wave until wave 20. Level n+1 needs (n+3)² experience.
+
+    After wave 20, the enemies give the experience of wave 20, less the materials that they no longer drop.
+    """
+    earned = [(n + 3) ** 2 if n < LAST_NORMAL else
+              (LAST_NORMAL + 2) ** 2 * material_chance(n + 1) / material_chance(LAST_NORMAL) for n in range(wave)]
+    if mode.endless and (change := profile.get("xp_wave")):
+        earned = [e * max(0, 1 + change * n / 100) for n, e in enumerate(earned)]
+    left = profile.get("xp", 1) * sum(earned)
     reached = 0
     while left >= (reached + 3) ** 2:
         left -= (reached + 3) ** 2
@@ -211,8 +270,8 @@ def level(wave, xp):
 
 def start_stats(profile, loadout, wave):
     """Stats at a wave before any upgrade, gains not applied yet."""
-    levels = level(wave, profile["xp"]) if "xp" in profile else wave
-    return add(BASE, {"Max HP": levels, "Level": levels}, profile.get("stats", {}), class_stats(loadout, profile),
+    levels = level(wave, profile)
+    return add(BASE, {"Max HP": levels, "Level": levels, "Endless Factor": endless_factor(wave)}, profile.get("stats", {}), class_stats(loadout, profile),
                weapon_count_stats(loadout, profile),
                {k: v * levels for k, v in profile.get("level", {}).items()},
                {k: v * (wave - 1) for k, v in profile.get("wave", {}).items()},
@@ -220,8 +279,7 @@ def start_stats(profile, loadout, wave):
 
 
 def budget(profile, point):
-    levels = level(point["wave"], profile["xp"]) if "xp" in profile else point["wave"]
-    return round(levels * profile.get("level_gain", 1) + point["items"] / profile.get("price", 1))
+    return round(level(point["wave"], profile) * profile.get("level_gain", 1) + point["items"] / profile.get("price", 1))
 
 
 # ---------------------------------------------------------------- score
@@ -341,8 +399,12 @@ def healing(loadout, stats, parts):
 
 
 def health(loadout, stats, parts, profile):
-    """Effective health: health and healing over a fight, through armor and dodge."""
+    """Effective health: health and healing over a fight, through armor and dodge.
+
+    After wave 20, the same fight does more damage, so it leaves less time to heal.
+    """
     get = lambda stat: stats.get(stat, 0)
+    seconds = FIGHT_SECONDS / (1 + get("Endless Factor"))
     rule = profile.get("health")
     armor = get("Armor")
     taken = 1 / (1 + armor / 15) if armor >= 0 else (15 - 2 * armor) / (15 - armor)
@@ -356,7 +418,7 @@ def health(loadout, stats, parts, profile):
         {"Life Steal": profile["class_bonus"][c].get("Life Steal", 0)} for c in {c for w, _ in loadout for c in w["classes"]}
         if c in profile.get("class_bonus", {}))), parts)
     lost = rule if isinstance(rule, int) else 0
-    return max(1, max(1, get("Max HP")) + (healed - lost) * FIGHT_SECONDS) / taken / (1 - dodge)
+    return max(1, max(1, get("Max HP")) + (healed - lost) * seconds) / taken / (1 - dodge)
 
 
 def cap(profile, stat):
@@ -387,7 +449,7 @@ def loadout_at(copies, profile, point):
     tier = min(high, max(low, point["tier"]))
     slots, total = profile.get("weapons", 6), sum(n for _, n in copies)
     if isinstance(slots, tuple):
-        slots = slots[CHECKPOINTS.index(point)]
+        slots = slots[mode.points.index(point)]
         copies = [(w, max(1, round(n * slots / total))) for w, n in copies]
     return [(read_weapon(weapon, tier), n) for weapon, n in copies]
 
@@ -407,7 +469,7 @@ def special_items(copies, character):
 
 
 def evaluate(copies, character, without=()):
-    """Play the three phases with these weapons: [(weapon, copies), ...].
+    """Play the run with these weapons: [(weapon, copies), ...].
 
     Each time, the most useful tier II upgrade is added. From the second phase, a special item can replace
     several upgrades. Upgrades and items carry over to the next phase.
@@ -415,7 +477,7 @@ def evaluate(copies, character, without=()):
     profile, never = CHARACTERS[character], ENTRIES[character]["banned"]["upgrades"]
     upgrades = {s: v for s, v in UPGRADES.items() if gain(profile, s) and s not in {*never, *without, *profile.get("useless", ())}}
     bought, runs, last, special, offered = {}, [], 0, {}, special_items(copies, character)
-    for point in CHECKPOINTS:
+    for point in mode.points:
         loadout = loadout_at(copies, profile, point)
         before = dict(bought)
         stats = add(start_stats(profile, loadout, point["wave"]), {s: n * upgrades[s] for s, n in bought.items()}, *special.values())
@@ -441,7 +503,7 @@ def evaluate(copies, character, without=()):
         added = {s: n - before.get(s, 0) for s, n in bought.items() if n > before.get(s, 0)}
         runs.append({"loadout": loadout, "raw": stats, "stats": final(stats, profile), "bought": dict(bought), "special": dict(special),
                      "added": added, "gain": last, "score": score(loadout, stats, profile)})
-    return {"copies": copies, "runs": runs, "score": sum(r["score"] for r in runs) / len(runs)}
+    return {"copies": copies, "runs": runs, "score": sum(r["score"] for r in runs[-mode.measured:]) / mode.measured}
 
 
 def usable(weapon, profile, own_set):
@@ -462,8 +524,7 @@ def allowed(weapon, other, own_set):
 def same_weapons(character):
     """Copies of one starting weapon, and the mixes with a second weapon that score clearly higher."""
     profile, entry = CHARACTERS[character], ENTRIES[character]
-    slots = profile.get("weapons", 6)
-    slots = max(slots) if isinstance(slots, tuple) else slots
+    slots = slot_count(profile)
     starts = [WEAPONS[n] for n in entry["startingWeapons"]]
     if mate := profile.get("companion"):
         return [evaluate([(w, slots - 1), (WEAPONS[mate], 1)] if w["name"] != mate else [(w, slots)], character) for w in starts]
@@ -512,7 +573,7 @@ def different_weapons(character, own_only=False):
                     if other in group or other["name"] in used:
                         continue
                     loadout = [(read_weapon(w, 4), 1) for w in (*group, other)]
-                    stats = add(start_stats(profile, loadout, 20), raw)
+                    stats = add(start_stats(profile, loadout, mode.points[-1]["wave"]), raw)
                     tries.append((score(loadout, stats, profile), other["name"]))
                 group.append(WEAPONS[max(tries)[1]])
             groups.append(evaluate([(w, 1) for w in group], character))
@@ -589,6 +650,17 @@ WEAPON_LIMITS = {
     "Whip": "The attack rate of the Whip is an estimate, because its animation differs from the other weapons."}
 
 EFFECT = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+)$")
+GROWTH = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) (at the end of a wave|when you level up)$")
+
+
+def growth(effect, profile):
+    """What a growing item gives at the end of Endless, when it is bought at wave 20: (stat, value) or None."""
+    found = GROWTH.match(effect) if mode.endless else None
+    if not found or found[2] not in UPGRADES:
+        return None
+    last = mode.points[-1]["wave"]
+    times = last - LAST_NORMAL if "wave" in found[3] else level(last, profile) - level(LAST_NORMAL, profile)
+    return found[2], int(found[1]) * times
 
 
 def item_stats(item, profile):
@@ -609,6 +681,9 @@ def item_stats(item, profile):
             continue
         if found and found[2] == "Knockback":  # pushes enemies away, without a figure to compare
             continue
+        if grown := growth(effect, profile):
+            known[grown[0]] = known.get(grown[0], 0) + grown[1]
+            continue
         if not found and "spawn" in item and "pawns" in effect:
             placed.append(item["spawn"])
             continue
@@ -625,6 +700,8 @@ def item_value(item, build, profile):
         return None
     known, others, run = {}, 0, build["runs"][-1]
     for stat, value in given[0].items():
+        if stat == "Harvesting" and mode.endless:  # falls by 20% after each wave from wave 20
+            continue
         if stat in OTHER_STATS and not any(stat == rule[2] for rule in profile.get("per", ())):
             others += OTHER_STAT_WEIGHT * run["gain"] * value * gain(profile, stat) / UPGRADES[stat]
         elif stat == "Range" and not any(stat == rule[2] for rule in profile.get("per", ())):
@@ -671,7 +748,8 @@ def pick_items(build, character):
 
 # ---------------------------------------------------------------- texts
 
-PLURALS = {"Scissors": "Scissors", "Knife": "Knives", "Sharp Tooth": "Sharp Teeth"}
+PLURALS = {"Scissors": "Scissors", "Knife": "Knives", "Sharp Tooth": "Sharp Teeth",
+           "Flaming Brass Knuckles": "Flaming Brass Knuckles"}
 
 
 def plural(name):
@@ -686,7 +764,7 @@ def join(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
-COUNTS = {1: "One", 6: "Six", 8: "Eight", 12: "Twelve", 16: "Sixteen"}
+COUNTS = {1: "One", 6: "Six", 8: "Eight", 12: "Twelve", 16: "Sixteen", 24: "Twenty-four"}
 
 
 def build_name(build, profile):
@@ -715,7 +793,7 @@ def late_weapon(build, character):
                 or not allowed(build["copies"][0][0], other, entry["set"])):
             continue
         swapped = [(read_weapon(other, high), slots)]
-        stats = add(start_stats(profile, swapped, 20), {s: n * UPGRADES[s] for s, n in late["bought"].items()},
+        stats = add(start_stats(profile, swapped, mode.points[-1]["wave"]), {s: n * UPGRADES[s] for s, n in late["bought"].items()},
                     *late["special"].values())
         if in_reach(swapped, stats, profile) and (value := score(swapped, stats, profile)) > late["score"]:
             found.append((value, other["name"]))
@@ -725,7 +803,7 @@ def late_weapon(build, character):
 def steps(build, character, later, phase):
     """What to do in each of the three phases."""
     profile, entry = CHARACTERS[character], ENTRIES[character]
-    weapons, mode = build["copies"], profile.get("loadout")
+    weapons, choice = build["copies"], profile.get("loadout")
     slots = profile.get("weapons", 6)
     low, high = profile.get("tiers", (1, 4))
     harvest = gain(profile, "Harvesting") > 0 and "Harvesting" not in entry["banned"]["upgrades"]
@@ -736,11 +814,11 @@ def steps(build, character, later, phase):
         main = f"{main} and {partner}" if partner else f"two {plural(main)}"
     if not weapons:
         first = ["This character holds no weapon: spend materials on items from the first shop."]
-    elif mode == "shop":
+    elif choice == "shop":
         first = [f"Start with {entry['startingWeapons'][0]}, then buy the best {build['focus']} weapons of each shop."]
     elif slots == 1:
         first = [f"Start with {main} and merge it into higher tiers as soon as possible."]
-    elif mode == "different":
+    elif choice == "different":
         first = [f"Start with {main} and buy a different weapon each time, until you hold six."]
     elif character == "Survivor":
         first = [f"Start with {main}. The shop sells no weapon: open crates to find more."]
@@ -757,14 +835,24 @@ def steps(build, character, later, phase):
         second.append(f"Buy {join(special)} when the shop offers {'it' if len(special) == 1 else 'them'}.")
     if shared := build.get("shared"):
         second.insert(0, f"With any weapon, take {join(shared)}.")
-    if weapons and mode != "shop" and slots != 1:
+    if weapons and choice != "shop" and slots != 1:
         second.append("Merge copies into tier II, the highest tier here, but keep every slot filled." if high == 2
-                      else "Replace a weapon only with a higher tier of the same one or a better different one." if mode == "different"
+                      else "Replace a weapon only with a higher tier of the same one or a better different one." if choice == "different"
                       else "Merge copies into higher tiers, but keep every slot filled.")
     second.append("Be ready from wave 11: elites or hordes appear in three waves between 11 and 18.")
     third = [f"Add {join(phase[2][:4])}."] if phase[2] else []
-    if later:
-        third.append(f"Replace {'it' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])} when the shop offers {'one' if slots == 1 else 'them'}.")
+    replace = [f"Replace {'it' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])} when the shop offers {'one' if slots == 1 else 'them'}."] if later else []
+    if mode.endless:
+        first += [s for s in second if s != profile.get("tip") and not s.startswith("Add ")] + replace
+        first.append(("Stop buying Harvesting before wave 20: it falls by 20% after each wave from there. " if harvest else "")
+                     + "Buy the items that grow with each wave as early as possible.")
+        second = [f"Add {join(phase[1][:4])}."] if phase[1] else []
+        second.append("Prices rise faster than your materials: buy the key items first. The two bosses return on wave 30.")
+        third.append("Avoid contact: the pause between two hits gets shorter from wave 30. The enemies grow even faster from wave 36, and the two bosses return on wave 40.")
+        if "tip" in profile:
+            second.append(profile["tip"])
+        return first, second, third
+    third += replace
     third.append(("Stop buying Harvesting. " if harvest else "") + "Two bosses appear on wave 20.")
     if "tip" in profile:
         second.append(profile["tip"])
@@ -777,19 +865,40 @@ def worth_showing(builds):
 
 
 def phase_strength(build, builds):
-    """Strength at waves 5, 14 and 20, in percent of the strongest of these builds at the same wave."""
-    scores = [[run["score"] for run in b["runs"]] for b in builds]
-    return [round(100 * math.exp(run["score"] - max(at))) for run, at in zip(build["runs"], zip(*scores))]
+    """Strength at the measured waves, in percent of the strongest of these builds at the same wave."""
+    scores = [[run["score"] for run in b["runs"][-mode.measured:]] for b in builds]
+    return [round(100 * math.exp(run["score"] - max(at))) for run, at in zip(build["runs"][-mode.measured:], zip(*scores))]
+
+
+def stat_table(build, profile):
+    """Where the stats of the last measured wave come from: character, weapons, upgrades.
+
+    The first column also holds the levels, the waves and the stats converted by the character.
+    """
+    run = build["runs"][-1]
+    weapons = add(class_stats(run["loadout"], profile), weapon_count_stats(run["loadout"], profile),
+                  *({k: v * n for k, v in weapon.get("gives", {}).items()} for weapon, n in run["loadout"]))
+    upgrades = add({s: n * UPGRADES[s] for s, n in run["bought"].items()}, *run["special"].values())
+    rows = []
+    for stat in UPGRADES:
+        parts = [round(source.get(stat, 0) * gain(profile, stat)) for source in (weapons, upgrades)]
+        total = round(run["raw"].get(stat, 0) * gain(profile, stat) if stat == "Dodge" else run["stats"].get(stat, 0))
+        if total or any(parts):
+            most = cap(profile, stat)
+            rows.append({"stat": stat, "character": total - sum(parts), "weapons": parts[0], "upgrades": parts[1],
+                         "total": total if most is None else min(most, total), "percent": stat in PERCENT})
+    return rows
 
 
 def describe(build, character, builds):
     entry, profile = ENTRIES[character], CHARACTERS[character]
-    early, middle, late = build["runs"]
+    early, middle, late = build["runs"][-mode.measured:]
     loadout, weapons = late["loadout"], build["copies"]
     order = sorted(late["bought"], key=lambda s: (-late["bought"][s], -early["bought"].get(s, 0)))
     offense = [s for s in order if s not in DEFENSE and s != "Range"]
     defense = [s for s in order if s in DEFENSE]
-    phase = [sorted(run["added"], key=lambda s: -run["added"][s]) for run in build["runs"]]
+    # Everything bought until the first measured wave belongs to the first phase.
+    phase = [sorted(more, key=lambda s: -more[s]) for more in (early["bought"], middle["added"], late["added"])]
     items, avoid = pick_items(build, character)
     later = late_weapon(build, character)
 
@@ -821,7 +930,7 @@ def describe(build, character, builds):
     figures = [] if peaceful else [f"{subject} about {round(single, -1):,.0f} damage per second on one enemy "
                                    f"and {round(crowd, -1):,.0f} on a group of {CROWD}."]
     if loadout:
-        figures.append(f"Weapon reach at wave 20: {min(reach(w, own_stats(w, late['stats'], profile)) for w, _ in loadout):.0f}.")
+        figures.append(f"Weapon reach at wave {mode.points[-1]['wave']}: {min(reach(w, own_stats(w, late['stats'], profile)) for w, _ in loadout):.0f}.")
     if harvesting := sum(w.get("gives", {}).get("Harvesting", 0) * n for w, n in loadout):
         figures.append(f"The weapons give +{harvesting:.0f} Harvesting, which the damage figures leave out.")
     if "Life Steal" in order:
@@ -837,7 +946,7 @@ def describe(build, character, builds):
     what = (join(names) if len(names) in (1, 2) else "Six different weapons" if names else "No weapon")
     counts = class_counts(weapons and [({"classes": w["classes"]}, n) for w, n in weapons], profile)
     start = entry["startingWeapons"][0] if profile.get("loadout") == "shop" else weapons[0][0]["name"] if weapons else ""
-    return {"name": build_name(build, profile), "mode": "danger-5", "strength": strength(build, builds[0]),
+    return {"name": build_name(build, profile), "mode": mode.name, "strength": strength(build, builds[0]),
             "requires": sorted({w["set"] for w, _ in weapons} - {"base", entry["set"]}),
             "summary": f"{what}{(' with ' if names else ': ') + means if means else ''}{', protected by ' + join(defense[:2]) if defense else ''}.",
             "start": start,
@@ -846,13 +955,19 @@ def describe(build, character, builds):
             "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
             "avoidStats": unused, "avoidItems": avoid,
             "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": todo}
-                       for point, percent, (waves, goal, todo) in zip(CHECKPOINTS, phase_strength(build, builds), (
+                       for point, percent, (waves, goal, todo) in zip(mode.points[-mode.measured:], phase_strength(build, builds), (
+                           ("1 to 20", "Preparation", first), ("21 to 30", "Growth", second), ("31 to 40", "Survival", third))
+                           if mode.endless else (
                            ("1 to 5", "Weapons and economy" if weapons else "Economy", first),
                            ("6 to 14", "Growth and defense", second), ("15 to 20", "Survival", third)))],
+            "stats": stat_table(build, profile), "upgradeCount": sum(late["bought"].values()) + SPECIAL_COST * len(late["special"]),
             "why": figures}
 
 
-def compute(character):
+def compute(task):
+    """Builds of one character in one mode."""
+    character, name = task
+    use(name)
     profile, own_set = CHARACTERS[character], ENTRIES[character]["set"]
     if profile.get("weapons") == 0:
         chosen = sorted(without_weapons(character), key=lambda b: -b["score"])
@@ -879,20 +994,23 @@ def compute(character):
 
 def main():
     names = sys.argv[1:] or list(CHARACTERS)
-    done = {}
-    if sys.argv[1:]:
-        done = {c["character"]: c for c in json.loads((DATA_FOLDER / "builds.json").read_text(encoding="utf-8"))["characters"]}
     with Pool() as pool:
-        for result in pool.imap(compute, names):
+        results = pool.map(compute, [(name, chosen) for chosen in MODES for name in names], chunksize=1)
+    for i, chosen in enumerate(MODES.values()):
+        done, path = {}, DATA_FOLDER / chosen.file
+        if sys.argv[1:]:
+            done = {c["character"]: c for c in json.loads(path.read_text(encoding="utf-8"))["characters"]}
+        for result in results[i * len(names):(i + 1) * len(names)]:
             done[result["character"]] = result
-            print(result["character"], [(b["name"], b["strength"]) for b in result["builds"]], flush=True)
-    result = {"meta": {"gameVersion": DATA["statistics"]["gameVersion"], "generated": date.today().isoformat(),
-                       "expansions": sorted({c["set"] for c in DATA["characters"]} - {"base"}),
-                       "thresholds": {"thirdBuild": WEAK_THIRD, "strong": STRONG, "average": AVERAGE}},
-              "notice": "Worked out from the game statistics. Not tested in the game.",
-              "strength": "Strength multiplies the estimated damage by the estimated survival.",
-              "characters": [done[c["name"]] for c in DATA["characters"] if c["name"] in done]}
-    (DATA_FOLDER / "builds.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(chosen.name, result["character"], [(b["name"], b["strength"]) for b in result["builds"]])
+        content = {"meta": {"gameVersion": DATA["statistics"]["gameVersion"], "generated": date.today().isoformat(),
+                            "waves": [point["wave"] for point in chosen.points[-chosen.measured:]],
+                            "expansions": sorted({c["set"] for c in DATA["characters"]} - {"base"}),
+                            "thresholds": {"thirdBuild": WEAK_THIRD, "strong": STRONG, "average": AVERAGE}},
+                   "notice": "Worked out from the game statistics. Not tested in the game.",
+                   "strength": "Strength multiplies the estimated damage by the estimated survival.",
+                   "characters": [done[c["name"]] for c in DATA["characters"] if c["name"] in done]}
+        path.write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

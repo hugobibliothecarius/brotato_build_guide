@@ -10,7 +10,8 @@ The effects come from data/game.json. Keys of a profile:
   caps             stat caps that differ from the usual ones
   xp, price        experience and item price, compared with the usual ones
   level_gain       value of a level-up upgrade: 0 for none, 2 for double
-  weapons          number of weapon slots, or one number for each phase
+  xp_wave          experience lost with each wave, in percent. Counted in Endless only
+  weapons          number of weapon slots, or one number for each point: waves 5, 14, 20, 30 and 40
   class_count      weapons that a single weapon counts for in its classes
   kind             the only kind of weapon that can be equipped
   tiers            lowest and highest weapon tier
@@ -137,7 +138,7 @@ CHARACTERS = {
                "gains": {"Attack Speed": -50, "Harvesting": -80}, "kind": "melee", "tiers": (2, 4)},
     "Demon": {"tip": "Pay attention to Max HP: items cost Max HP, and half of your materials become Max HP after each wave.",
               "limit": "The Max HP gained from materials and spent in the shop is not counted."},
-    "Baby": {"stats": {"Harvesting": 12}, "price": 0.8, "xp": 1 / 2.3, "level_gain": 0, "weapons": (5, 12, 16),
+    "Baby": {"stats": {"Harvesting": 12}, "price": 0.8, "xp": 1 / 2.3, "level_gain": 0, "weapons": (5, 12, 16, 21, 24),
              "tip": "Buy a weapon after each level: levels give weapon slots instead of upgrades.",
              "limit": "The number of slots is an estimate: 16 at wave 20, 24 at most."},
     "Vagabond": {"stats": {"Armor": -5, "Dodge": -5}, "gains": {"Luck": -50, "Harvesting": -50},
@@ -170,7 +171,7 @@ CHARACTERS = {
     "Captain": {"xp": 1 / 3, "level_gain": 2,
                 "tip": "Fill the last weapon slots late: each free slot gives 60% XP Gain.",
                 "limit": "The experience from free weapon slots is not counted."},
-    "Creature": {"level": {"Curse": 1}, "wave": {"Range": -10}, "curse_scaling": 0.35,
+    "Creature": {"xp_wave": -5, "level": {"Curse": 1}, "wave": {"Range": -10}, "curse_scaling": 0.35,
                  "tip": "Take Range upgrades before the weapon falls short: Range drops by 10 after each wave."},
     "Chef": {"stats": {"Luck": 35}, "gains": {"Elemental Damage": -75}, "items": ["Scared Sausage"], "burning_bonus": 3,
              "limit": "The figures suppose that every enemy burns, and leave out exploding consumables."},
@@ -214,7 +215,7 @@ CHARACTERS = {
     "Arsonist": {"stats": {"Speed": 5}, "gains": {"Melee Damage": -100, "Ranged Damage": -100, "Engineering": -100},
                  "explosion_burn": {"damage": 4, "scaling": {"Elemental Damage": 1}},
                  "limit": "The figures count one puddle of fire at a time."},
-    "Mad Scientist": {"limit": "The effects of Evolution are not counted."},
+    "Mad Scientist": {"xp_wave": -5, "limit": "The effects of Evolution are not counted."},
     "Poacher": {"wave": {"Damage": 3}, "tip": "Fight inside the hunting area: 15 kills give 3% Damage.",
                 "limit": "The figures suppose 15 kills inside the area in each wave."},
     "Survivor": {"weapons": 8, "tip": "Look for crates and trees: weapons only come from crates.",

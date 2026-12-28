@@ -8,10 +8,10 @@ No build is copied from another guide. The calculation has four steps:
 
 1. The effects of the character become numbers, in `characters.py`.
 2. Weapons are compared by their damage per second, on one enemy and on a group of three.
-3. The most useful tier II upgrade is added, one at a time, up to wave 20.
+3. The most useful tier II upgrade is added, one at a time, up to the last wave measured.
 4. Items are compared by everything they add and remove, for their price.
 
-The score of a build multiplies its damage by its survival. It is measured at waves 5, 14 and 20, with tier I, III and IV weapons. The page shows the strength of each build in percent of the strongest one, overall and at each of these waves. At a wave, a build is strong from 90% of the best build of the character, average from 75% and weak below.
+The score of a build multiplies its damage by its survival. For Danger 5, it is measured at waves 5, 14 and 20, with tier I, III and IV weapons. The page shows the strength of each build in percent of the strongest one, overall and at each of these waves. At a wave, a build is strong from 90% of the best build of the character, average from 75% and weak below.
 
 The builds of a character use different weapons. When the third build falls below 75% of the first, it can share one weapon with one other build, if this makes it stronger. A third build that stays below 75% is left out.
 
@@ -35,12 +35,37 @@ The [Armor](https://brotato.wiki.spellsandguns.com/Armor) page of the Brotato Wi
 
 ## Caps
 
-Dodge stops at 60%. The cap is 90% for Ghost, 70% for Cryptid and 20% for Sailor. Life Steal heals 10 HP per second at most. No upgrade is spent above a cap.
+Dodge stops at 60%. The cap is 90% for Ghost, 70% for Cryptid and 20% for Sailor. Life Steal heals 10 HP per second at most. No upgrade is spent above a cap. The damage of the Railgun grows with Dodge: the calculation supposes that it stops at the cap too.
+
+## Endless
+
+The builds of Endless follow the same method and are measured at waves 20, 30 and 40. The two bosses appear together on each of these waves. The upgrades bought at waves 5 and 14 carry over, but these waves do not count in the score.
+
+The formulas come from the [Endless Mode](https://brotato.wiki.spellsandguns.com/Endless_Mode), [Materials](https://brotato.wiki.spellsandguns.com/Materials) and [Experience](https://brotato.wiki.spellsandguns.com/Experience) pages of the Brotato Wiki.
+
+| Value after wave 20 | Formula | Wave 30 | Wave 40 |
+| --- | --- | --- | --- |
+| Endless factor | n × (n + 1) ÷ 200 × (2 + 0.2 × waves after 35), where n is the number of waves after 20 | 1.10 | 6.30 |
+| Enemy damage | × (1 + factor) | × 2.1 | × 7.3 |
+| Enemy health | × (1 + 2.25 × factor) | × 3.5 | × 15.2 |
+| Prices | × (1 + factor ÷ 5) | × 1.22 | × 2.26 |
+| Chance of a material per enemy | 100% − 1.5% per wave, 50% at least | 55% | 50% |
+
+Enemy damage and health multiply the result of every build equally. They do not change the order of the builds, except through healing.
+
+The calculation of Endless adds these assumptions:
+
+- The same fight does more damage, so it leaves less time to heal. The ten seconds of healing are divided by 1 + factor.
+- The enemies of a wave stay as many as on wave 20. The levels then follow the experience of the materials that they drop: level 26 at wave 30 and level 30 at wave 40.
+- The value of the items bought follows the materials and the prices: 32 tier II upgrades at wave 30 and 37 at wave 40.
+- The items that grow with each wave or each level, such as Vigilante Ring, are bought at wave 20. Their value counts the 20 waves until wave 40.
+- Harvesting has no value, because it falls by 20% after each wave from wave 20.
+- Creature and Mad Scientist gain no more experience from wave 21, because they lose 5% XP Gain after each wave.
+- The shorter pause between two hits, the faster enemies and the additional elites are not counted.
 
 ## Assumptions
 
-
-- The character gains about one level per wave. The gain changes with the experience effects of the character.
+- The character gains about one level per wave until wave 20. The gain changes with the experience effects of the character.
 - A thrust hits two enemies of a group. A sweep or an explosion hits three.
 - A third of the projectiles hit when they leave in all directions.
 - The score counts ten seconds of healing.
@@ -51,6 +76,7 @@ Dodge stops at 60%. The cap is 90% for Ghost, 70% for Cryptid and 20% for Sailor
 - The Boomerang throws at its normal attack rate, without waiting for its return. The hits on the way back are not counted.
 
 The “Calculation” section of each build names the character effects that the calculation supposes or leaves out.
+
 ## Characters with special rules
 
 - A change to stat gains also applies to the effects of the start. The -400% Damage of Renegade is worth -80%, and the -100% Attack Speed of Dwarf is worth -50%.
@@ -63,4 +89,4 @@ The “Calculation” section of each build names the character effects that the
 
 ## Checks
 
-`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon and the Dodge cap.
+`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap and the Endless factor.

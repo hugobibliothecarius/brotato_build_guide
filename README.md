@@ -7,17 +7,18 @@ The guide is available at [hugobernier.info/brotato_build_guide](https://hugober
 ## Features
 
 - A grid of the 74 characters, with a search by name and filters by expansion
-- Two or three Danger 5 builds for each character, in tabs, from the strongest to the weakest
-- Weapons and class bonuses, stats to raise, key items and strength at waves 5, 14 and 20 on one phone screen
-- A plan by waves, options to avoid and the basis of the calculation, under “Details”
+- Two modes: Danger 5 and Endless
+- Two or three builds for each character and each mode, in tabs, from the strongest to the weakest
+- Weapons and class bonuses, stats to raise, key items with their tier, and strength at three waves
+- A plan by waves, options to avoid, the parameters of the calculation and the origin of each stat, under “Details”
 - Colors that always come with a sign and a word
-- An address for each character and each build, such as `#crazy` and `#crazy--six-claws`
+- An address for each character and each build, such as `#crazy`, `#crazy--six-claws` and `#endless/crazy`
 
 The browser keeps the expansion filters and the last characters opened between visits. This information stays in the browser.
 
 ## Method
 
-The builds are calculated from the game statistics, at waves 5, 14 and 20. No build is copied from another guide. The builds have not been tested in the game.
+The builds are calculated from the game statistics, at waves 5, 14 and 20 for Danger 5 and at waves 20, 30 and 40 for Endless. No build is copied from another guide. The builds have not been tested in the game.
 
 The formulas, the thresholds and the special rules are in [scripts/rules.md](scripts/rules.md).
 
@@ -29,7 +30,8 @@ The formulas, the thresholds and the special rules are in [scripts/rules.md](scr
 | `css/style.css` | Style |
 | `js/app.js` | Display, filters and addresses |
 | `assets/` | Logo, font with its license, and reduced icons of the game |
-| `data/builds.json` | Builds, game version and thresholds, written by `scripts/generate_builds.py` |
+| `data/builds.json` | Danger 5 builds, game version and thresholds, written by `scripts/generate_builds.py` |
+| `data/builds_endless.json` | Endless builds, in the same format |
 | `data/game.json` | Characters, weapons, items and upgrades, for the tooltips and the calculation |
 | `scripts/` | Python scripts that prepare the data and the builds |
 | `AI-DECLARATION.md` | Generative AI use statement |

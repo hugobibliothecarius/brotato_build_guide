@@ -1,4 +1,4 @@
-"""Check three rules of the calculation in generate_builds.py: negative armor, enemies hit, dodge cap.
+"""Check four rules of the calculation in generate_builds.py: negative armor, enemies hit, dodge cap, Endless factor.
 
 Usage: python3 scripts/check_model.py
 """
@@ -10,6 +10,10 @@ import generate_builds as model
 # Share of the damage taken with each amount of armor.
 # Source: https://brotato.wiki.spellsandguns.com/Armor
 DAMAGE_TAKEN = {-100: 1.87, -30: 1.67, -15: 1.5, 0: 1, 15: 0.5, 30: 0.33}
+
+# How much stronger the enemies are after wave 20.
+# Source: https://brotato.wiki.spellsandguns.com/Endless_Mode
+ENDLESS_FACTOR = {20: 0, 21: 0.02, 25: 0.3, 30: 1.1, 35: 2.4, 36: 2.99, 40: 6.3}
 
 
 def check_armor():
@@ -59,16 +63,23 @@ def check_targets():
     return problems, alone
 
 
-def check_dodge():
+def check_endless():
+    """The Endless factor follows the table of the wiki."""
+    return [f"Wave {wave}: {model.endless_factor(wave):.3f} instead of {expected}"
+            for wave, expected in ENDLESS_FACTOR.items() if abs(model.endless_factor(wave) - expected) > 0.006]
+
+
+def check_dodge(mode):
     """No upgrade is spent on dodge once the cap is reached, and no build aims above the cap."""
-    problems, builds = [], json.loads((model.DATA_FOLDER / "builds.json").read_text(encoding="utf-8"))
+    model.use(mode.name)
+    problems, builds = [], json.loads((model.DATA_FOLDER / mode.file).read_text(encoding="utf-8"))
     for entry in builds["characters"]:
         name = entry["character"]
         profile = model.CHARACTERS[name]
         limit = model.cap(profile, "Dodge")
         for build in entry["builds"] + entry.get("withoutExpansions", []):
             copies = [(model.WEAPONS[w["name"]], w["count"]) for w in build["weapons"]]
-            for point, run in zip(model.CHECKPOINTS, model.evaluate(copies, name)["runs"]):
+            for point, run in zip(mode.points, model.evaluate(copies, name)["runs"]):
                 if not run["added"].get("Dodge"):
                     continue
                 before = model.final(model.add(run["raw"], {"Dodge": -model.UPGRADES["Dodge"]}), profile)
@@ -81,8 +92,9 @@ def check_dodge():
 
 
 if __name__ == "__main__":
-    armor, (targets, alone), dodge = check_armor(), check_targets(), check_dodge()
+    armor, (targets, alone), endless = check_armor(), check_targets(), check_endless()
+    dodge = [problem for mode in model.MODES.values() for problem in check_dodge(mode)]
     print(f"Weapons that hit one enemy at a time: {', '.join(alone)}")
-    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge)):
+    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless)):
         print(f"{title}: {'; '.join(found) or 'correct'}")
-    sys.exit(bool(armor or targets or dodge))
+    sys.exit(bool(armor or targets or dodge or endless))

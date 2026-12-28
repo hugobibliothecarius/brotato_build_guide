@@ -21,7 +21,7 @@
   --border: #2c313c;
   --control: #6f7889;
   --accent: #e5a93c;
-  --pos: #4ade80;
+  --pos: #6ee79a;
   --pos-bg: rgba(74, 222, 128, 0.12);
   --neg: #f87171;
   --neg-bg: rgba(248, 113, 113, 0.12);
@@ -61,9 +61,12 @@ button { font: inherit; color: inherit; }
    An expansion has the same color on its filter and on its characters. */
 .abyssal-terrors { --set: var(--abyssal); }
 .primal-dread { --set: var(--primal); }
-.top { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; }
-.top p { grid-column: 1 / -1; }
-.chips { display: flex; grid-area: 1 / 2; gap: 4px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; margin-top: 4px; }
+.chips { display: flex; gap: 4px; }
+.modes { display: flex; padding: 2px; border-radius: 10px; background: var(--surface); }
+.modes a { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: var(--text-muted); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.modes a[aria-current] { background: var(--surface-alt); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+.modes a:hover { color: var(--text); }
 .chip { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
 .chip span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-off); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .chip[aria-pressed="true"] span { border-color: var(--set); background: color-mix(in srgb, var(--set) 16%, transparent); color: var(--set); }
@@ -99,28 +102,34 @@ button { font: inherit; color: inherit; }
 /* Screen 2: name, builds in tabs, then the blocks in the order of a run. */
 .identity { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 8px; }
 .back { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 20px; text-decoration: none; }
-.labels { display: flex; gap: 4px; margin-top: 2px; }
-.labels li { padding: 0 5px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.back:hover { background: var(--surface-alt); }
+.back span { display: none; }
+#character-screen .modes { margin-bottom: 8px; }
+.labels { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.labels li { padding: 0 6px; border-radius: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
 .tabs button { flex: 1; min-height: 44px; padding: 2px 4px; border: 1px solid transparent; border-radius: 10px; background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 600; line-height: 1.3; cursor: pointer; }
 .tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--surface-alt); color: var(--text); }
-.tabs span { display: block; color: var(--accent); font-size: 12px; }
+.percent { color: var(--accent); }
+.hint-icons { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 24px; color: var(--text-muted); font-size: 12px; }
+.hint { margin: -6px 0 8px; }
 .block { margin-bottom: 16px; }
 .weapons { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
 .weapons li { display: flex; flex: 1; align-items: center; gap: 8px; }
-.weapons li + li::before { content: "+"; color: var(--text-muted); font-weight: 700; }
-.weapons strong { display: block; line-height: 1.2; }
+.weapons li + li::before { content: "+"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-alt); font-size: 16px; font-weight: 700; line-height: 23px; text-align: center; }
+.weapons strong { display: block; line-height: 1.2; overflow-wrap: anywhere; }
 .weapons.many { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 8px; }
 .weapons.many li + li::before { content: none; }
 .count { color: var(--accent); font-size: 18px; font-weight: 800; line-height: 1.2; }
 .weapon-notes { margin-top: 6px; font-size: 12px; }
-.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.stats { display: grid; grid-template-columns: 1fr; gap: 4px; }
 .stats li { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 36px; padding: 4px 10px; border-radius: 10px; background: var(--surface); font-size: 13px; }
 .stats b { margin-right: 4px; color: var(--accent); }
 .stats .value { font-size: 12px; }
-.key-items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-.key-items button { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 72px; padding: 6px 2px; border: 0; border-radius: 10px; background: var(--surface); font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
-.star { color: var(--accent); }
+.key-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.key-items .tier { position: absolute; top: 4px; left: 4px; }
+.key-items button:not(:has(.icon)) .tier { position: static; }
+.key-items button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; height: 100%; min-height: 72px; padding: 6px 2px; border: 0; border-radius: 10px; background: var(--surface); font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
 .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .phases li { padding: 6px; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; }
 .state-pos { background: var(--pos-bg); color: var(--pos); }
@@ -143,9 +152,19 @@ details[open] summary::after { content: "−" / ""; }
 .t1 { color: var(--t1); } .t2 { color: var(--t2); } .t3 { color: var(--t3); } .t4 { color: var(--t4); }
 .tier-values { display: inline-flex; gap: 8px; }
 .bullets li + li { margin-top: 6px; }
+.parameters { margin: 0; }
+.parameters div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.parameters dt { flex: none; color: var(--text-muted); }
+.parameters dd { margin: 0; text-align: right; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 2px; border-bottom: 1px solid var(--border); text-align: right; }
+th:first-child { text-align: left; }
+thead th { color: var(--text-muted); font-weight: 600; }
+tbody th { font-weight: 600; }
 
 /* Icon: one cell of assets/icons/icons.webp. */
 .icon { --size: 28px; flex: none; display: inline-block; width: var(--size); height: var(--size); background: url("../assets/icons/icons.webp") calc(var(--x) * var(--size) * -1) calc(var(--y) * var(--size) * -1) / calc(var(--icon-columns) * var(--size)) calc(var(--icon-rows) * var(--size)) no-repeat; }
+.icon.small { --size: 22px; }
 .icon.medium { --size: 32px; }
 .icon.large { --size: 48px; }
 .icon.portrait { --size: 64px; }
@@ -160,9 +179,8 @@ details[open] summary::after { content: "−" / ""; }
 .footer { padding-bottom: 24px; color: var(--text-muted); font-size: 12px; }
 .footer p + p { margin-top: 4px; }
 
-/* Narrow phone: filters under the title, and smaller names, so that the longest one fits on its card. */
+/* Narrow phone: smaller names, so that the longest one fits on its card. */
 @media (max-width: 399px) {
-  .chips { grid-area: 3 / 1; }
   .characters { gap: 6px; }
   .characters a { padding-inline: 1px; font-size: 11px; }
 }
@@ -172,5 +190,9 @@ details[open] summary::after { content: "−" / ""; }
 @media (min-width: 720px) {
   .app, .footer { max-width: 880px; }
   .characters { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
-  #character-screen { max-width: 560px; margin: 0 auto; }
+  #character-screen { max-width: 680px; margin: 0 auto; }
+  .back { gap: 6px; width: auto; padding: 0 12px; }
+  .back span { display: inline; font-size: 14px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .key-items { grid-template-columns: repeat(5, 1fr); }
 }
