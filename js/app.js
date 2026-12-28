@@ -339,6 +339,12 @@ $("search").addEventListener("input", () => { if (guide) renderList(); });
 $("search").addEventListener("keydown", event => {
   const first = $("characters").querySelector("a");
   if (event.key === "Enter" && $("search").value && first) go(first.getAttribute("href"));
+  /* Escape clears the search and leaves the field. An open tooltip closes first. */
+  if (event.key !== "Escape" || event.isComposing || openTerm) return;
+  event.preventDefault();
+  $("search").value = "";
+  if (guide) renderList();
+  $("search").blur();
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || $("list-screen").hidden || event.target.closest("input")) return;

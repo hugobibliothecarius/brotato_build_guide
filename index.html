@@ -7,8 +7,8 @@
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=669d2992b8">
-<script src="js/app.js?v=669d2992b8" defer></script>
+<link rel="stylesheet" href="css/style.css?v=46a672055b">
+<script src="js/app.js?v=46a672055b" defer></script>
 </head>
 <body>
 <main class="app">
@@ -33,7 +33,7 @@
     </div>
     <p class="muted small found" id="found" role="status"></p>
     <div id="none" hidden>
-      <p>No character has this name in the chosen expansions.</p>
+      <p>No character matches your filters.</p>
       <button type="button" class="reset" id="reset">Reset filters</button>
     </div>
     <ul class="characters" id="characters" aria-label="Characters"></ul>
@@ -57,7 +57,7 @@
         <ul class="phases" id="phases" aria-labelledby="phases-title"></ul>
         <p class="note" id="note"></p></div>
       <details id="details">
-        <summary>Details</summary>
+        <summary><span class="when-closed">Details</span><span class="when-open">Close details</span></summary>
         <div class="details-body">
           <div><h3 id="build-name"></h3><p id="summary"></p></div>
           <div><h3 id="plan-title">Plan, by waves</h3><ol class="plan" id="plan" aria-labelledby="plan-title"></ol></div>

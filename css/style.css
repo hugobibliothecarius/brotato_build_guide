@@ -59,10 +59,12 @@ button { font: inherit; color: inherit; }
 .primal-dread { --set: var(--primal); }
 .modes, .chips { display: flex; gap: 6px; }
 .modes a, .chip { display: flex; align-items: center; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.modes a:hover, .chip:hover { background: var(--surface-alt); color: var(--text); }
 .modes a[aria-current] { background: var(--mode); color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--surface-alt); color: var(--set); }
-.chip[aria-pressed="true"]:hover { background: var(--mode); }
+@media (hover: hover) {
+  .modes a:not([aria-current]):hover, .chip[aria-pressed="false"]:hover { background: var(--surface-alt); color: var(--text); }
+  .chip[aria-pressed="true"]:hover { background: var(--mode); }
+}
 .modes a[aria-current]::before, .chip[aria-pressed="true"]::before { content: "✓" / ""; margin-right: 4px; }
 
 /* Screen 1: title, controls, grid. The search stays visible. An expansion has the same color on its filter
@@ -142,6 +144,7 @@ button { font: inherit; color: inherit; }
 summary, .close-details { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--radius); background: var(--surface); font-weight: 600; cursor: pointer; }
 summary:hover, .close-details:hover { background: var(--surface-alt); }
 summary::after { content: "↓" / ""; color: var(--text-muted); }
+details[open] .when-closed, details:not([open]) .when-open { display: none; }
 details[open] summary::after { content: "↑" / ""; }
 .close-details { color: var(--text-muted); font-size: 13px; font-weight: 500; }
 .details-body > * { margin-top: 24px; }
