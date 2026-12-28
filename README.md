@@ -13,7 +13,7 @@ The guide is available at [hugobernier.info/brotato_build_guide](https://hugober
 - Colors that always come with a sign and a word
 - An address for each character and each build, such as `#crazy` and `#crazy--six-claws`
 
-The browser keeps the expansion filters between visits.
+The browser keeps the expansion filters and the last characters opened between visits. This information stays in the browser.
 
 ## Method
 

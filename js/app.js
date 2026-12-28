@@ -6,8 +6,9 @@ const SHORT_NAMES = { "abyssal-terrors": "Abyssal", "primal-dread": "Primal" };
 const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 
 /* Page state. The address keeps the character and the build, such as #brawler or #brawler--six-fists.
-   Without a character, the page shows the grid. The browser keeps the expansions between visits. */
-const state = { character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)) };
+   Without a character, the page shows the grid. The browser keeps the expansions and the last characters opened. */
+const state = { character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)), recent: [] };
+const RECENT = 4;
 let guide = null;   // data/builds.json
 const game = {};    // data/game.json, by name
 let icons = null;   // assets/icons/icons.json. Without the icons folder, the page shows no icon.
@@ -23,15 +24,16 @@ const characters = () => guide.characters.filter(c => owned(game.characters[c.ch
 const buildsOf = entry => entry.builds.every(b => b.requires.every(owned)) ? entry.builds : entry.withoutExpansions;
 const itemsOf = names => names.map(name => game.items[name]).filter(item => owned(item.set));
 
-function loadExpansions() {
+function loadChoices() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && Array.isArray(saved.expansions)) state.expansions = new Set(saved.expansions.filter(e => EXPANSIONS[e]));
-  } catch (e) { /* Storage unavailable: both expansions stay included. */ }
+    if (saved && Array.isArray(saved.recent)) state.recent = saved.recent.filter(name => game.characters[name]);
+  } catch (e) { /* Storage unavailable: both expansions stay included, without recent characters. */ }
 }
-function saveExpansions() {
+function saveChoices() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ expansions: [...state.expansions] }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ expansions: [...state.expansions], recent: state.recent }));
   } catch (e) { /* Storage unavailable: the choice lasts until the page closes. */ }
 }
 
@@ -150,11 +152,17 @@ window.addEventListener("resize", hideTooltip);
 
 /* Screen 1. The badge names the expansion of a character, so that the color is never alone. */
 const badge = set => set === "base" ? "" : '<span class="badge ' + set + '" title="' + EXPANSIONS[set] + '">' + SHORT_NAMES[set] + "</span>";
+const card = (name, size, extra = "") => '<li><a class="' + (extra && game.characters[name].set) + '" href="' + address(name) + '">' + icon("characters", name, size) +
+  '<span class="name">' + escapeHtml(name) + "</span>" + extra + "</a></li>";
 function renderList() {
   const words = slug($("search").value).split("-").filter(Boolean);
   const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
-  $("characters").innerHTML = found.map(c => '<li><a href="' + address(c.character) + '">' + icon("characters", c.character, "portrait") +
-    '<span class="name">' + escapeHtml(c.character) + "</span>" + badge(game.characters[c.character].set) + "</a></li>").join("");
+  $("characters").innerHTML = found.map(c => card(c.character, "portrait", badge(game.characters[c.character].set))).join("");
+  const recent = state.recent.filter(name => owned(game.characters[name].set)).slice(0, RECENT);
+  $("recent").innerHTML = recent.map(name => card(name, "medium")).join("");
+  $("recent-box").hidden = !recent.length || !!$("search").value;
+  $("clear").hidden = !$("search").value;
+  $("shortcut").hidden = !!$("search").value;
   const total = guide.characters.length;
   $("found").textContent = (found.length < total ? found.length + " of " : "") + total + " characters";
   $("none").hidden = found.length > 0;
@@ -238,14 +246,20 @@ function render() {
   $("list-screen").hidden = shown;
   $("character-screen").hidden = !shown;
   document.title = (shown ? entry.character + " – " : "") + "Brotato Build Guide";
+  if (shown && state.recent[0] !== entry.character) {
+    state.recent = [entry.character, ...state.recent.filter(name => name !== entry.character)].slice(0, 2 * RECENT);
+    saveChoices();
+  }
   if (shown) { renderCharacter(entry); renderBuild(entry); } else renderList();
 }
 
-/* Links between the two screens. The Back button of the browser returns to the grid, at the same place. */
-let listScroll = 0;
+/* Links between the two screens. The Back button of the browser returns to the grid, at the same place.
+   The place is counted from the top of the grid, because the recent characters above it change. */
+let listScroll = null;
+history.scrollRestoration = "manual";
 function go(hash) {
   const before = state.character;
-  if (!before) listScroll = scrollY;
+  if (!before) listScroll = scrollY && scrollY - $("characters").offsetTop;
   history.pushState(null, "", hash);
   follow(before);
 }
@@ -253,7 +267,7 @@ function follow(before) {
   readAddress();
   render();
   if (state.character === before) return;
-  scrollTo(0, state.character ? 0 : listScroll);
+  scrollTo(0, state.character || !listScroll ? 0 : listScroll + $("characters").offsetTop);
   if (state.character) $("name").focus({ preventScroll: true });
   else if (before) $("characters").querySelector('[href="' + address(before) + '"]')?.focus({ preventScroll: true });
 }
@@ -270,10 +284,20 @@ $("search").addEventListener("keydown", event => {
   const first = $("characters").querySelector("a");
   if (event.key === "Enter" && $("search").value && first) go(first.getAttribute("href"));
 });
+document.addEventListener("keydown", event => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || $("list-screen").hidden || event.target.closest("input")) return;
+  event.preventDefault();
+  $("search").focus();
+});
+$("clear").addEventListener("click", () => {
+  $("search").value = "";
+  renderList();
+  $("search").focus();
+});
 $("reset").addEventListener("click", () => {
   $("search").value = "";
   state.expansions = new Set(Object.keys(EXPANSIONS));
-  saveExpansions();
+  saveChoices();
   render();
   $("search").focus();
 });
@@ -295,7 +319,7 @@ $("tabs").addEventListener("keydown", event => {
 for (const id of Object.keys(EXPANSIONS)) {
   $(id).addEventListener("click", () => {
     if (!state.expansions.delete(id)) state.expansions.add(id);
-    saveExpansions();
+    saveChoices();
     if (guide) render();
   });
 }
@@ -318,7 +342,7 @@ Promise.all([load("./data/builds.json"), load("./data/game.json"), load("./asset
   prepareTerms();
   $("game-version").textContent = guide.meta.gameVersion;
   $("generated").textContent = guide.meta.generated;
-  loadExpansions();
+  loadChoices();
   readAddress();
   render();
 }).catch(error => {

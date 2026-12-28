@@ -17,13 +17,19 @@
   <section id="list-screen" aria-labelledby="title" hidden>
     <div class="top">
       <h1 id="title">Brotato Builds</h1>
+      <p class="muted small">Select a character: Danger 5 weapons, stats and items.</p>
       <div class="chips" role="group" aria-label="Expansions included">
         <button type="button" class="chip abyssal-terrors" id="abyssal-terrors" title="Abyssal Terrors" aria-label="Abyssal Terrors"><span>Abyssal</span></button>
         <button type="button" class="chip primal-dread" id="primal-dread" title="Primal Dread" aria-label="Primal Dread"><span>Primal</span></button>
       </div>
     </div>
-    <p class="muted small">Select a character: Danger 5 weapons, stats and items.</p>
-    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false"></div>
+    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      <kbd class="shortcut" id="shortcut" aria-hidden="true">/</kbd>
+      <button type="button" class="clear" id="clear" aria-label="Clear the search" hidden>×</button></div>
+    <div id="recent-box" hidden>
+      <h2 class="small-title" id="recent-title">Recent</h2>
+      <ul class="characters recent" id="recent" aria-labelledby="recent-title"></ul>
+    </div>
     <p class="muted small found" id="found" role="status"></p>
     <div id="none" hidden>
       <p>No character has this name in the chosen expansions.</p>
@@ -68,7 +74,7 @@
 
 <footer class="footer">
   <p>Unofficial Brotato v<span id="game-version"></span> fan guide by <a href="https://hugobernier.info/">Hugo Bernier</a> · Updated <span id="generated"></span></p>
-  <p>Data: <a href="https://brotato.wiki.spellsandguns.com/">Brotato Wiki</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) &amp; <a href="https://github.com/mojimoon/brotato">mojimoon</a> · Assets: <a href="https://blobfishgames.notion.site/Brotato-cb88a14520ba4703ae9aed4ab438427c">Blobfish Games press kit</a> · <a href="https://github.com/hugobibliothecarius/brotato_build_guide">GitHub</a></p>
+  <p>Data: <a href="https://brotato.wiki.spellsandguns.com/">Brotato Wiki</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) · <a href="https://github.com/mojimoon/brotato">mojimoon</a> · Assets: <a href="https://blobfishgames.notion.site/Brotato-cb88a14520ba4703ae9aed4ab438427c">Blobfish Games press kit</a> · <a href="https://github.com/hugobibliothecarius/brotato_build_guide">GitHub</a></p>
   <p>Not affiliated with Blobfish Games. Game names, characters, and icons belong to their respective owners.</p>
 </footer>
 

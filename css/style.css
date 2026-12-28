@@ -17,10 +17,10 @@
   --surface-alt: #232730;
   --text: #f0f2f5;
   --text-muted: #a3aab7;
+  --text-off: #858d9b;
   --border: #2c313c;
   --control: #6f7889;
   --accent: #e5a93c;
-  --on-accent: #111317;
   --pos: #4ade80;
   --pos-bg: rgba(74, 222, 128, 0.12);
   --neg: #f87171;
@@ -28,7 +28,7 @@
   --neu: #b4bdcb;
   --neu-bg: rgba(148, 163, 184, 0.14);
   --abyssal: #67d4e8;
-  --primal: #f4a3d0;
+  --primal: #ff9d5c;
   --t1: #c9c2ba;
   --t2: #74b3f2;
   --t3: #c497f3;
@@ -43,6 +43,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 -app
 h1, h2, h3, h4, p { margin: 0; }
 h1, h2 { font-family: "Lilita One", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 400; line-height: 1.2; }
 h1 { font-size: 20px; }
+#title { font-size: 24px; }
 h2 { font-size: 20px; }
 h3 { margin-bottom: 8px; color: var(--text-muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 h4 { font-size: 14px; }
@@ -60,20 +61,38 @@ button { font: inherit; color: inherit; }
    An expansion has the same color on its filter and on its characters. */
 .abyssal-terrors { --set: var(--abyssal); }
 .primal-dread { --set: var(--primal); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.chips { display: flex; gap: 4px; }
+.top { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; }
+.top p { grid-column: 1 / -1; }
+.chips { display: flex; grid-area: 1 / 2; gap: 4px; }
 .chip { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.chip span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.chip[aria-pressed="true"] span { border-color: var(--set); background: var(--set); color: var(--on-accent); }
+.chip span { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-off); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip[aria-pressed="true"] span { border-color: var(--set); background: color-mix(in srgb, var(--set) 16%, transparent); color: var(--set); }
+.chip:hover span { border-color: var(--control); }
+.chip[aria-pressed="true"]:hover span { background: color-mix(in srgb, var(--set) 28%, transparent); border-color: var(--set); }
 .chip[aria-pressed="true"] span::before { content: "✓ " / ""; }
 .search-row { position: sticky; top: 0; z-index: 1; padding: 8px 0; background: var(--bg); }
 .found { margin-bottom: 8px; }
 .reset { min-height: 44px; margin-top: 12px; padding: 0 16px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); font-weight: 600; cursor: pointer; }
-.search { width: 100%; height: 44px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 10px; }
+.search { width: 100%; height: 44px; padding: 0 44px 0 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control); border-radius: 10px; }
 .search::placeholder { color: var(--text-muted); opacity: 1; }
+.search::-webkit-search-cancel-button { display: none; }
+.clear, .shortcut { position: absolute; top: 8px; right: 0; }
+.clear { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+.shortcut { margin: 11px 12px; padding: 0 7px; border: 1px solid var(--control); border-radius: 4px; color: var(--text-muted); font: inherit; font-size: 12px; line-height: 20px; pointer-events: none; }
+@media (hover: none) { .shortcut { display: none; } }
+.small-title { margin-bottom: 6px; color: var(--text-muted); font: inherit; font-size: 12px; }
+#recent-box { margin-bottom: 12px; }
 .characters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .characters a { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; min-height: 92px; padding: 6px 2px 8px; border-radius: 10px; background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
-.characters a:hover { background: var(--surface-alt); }
+.characters a:is(.abyssal-terrors, .primal-dread) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--set) 45%, transparent); }
+@media (hover: hover) {
+  .characters li a:hover { background: var(--surface-alt); box-shadow: inset 0 0 0 1px var(--set, var(--control)); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .characters a { transition: transform 0.12s ease-out, background-color 0.12s ease-out; }
+  .characters a:hover { transform: translateY(-2px); }
+}
+.recent a { min-height: 60px; gap: 2px; padding-block: 6px; }
 .characters .name { max-width: 100%; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
 .badge { margin-top: auto; padding: 0 5px; border: 1px solid var(--set); border-radius: 4px; color: var(--set); font-size: 10px; line-height: 14px; }
 
@@ -141,8 +160,12 @@ details[open] summary::after { content: "−" / ""; }
 .footer { padding-bottom: 24px; color: var(--text-muted); font-size: 12px; }
 .footer p + p { margin-top: 4px; }
 
-/* Narrow phone: smaller names, so that the longest one fits on its card. */
-@media (max-width: 399px) { .characters { gap: 6px; } .characters a { padding-inline: 1px; font-size: 11px; } }
+/* Narrow phone: filters under the title, and smaller names, so that the longest one fits on its card. */
+@media (max-width: 399px) {
+  .chips { grid-area: 3 / 1; }
+  .characters { gap: 6px; }
+  .characters a { padding-inline: 1px; font-size: 11px; }
+}
 @media (max-width: 339px) { .characters { grid-template-columns: repeat(3, 1fr); } }
 
 /* Wider screen: more columns in the grid, more room for the plan. */
