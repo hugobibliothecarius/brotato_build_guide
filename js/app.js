@@ -66,7 +66,7 @@ function icon(part, name, className = "") {
   return '<span class="icon ' + className + '" aria-hidden="true" style="--x:' + place % icons.columns + ";--y:" + Math.floor(place / icons.columns) + '"></span>';
 }
 const row = (start, body, end = "") => '<li class="item">' + start + '<div class="item-body">' + body + "</div>" + end + "</li>";
-const tierBadge = tier => '<span class="tier t' + tier + '" title="Tier ' + ROMAN[tier] + '">' + ROMAN[tier] + "</span>";
+const tierBadge = tier => '<span class="tier t' + tier + '">' + ROMAN[tier] + "</span>";
 const note = text => text ? '<p class="muted small">' + escapeHtml(text) + "</p>" : "";
 const rank = n => '<span class="rank" aria-hidden="true">' + n + "</span>";
 const unlock = thing => /^(|-|default|unlocked by default)$/i.test(thing.unlockedBy) ? "" : note("Unlock: " + thing.unlockedBy);
@@ -238,7 +238,7 @@ function renderBuild(entry) {
   $("tabs").hidden = builds.length < 2;
   $("tabs").innerHTML = builds.map((b, i) =>
     '<button type="button" role="tab" id="tab-' + i + '" aria-controls="build" aria-selected="' + (i === chosen) + '" tabindex="' + (i === chosen ? 0 : -1) +
-    '" title="' + escapeHtml(b.name) + '" aria-label="Build ' + (i + 1) + ", " + b.strength + "%, " + escapeHtml(b.name) + '" data-build="' + escapeHtml(b.name) + '">Build ' + (i + 1) +
+    '" aria-label="Build ' + (i + 1) + ", " + b.strength + "%, " + escapeHtml(b.name) + '" data-build="' + escapeHtml(b.name) + '">Build ' + (i + 1) +
     ' · <span class="percent">' + b.strength + '%</span><span class="hint-icons">' + buildHint(b) + "</span></button>").join("");
   $("build").setAttribute("aria-labelledby", "tab-" + chosen);
 
