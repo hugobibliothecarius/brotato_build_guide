@@ -10,8 +10,9 @@ const MODES = { "danger-5": { name: "Danger 5", file: "./data/builds.json", addr
 
 /* Page state. The address keeps the mode, the character and the build, such as #brawler, #brawler--six-fists
    or #endless/brawler.
-   Without a character, the page shows the grid. The browser keeps the expansions and the last characters opened. */
-const state = { mode: "danger-5", character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)), recent: [] };
+   Without a character, the page shows the grid. The browser keeps the expansions, the favorites and
+   the last characters opened. */
+const state = { mode: "danger-5", character: null, build: null, expansions: new Set(Object.keys(EXPANSIONS)), recent: [], favorites: [] };
 const RECENT = 3;
 const guides = {};  // data/builds.json and data/builds_endless.json, by mode. The second one loads when it is chosen.
 let guide = null;   // the one of the chosen mode
@@ -34,11 +35,12 @@ function loadChoices() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
     if (saved && Array.isArray(saved.expansions)) state.expansions = new Set(saved.expansions.filter(e => EXPANSIONS[e]));
     if (saved && Array.isArray(saved.recent)) state.recent = saved.recent.filter(name => game.characters[name]);
-  } catch (e) { /* Storage unavailable: both expansions stay included, without recent characters. */ }
+    if (saved && Array.isArray(saved.favorites)) state.favorites = saved.favorites.filter(name => game.characters[name]);
+  } catch (e) { /* Storage unavailable: both expansions stay included, without recent characters or favorites. */ }
 }
 function saveChoices() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ expansions: [...state.expansions], recent: state.recent }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ expansions: [...state.expansions], recent: state.recent, favorites: state.favorites }));
   } catch (e) { /* Storage unavailable: the choice lasts until the page closes. */ }
 }
 
@@ -78,11 +80,9 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return '<li><span class="weapon">' + icon("weapons", name, size) + '<span class="count">' + count + "×</span></span><strong>" + term(name, name) + "</strong></li>";
 }
-/* Where a word that is wider than its cell breaks, with a hyphen. */
-const LONG_WORD = /\b(Archaeo|Blaze|Decom|Wheel)(?=[a-z]{4})/;
 /* An item looks the same everywhere: its tier is a color and a small number. */
 const keyItem = item => '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '"><span class="frame">' + icon("items", item.name, "medium") + tierBadge(item.tier) +
-  '</span><span class="item-name">' + escapeHtml(item.name).replace(LONG_WORD, "$1\u00ad") + "</span></button></li>";
+  '</span><span class="item-name">' + escapeHtml(item.name) + "</span></button></li>";
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
   .map(c => note("6 " + c + ": " + game.classes[c].bonuses[6])).join("");
@@ -166,15 +166,19 @@ window.addEventListener("resize", hideTooltip);
 
 /* Screen 1. The first letter names the expansion of a character, so that the color is never alone. */
 const badge = set => set === "base" ? "" : '<span class="badge ' + set + '" title="' + EXPANSIONS[set] + '"><span aria-hidden="true">' + EXPANSIONS[set][0] + '</span><span class="visually-hidden">' + EXPANSIONS[set] + "</span></span>";
-const card = (name, recent) => '<li><a href="' + address(name) + '">' + icon("characters", name, "portrait") + '<span class="name">' + escapeHtml(name) + "</span>" +
-  badge(game.characters[name].set) + (recent ? '<span class="recent" title="Recent"><span class="visually-hidden">Recent</span></span>' : "") + "</a></li>";
+const PINS = { favorite: ["Favorite", "★"], recent: ["Recent", ""] };
+const card = (name, pin) => '<li><a href="' + address(name) + '">' + icon("characters", name, "portrait") + '<span class="name">' + escapeHtml(name) + "</span>" +
+  badge(game.characters[name].set) + (pin ? '<span class="' + pin + '" title="' + PINS[pin][0] + '"><span aria-hidden="true">' + PINS[pin][1] + '</span><span class="visually-hidden">' + PINS[pin][0] + "</span></span>" : "") + "</a></li>";
 function renderList() {
   const words = slug($("search").value).split("-").filter(Boolean);
   const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
-  /* The last characters opened come first, except during a search. */
-  const recent = words.length ? [] : state.recent.filter(name => owned(game.characters[name].set)).slice(0, RECENT);
-  const others = found.map(c => c.character).filter(name => !recent.includes(name));
-  $("characters").innerHTML = recent.map(name => card(name, true)).join("") + others.map(name => card(name, false)).join("");
+  /* The favorites come first, in alphabetical order. Without any favorite, the last characters opened take their place,
+     except during a search. The cards are really moved, so that the keyboard follows the order on the screen. */
+  const names = found.map(c => c.character);
+  const favorites = names.filter(name => state.favorites.includes(name)).sort((a, b) => a.localeCompare(b));
+  const recent = state.favorites.length || words.length ? [] : state.recent.filter(name => names.includes(name)).slice(0, RECENT);
+  const pinned = [...favorites, ...recent], pin = favorites.length ? "favorite" : "recent";
+  $("characters").innerHTML = pinned.map(name => card(name, pin)).join("") + names.filter(name => !pinned.includes(name)).map(name => card(name)).join("");
   $("clear").hidden = !$("search").value;
   $("shortcut").hidden = !!$("search").value;
   const total = guide.characters.length;
@@ -194,7 +198,13 @@ function mainEffects(character) {
   let left = LABEL_LENGTH;
   return [good[0], bad[0], good[1], bad[1]].filter(Boolean).filter(([, e]) => (left -= e.length + 2) >= 0).slice(0, 3);
 }
+function renderFavorite(name) {
+  const chosen = state.favorites.includes(name);
+  $("favorite").setAttribute("aria-pressed", chosen);
+  $("favorite").textContent = chosen ? "★" : "☆";
+}
 function renderCharacter(entry) {
+  renderFavorite(entry.character);
   const character = game.characters[entry.character];
   $("name").textContent = entry.character;
   $("portrait").innerHTML = icon("characters", entry.character, "large");
@@ -354,6 +364,12 @@ function openBuild(button) {
   render();
   $("tabs").querySelector('[aria-selected="true"]').focus({ preventScroll: true });
 }
+$("favorite").addEventListener("click", () => {
+  const name = state.character, others = state.favorites.filter(n => n !== name);
+  state.favorites = others.length < state.favorites.length ? others : [...others, name];
+  saveChoices();
+  renderFavorite(name);
+});
 $("close-details").addEventListener("click", () => {
   const box = $("details"), title = box.querySelector("summary");
   box.open = false;

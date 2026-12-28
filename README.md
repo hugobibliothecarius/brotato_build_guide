@@ -7,6 +7,7 @@ The guide is available at [hugobernier.info/brotato_build_guide](https://hugober
 ## Features
 
 - A grid of the 74 characters, with a search by name and filters by expansion
+- Favorites, chosen with the star of a character and shown first in the grid
 - Two modes: Danger 5 and Endless
 - Two or three builds for each character and each mode, in tabs, from the strongest to the weakest
 - Weapons and class bonuses, stats to raise, key items with their tier, and strength at three waves
@@ -14,7 +15,7 @@ The guide is available at [hugobernier.info/brotato_build_guide](https://hugober
 - Colors that always come with a sign and a word
 - An address for each character and each build, such as `#crazy`, `#crazy--six-claws` and `#endless/crazy`
 
-The browser keeps the expansion filters and the last characters opened between visits. This information stays in the browser.
+The browser keeps the expansion filters, the favorites and the last characters opened between visits. This information stays in the browser.
 
 ## Method
 
