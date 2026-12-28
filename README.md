@@ -42,7 +42,9 @@ The scripts need Python 3.11 or later. Only the icons need another package, list
 
 1. Put `brotato_data.en.json` in the folder `raw_game_files`, which Git ignores. This file comes from the `public/data` folder of the GitHub repository mojimoon/brotato.
 2. Update the data, the builds and the checks: `python3 scripts/update.py`
-3. Send the changed files of the `data` folder to GitHub.
+3. Send the changed files to GitHub, `index.html` included.
+
+The addresses in `index.html` contain a version, so that browsers never mix a new page with old files. After a change to `css`, `js`, `data` or `assets` without `update.py`, run `python3 scripts/set_version.py`.
 
 When both sources differ, the game statistics replace the wiki. To update the icons, put the Blobfish Games press kit in `raw_game_files/press_kit` before step 2.
 

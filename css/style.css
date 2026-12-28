@@ -170,7 +170,7 @@ thead th { color: var(--text-muted); font-weight: 600; }
 tbody th { font-weight: 600; }
 
 /* Icon: one cell of assets/icons/icons.webp. */
-.icon { --size: 28px; flex: none; display: inline-block; width: var(--size); height: var(--size); background: url("../assets/icons/icons.webp") calc(var(--x) * var(--size) * -1) calc(var(--y) * var(--size) * -1) / calc(var(--icon-columns) * var(--size)) calc(var(--icon-rows) * var(--size)) no-repeat; }
+.icon { --size: 28px; flex: none; display: inline-block; width: var(--size); height: var(--size); background: var(--icons) calc(var(--x) * var(--size) * -1) calc(var(--y) * var(--size) * -1) / calc(var(--icon-columns) * var(--size)) calc(var(--icon-rows) * var(--size)) no-repeat; }
 .icon.small { --size: 22px; }
 .icon.medium { --size: 32px; }
 .icon.large { --size: 48px; }

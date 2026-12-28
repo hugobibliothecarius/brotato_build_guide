@@ -21,6 +21,7 @@ def main():
     steps = [("extract_data.py",), ("apply_game_data.py", statistics), ("generate_builds.py",), ("check_builds.py",), ("check_model.py",)]
     if press_kit.exists():
         steps.append(("make_icons.py", press_kit))
+    steps.append(("set_version.py",))
     for script, *arguments in steps:
         print(f"\n{script}", flush=True)
         if subprocess.run([sys.executable, SCRIPTS / script, *arguments]).returncode:

@@ -5,6 +5,8 @@ const EXPANSIONS = { "abyssal-terrors": "Abyssal Terrors", "primal-dread": "Prim
 const SHORT_NAMES = { "abyssal-terrors": "Abyssal", "primal-dread": "Primal" };
 const ROMAN = { 1: "I", 2: "II", 3: "III", 4: "IV" };
 
+/* Version of the files, such as "?v=1a2b3c", written in index.html by scripts/set_version.py. */
+const VERSION = new URL(document.currentScript.src).search;
 const MODES = { "danger-5": { name: "Danger 5", file: "./data/builds.json", address: "" }, endless: { name: "Endless", file: "./data/builds_endless.json", address: "endless" } };
 
 /* Page state. The address keeps the mode, the character and the build, such as #brawler, #brawler--six-fists
@@ -374,7 +376,7 @@ for (const id of Object.keys(EXPANSIONS)) {
 }
 
 async function load(file) {
-  const response = await fetch(file);
+  const response = await fetch(file + VERSION);
   if (!response.ok) throw new Error(file + ": " + response.status);
   return response.json();
 }
@@ -395,6 +397,7 @@ Promise.all([loadMode(), load("./data/game.json"), load("./assets/icons/icons.js
   if (!ready) return;
   icons = places;
   if (icons) {
+    document.documentElement.style.setProperty("--icons", 'url("' + new URL("./assets/icons/icons.webp" + VERSION, document.baseURI) + '")');
     document.documentElement.style.setProperty("--icon-columns", icons.columns);
     document.documentElement.style.setProperty("--icon-rows", icons.rows);
   }
