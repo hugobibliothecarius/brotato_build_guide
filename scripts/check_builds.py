@@ -18,7 +18,7 @@ def check(data, builds):
     weapons = {w["name"]: w for w in data["weapons"]}
     items = {i["name"] for i in data["items"]}
     upgrades = {u["stat"] for u in data["upgrades"]}
-    problems = []
+    problems = [f"economy note: unknown item {n}" for n in builds["meta"].get("economy", []) if n not in items]
     for entry in builds["characters"]:
         name = entry["character"]
         if name not in characters:
@@ -51,9 +51,15 @@ def check(data, builds):
                 needed = weapons[weapon]["set"]
                 if needed not in ("base", characters[name]["set"], *build["requires"]):
                     problems.append(f"{where}: {weapon} needs {needed}")
-            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["avoidItems"] + [i["name"] for i in build["helpful"]]:
+            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["items"].get("economy", []) + build["avoidItems"] + [i["name"] for i in build["helpful"]]:
                 if item not in items:
                     problems.append(f"{where}: unknown item {item}")
+            advised = build["items"]["core"] + build["items"]["good"]
+            if twice := {n for n in advised if advised.count(n) > 1} | set(advised) & set(build["avoidItems"]):
+                problems.append(f"{where}: listed twice, or advised and avoided: {', '.join(sorted(twice))}")
+            banned = characters[name]["banned"]["items"]
+            if refused := [n for n in advised if n in banned]:
+                problems.append(f"{where}: banned for the character: {', '.join(refused)}")
             for stat in build["upgrades"] + build["avoidStats"]:
                 if stat not in upgrades:
                     problems.append(f"{where}: unknown upgrade {stat}")

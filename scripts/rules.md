@@ -1,6 +1,6 @@
 # Calculation rules
 
-The builds come from a calculation on the game statistics. They have not been tested in the game. The constants are at the top of `generate_builds.py`, and the effects of each character are in `characters.py`.
+The builds come from a calculation on the game statistics. They have not been tested in the game. The constants that can be adjusted are in `calibration.py`. The effects of each character are in `characters.py`.
 
 ## Method
 
@@ -9,9 +9,9 @@ No build is copied from another guide. The calculation has four steps:
 1. The effects of the character become numbers, in `characters.py`.
 2. Weapons are compared by their damage per second, on one enemy and on a group of three.
 3. The most useful tier II upgrade is added, one at a time, up to the last wave measured.
-4. Items are compared by everything they add and remove, for their price.
+4. Items are judged in simulated runs on Danger 5, and by what they add at wave 40 in Endless.
 
-The score of a build multiplies its damage by its survival. In Endless, survival counts less after wave 20. For Danger 5, it is measured at waves 5, 14 and 20, with tier I, III and IV weapons. The page shows the strength of each build in percent of the strongest one, overall and at each of these waves. At a wave, a build is strong from 90% of the best build of the character, average from 75% and weak below.
+The score of a build combines its damage and its survival. Their weights change with the wave. For Danger 5, the score is measured at waves 5, 14 and 20, with tier I, III and IV weapons. The page shows the strength of each build in percent of the strongest one, overall and at each of these waves. At a wave, a build is strong from 90% of the best build of the character, average from 75% and weak below.
 
 The builds of a character use different weapons. When the third build falls below 75% of the first, it can share one weapon with one other build, if this makes it stronger. A third build that stays below 75% is left out.
 
@@ -25,11 +25,19 @@ The statistics come from the game files, except where a source is named.
 | Critical hits | 1 + Crit Chance × (critical factor − 1) |
 | Damage per second | hit × critical hits × projectiles × copies ÷ seconds between two attacks |
 | Damage on a group | damage per second × enemies hit |
+| Reach | base range + Range, or + half of Range for a melee weapon |
+| Ranged weapons, time spent shooting | reach ÷ (reach + 120) |
+| Melee weapons, enemies hit | × (1 + 0.15 × reach ÷ 100) |
 | Damage taken, positive Armor | 1 ÷ (1 + Armor ÷ 15) |
 | Damage taken, negative Armor | (15 − 2 × Armor) ÷ (15 − Armor) |
-| Survival | (Max HP + healing per second × 10) ÷ damage taken ÷ (1 − Dodge) |
-| Value at one wave | √(damage per second × damage on a group) × survival |
+| Hits avoided with Speed | survival × (1 + 0.5 × Speed), with Speed between -30% and +50% |
+| Hits avoided with Range | survival × (1 + 0.10 × Range ÷ 100), melee weapons only, with Range between -50 and +100 |
+| Healing | 1 + 12 × healing per second ÷ (Max HP + strong hit) |
+| Survival | Max HP × healing ÷ damage taken ÷ (1 − Dodge), then the two lines on hits avoided |
+| Value at one wave | (√(damage per second × damage on a group))^(2p) × survival^(2 − 2p) |
 | Strength | geometric mean, over the three waves, of value ÷ value of the best build |
+
+On Danger 5, p is the weight of damage: 70% until wave 5, 55% until wave 14 and 45% until wave 20. The strong hit is 15 HP at wave 5, 25 at wave 14 and 40 at wave 20. Health must absorb it before any healing. After wave 20, it is multiplied by 1 + the Endless factor. The weights of Speed, Range and damage are choices, not values of the game.
 
 The [Armor](https://brotato.wiki.spellsandguns.com/Armor) page of the Brotato Wiki gives the damage taken. The seconds between two attacks follow the explanation of mojimoon, listed in the sources of the README. Attack Speed shortens the cooldown, down to 2 frames, and the animation separately. A negative Attack Speed multiplies the cooldown by 1 + its absolute value.
 
@@ -65,19 +73,19 @@ After wave 20, the health of the enemies grows faster than their damage, and one
 
 The formula is 1 ÷ (1 + waves after 20 ÷ 20). The weights are a choice, not a value of the game. Pacifist deals no damage, so its survival keeps its whole weight.
 
-Max HP still counts in the damage of the weapons that use it, such as Excalibur and Potato Thrower. Speed has no value in survival, because no formula links it to the hits avoided.
+Max HP still counts in the damage of the weapons that use it, such as Excalibur and Potato Thrower. Dodge, Speed and the Range of melee weapons keep a weight of 1.
 
 ### Giant Belt and Tardigrade
 
-The value of these two items depends on the enemies. Giant Belt removes a part of the current health of an enemy, and Tardigrade cancels one hit. They are judged in three steps, in both modes:
+The value of these two items depends on the enemies. Giant Belt removes a part of the current health of an enemy, and Tardigrade cancels one hit. In Endless, they are judged in three steps:
 
 1. The bans and limits of the game apply. Tardigrade is also left out when the character loses health every second, because each loss breaks one protection, according to its [wiki page](https://brotato.wiki.spellsandguns.com/Tardigrade). The sources are Blood Donation, Bloody Hand, Magma Boots, Scythe and the character Sick.
 2. The item must add more to the score than the tier II upgrades of the same base price. An upgrade is worth 37 materials: this is the median of the 73 items that only change stats. Giant Belt costs 110 materials, or 3 upgrades. Tardigrade costs 50 materials, or 1.4 upgrades.
 3. The item must pass this test against each of three enemies: Baby Alien (low health), Helmet Alien (strong hits) and Bruiser (high health). Its lowest value then ranks it among the other items.
 
-On Danger 5, Tardigrade is one of the key items when it passes the test. In Endless, it passes for almost every build. A note above the key items recommends it to these builds, and the next item takes its place in the list. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
+On Danger 5, the simulated runs judge them like the other items, with the lowest value against the three enemies. In Endless, Tardigrade passes the test for almost every build. A note above the key items recommends it to these builds, and the next item takes its place in the list. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
 
-The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above after wave 20. Like the other items, they are judged at the last wave measured:
+The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above after wave 20. The table gives these values:
 
 | Enemy | Health, base and growth | Damage, base and growth | Health at wave 20 | Damage at wave 20 | Health at wave 40 | Damage at wave 40 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -88,11 +96,44 @@ The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/E
 - Giant Belt: a critical hit also removes 10% of the current health. The gain is the time saved to kill the enemy, and a kill takes at least one attack. The effect is multiplied by 5 ÷ Endless factor, 1 at most. This formula was deduced from the table of the [Giant Belt](https://brotato.wiki.spellsandguns.com/Giant_Belt) page, and gives 79% at wave 40. The 1% against bosses and elites is not counted.
 - Tardigrade: the hits that the character can take are health and healing ÷ damage of a hit after Armor, rounded up. Tardigrade adds one hit. Dodge applies apart. Because of the rounding, a small change of health can change the value of the item.
 
-### Items
+### Items on Danger 5
 
-An item is worth what it adds to the score at the last wave, for its price. This choice comes after the weapons and the upgrades, so it never changes the strength or the order of the builds.
+`simulate.py` plays 100 runs for each build, from wave 1 to wave 20. The items never change the strength or the order of the builds. Each wave has four steps:
 
-### Items for structures
+1. The stats that grow and Harvesting increase.
+2. Each level gives the most useful upgrade. Its size follows the average tier at this level, with the Luck of the character.
+3. The shop offers four slots at random. A slot holds an item 65% of the time. The tier of the item follows the wave and Luck.
+4. The item with the best gain for its price is bought, as long as the gain is worth more than the price and the materials suffice. The rerolls are paid with the same materials.
+
+A gain counts at two waves: the next hard wave and wave 20.
+
+| Shops | Next hard wave | Weight of this wave | Weight of wave 20 |
+| --- | --- | --- | --- |
+| 1 to 4 | 5 | 60% | 40% |
+| 5 to 8 | 9 | 50% | 50% |
+| 9 to 13 | 14 | 35% | 65% |
+| 14 to 19 | 20 | 0% | 100% |
+
+The lists of a build come from these runs:
+
+- The key items add the most to the fight: this is the score lost at wave 20 when the item is taken away.
+- An item that mostly brings materials or experience is a key item only when it suits the character. The game gives them a common tag, such as Harvesting for Tractor and Farmer, or both depend on the materials kept, such as Piggy Bank and Saver. The gain of Piggy Bank is not measured.
+- The other items of this kind are in a note, the same for every character.
+- An item with a drawback or a limit that the calculation leaves out is never a key item. It can appear among the other useful items. `item_effects.py` gives the reading of each item.
+- 30 items have no measure for their main effect, and are never bought in the runs.
+
+The runs add these assumptions:
+
+- Each wave gives (wave + 2)² materials and as much experience. Half of the materials pay the items and the rerolls of the shop. The other half pays the weapons.
+- A tier II upgrade is worth an item of 74 materials.
+- All the trees are destroyed and everything is picked up. A crate is worth 25% of the price of an item of 37 materials.
+- An item is bought three times at most at tier I, twice at tier II and once at tiers III and IV.
+
+### Items in Endless
+
+An item is worth what it adds to the score at wave 40, for its price. Luck and Harvesting count for a quarter of an upgrade.
+
+### Items for structures, in Endless
 
 - Pile of Books: structures use the Crit Chance of the character. Their own Crit Chance is 0% and their critical factor is 2. Sources: [Pile of Books](https://brotato.wiki.spellsandguns.com/Pile_of_Books) page of the wiki and game files.
 - Improved Tools: half of the Attack Speed is added to the speed of the structures. At +100% Attack Speed, turrets attack 50% faster. Source: [Improved Tools](https://brotato.wiki.spellsandguns.com/Improved_Tools).
@@ -101,7 +142,7 @@ An item is worth what it adds to the score at the last wave, for its price. This
 
 The first three items are judged with the structures already recommended to the build, one copy of each.
 
-### Items with several effects
+### Items with several effects, in Endless
 
 - An effect that depends on another stat, such as +1% Damage for every 1% Speed, follows the stats of the build.
 - A benefit without a figure to compare, such as a longer pickup range, counts for nothing. The item is then worth at least its other effects. It never appears under “Avoid”.
@@ -111,7 +152,7 @@ The first three items are judged with the structures already recommended to the 
 
 ### Helpful items
 
-The calculation cannot measure materials, experience, consumables or slower enemies. `helpful_items.py` therefore links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score.
+`helpful_items.py` links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score.
 
 - Up to five items appear, with at most three for the weaknesses when tags can fill the other places.
 - For a lowered stat, such as -40% Damage, the item is the one that raises this stat the most for its price. Nothing appears when a key item already raises it.
@@ -121,7 +162,7 @@ The calculation cannot measure materials, experience, consumables or slower enem
 
 The calculation of Endless adds these assumptions:
 
-- The same fight does more damage, so it leaves less time to heal. The ten seconds of healing are divided by 1 + factor.
+- The strong hit that health must absorb before any healing is multiplied by 1 + factor.
 - The enemies of a wave stay as many as on wave 20. The levels then follow the experience of the materials that they drop: level 26 at wave 30 and level 30 at wave 40.
 - The value of the items bought follows the materials and the prices: 32 tier II upgrades at wave 30 and 37 at wave 40.
 - The items that grow with each wave or each level, such as Vigilante Ring, are bought at wave 20. Their value counts the 20 waves until wave 40.
@@ -132,9 +173,9 @@ The calculation of Endless adds these assumptions:
 ## Assumptions
 
 - The character gains about one level per wave until wave 20. The gain changes with the experience effects of the character.
-- A thrust hits two enemies of a group. A sweep or an explosion hits three.
+- A thrust hits two enemies of a group. A sweep or an explosion hits three. A longer reach adds enemies to the hits of melee weapons.
 - A third of the projectiles hit when they leave in all directions.
-- The score counts ten seconds of healing.
+- The score counts twelve seconds of healing.
 - “Damage modifications” cover % Damage, Melee Damage, Ranged Damage and Elemental Damage.
 - A projectile bounces first, then pierces, and stops after three enemies. Each step loses the share of damage that the game gives to the weapon. An explosion counts once per projectile.
 - From wave 14, Ricochet, Bandana or Sharp Bullet can replace three tier II upgrades, once each, for builds with ranged weapons. The pets of Beast Master follow the same rule.

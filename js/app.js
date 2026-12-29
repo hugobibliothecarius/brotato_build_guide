@@ -110,7 +110,7 @@ function withTerms(text) {
   return html + escapeHtml(text.slice(end));
 }
 const HELP = {
-  tiers: "I to IV: tier of the item.",
+  tiers: "I to IV: tier of the item.</p><p>These items add the most to the fight.",
   helpful: "Items that offset a weakness or suit the character. They do not count in the strength or in the order of the builds.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name) {
@@ -192,7 +192,7 @@ function renderList() {
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
-const STATS_SHOWN = 5, KEY_ITEMS = 5, LABEL_LENGTH = 32;
+const STATS_SHOWN = 5, KEY_ITEMS = 8, LABEL_LENGTH = 32;
 
 /* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
 function mainEffects(character) {
@@ -262,6 +262,11 @@ function renderBuild(entry) {
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
   $("tardigrade").hidden = build.tardigrade !== "buy";
   $("tardigrade").innerHTML = "Also buy " + term("Tardigrade", "Tardigrade") + " (blocks 1 hit/wave).";
+  const banned = game.characters[state.character].banned;
+  const economy = (guide.meta.economy || []).filter(name => !build.items.core.includes(name) && !banned.items.includes(name)
+    && !game.items[name].tags.some(tag => banned.groups.includes(tag)));
+  $("economy").hidden = !economy.length;
+  $("economy").innerHTML = '<span class="muted">Materials and experience, for any character:</span> ' + economy.map(name => term(name, name)).join(", ") + ".";
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
   $("build-name").textContent = build.name;

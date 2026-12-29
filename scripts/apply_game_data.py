@@ -210,6 +210,8 @@ def apply(data, game):
         character["tones"] = [tone(e) for e in entry["effects"] if text(e)]
         put(character, "startingWeapons", [names[w] for w in entry["starting_weapons"]])
         character["banned"] = banned(entry, names_by_id)
+        if trees := sum(e["value"] for e in entry["effects"] if e["key"] == "trees"):
+            character["trees"] = trees
     for entry in data["characters"] + data["items"]:
         entry["tags"] = [tag.replace(" (Item Tag)", "") for tag in entry["tags"]]
     data["statistics"] = {"gameVersion": game["meta"]["game_version"], "source": "https://github.com/mojimoon/brotato"}

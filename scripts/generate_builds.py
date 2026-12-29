@@ -23,6 +23,7 @@ from pathlib import Path
 from statistics import median
 from types import SimpleNamespace
 
+import calibration as tune
 import helpful_items
 from characters import ALL_DAMAGE, CHARACTERS
 
@@ -34,6 +35,7 @@ CHECKPOINTS = [{"wave": 5, "tier": 1, "items": 1}, {"wave": 14, "tier": 3, "item
                {"wave": 20, "tier": 4, "items": 20}]
 ENDLESS_WAVES = (30, 40)   # with wave 20, the waves where the two bosses appear together
 LAST_NORMAL = 20
+ECONOMY_SHOWN = 5      # items of the note on the economy, the same for every character
 TOUGHNESS_HALVED = 20 # waves after wave 20 until damage counts twice as much as health, Armor and healing
 MIX_GAIN = 0.02       # score that a second weapon must add to be recommended
 MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones first
@@ -47,14 +49,14 @@ SPECIAL_ITEMS = ("Ricochet", "Bandana", "Sharp Bullet")   # change the enemies h
 SPECIAL_COST = 3      # tier II upgrades given up for one of these items
 STRUCTURE_CRIT = 2    # critical factor of the structures, once Pile of Books lets them crit
 PET_SHARE = 0.5       # part of each damage stat that a pet of Beast Master gains: supposed, the game does not show it
-FIGHT_SECONDS = 10    # healing counted in the effective health, up to wave 20
+GARDEN_SECONDS = 15   # between two fruits of the Garden
 MIN_REACH = {"melee": 125, "ranged": 250}
 # Enemies used to judge Giant Belt and Tardigrade: health, health per wave, damage, damage per wave, before Danger 5.
 # Source: page "Enemies" of the Brotato Wiki. The growth starts after the first wave.
 ENEMIES = {"Baby Alien": (3, 2, 1, 0.6), "Helmet Alien": (8, 4, 1, 1), "Bruiser": (20, 11, 2, 0.85)}
 DANGER_5 = 1.4        # health and damage of the enemies
 OTHER_STAT_WEIGHT = 0.25   # value of a stat outside the model, compared with a modelled upgrade
-OTHER_STATS = {"Speed", "Luck", "Harvesting"}
+OTHER_STATS = {"Luck", "Harvesting"}
 
 BASE = {"Max HP": 10}
 CAPS = {"Dodge": 60, "Crit Chance": 100}
@@ -68,6 +70,8 @@ UPGRADES = {u["stat"]: u["tiers"][1] for u in DATA["upgrades"]}
 WEAPONS = {w["name"]: w for w in DATA["weapons"]}
 ITEMS = {i["name"]: i for i in DATA["items"]}
 ENTRIES = {c["name"]: c for c in DATA["characters"]}
+for _name, _profile in CHARACTERS.items():
+    _profile["trees"] = ENTRIES[_name].get("trees", 0)
 
 
 def number(text):
@@ -102,6 +106,20 @@ def toughness_weight(wave):
     Damage and Dodge keep a weight of 1. After wave 20, one hit ends up taking all the health, but Dodge still avoids it.
     """
     return 1 / (1 + max(0, wave - LAST_NORMAL) / TOUGHNESS_HALVED)
+
+
+def damage_weight(wave):
+    """Weight of damage in the score of Danger 5: high at the start, lower than survival at the end."""
+    return next((share for last, share in tune.DAMAGE_WEIGHTS.items() if wave <= last), tune.DAMAGE_WEIGHTS[LAST_NORMAL])
+
+
+def big_hit(wave):
+    """Damage of one strong hit, between the known waves. After wave 20 it follows the damage of the enemies."""
+    if wave <= 14:
+        return tune.BURST_DAMAGE_V5 + (tune.BURST_DAMAGE_V14 - tune.BURST_DAMAGE_V5) * max(0, wave - 5) / 9
+    if wave <= LAST_NORMAL:
+        return tune.BURST_DAMAGE_V14 + (tune.BURST_DAMAGE_V20 - tune.BURST_DAMAGE_V14) * (wave - 14) / 6
+    return tune.BURST_DAMAGE_V20 * (1 + endless_factor(wave))
 
 
 def material_chance(wave):
@@ -164,7 +182,7 @@ def pierced(pierce):
 def enemies_hit(weapon, stats, profile, critical=False):
     """Enemies of a crowd hit by one attack. A projectile bounces first, then pierces, and loses damage each time."""
     if weapon["kind"] == "melee":
-        return weapon["targets"]
+        return weapon["targets"] * (1 + tune.MELEE_RANGE_TARGETS * reach(weapon, stats) / 100)
     get = lambda stat: int(stats.get(stat, 0))
     bounces = weapon.get("bounce", [0])[0] + get("Bounce") + critical * weapon.get("critBounce", 0)
     pierces = (weapon.get("pierce", [0])[0] + get("Pierce") + profile.get("extra", {}).get("pierce", 0)
@@ -206,7 +224,7 @@ def attack_seconds(weapon, stats, held):
     if "longCooldown" in weapon:
         shots, factor = weapon["longCooldown"]
         delay *= 1 + (factor - 1) / shots
-    return (frames + delay) / 60
+    return max((frames + delay) / 60, stats.get("Shortest Pause", 0) / 100)
 
 
 def reach(weapon, stats):
@@ -312,6 +330,10 @@ def budget(profile, point):
 
 # ---------------------------------------------------------------- score
 
+def clamp(value, limits):
+    return min(limits[1], max(limits[0], value))
+
+
 def scaled(source, stats):
     return source["damage"] + sum(share * max(0, stats.get(stat, 0)) for stat, share in source["scaling"].items())
 
@@ -322,7 +344,8 @@ def weapon_damage(weapon, copies, stats, profile, held):
     get = lambda stat: stats.get(stat, 0)
     curse = profile.get("curse_scaling", 0) * get("Curse")
     hit = weapon["damage"] + (copies - 1) * weapon.get("damagePerOtherCopy", 0) + curse + get("Hit")
-    hit += sum(share * get(stat) for stat, share in weapon["scaling"].items()) + get("Engineering Share") / 100 * max(0, get("Engineering"))
+    hit += sum(share * get(stat) for stat, share in weapon["scaling"].items())
+    hit += sum(get(f"{stat} Share") / 100 * max(0, get(stat)) for stat in ("Engineering", "Elemental Damage"))
     explode = weapon.get("explode", 0)
     percent = max(0.05, 1 + (get("Damage") + explode * get("Explosion Damage")) / 100)
     chance = min(1, max(0, weapon["crit"] + get("Crit Chance") / 100))
@@ -334,8 +357,9 @@ def weapon_damage(weapon, copies, stats, profile, held):
     if "Elemental Damage" not in weapon["scaling"]:
         times *= profile.get("burning_bonus", 1)
     projectiles = weapon["projectiles"]
-    if weapon["kind"] == "ranged":
+    if weapon["kind"] == "ranged":  # a short reach leaves less time to shoot
         projectiles += profile.get("extra", {}).get("projectiles", 0)
+        times *= reach(weapon, stats) / (reach(weapon, stats) + tune.RANGE_UPTIME_OFFSET)
     share = chance * critical_factor / critical  # of the damage, from critical hits
     targets = (1 - share) * enemies_hit(weapon, stats, profile) + share * enemies_hit(weapon, stats, profile, True)
     hits = copies * projectiles * (1 / attack_seconds(weapon, stats, held) + profile.get("extra_attacks", 0))
@@ -429,6 +453,8 @@ def damage(loadout, stats, profile, placed=()):
 def healing(loadout, stats, parts):
     """Health recovered per second."""
     get = lambda stat: stats.get(stat, 0)
+    if get("Torture"):  # no other source heals
+        return get("Torture")
     regeneration = get("HP Regeneration") / 11.25 + 1 / 9 if get("HP Regeneration") > 0 else 0
     stolen = min(10, sum(part.hits * max(0, min(100, 100 * weapon["lifeSteal"] + get("Life Steal"))) / 100
                          for (weapon, _), part in zip(loadout, parts)))
@@ -436,16 +462,19 @@ def healing(loadout, stats, parts):
 
 
 def survival(loadout, stats, parts, profile):
-    """Effective health in two parts: health and healing over a fight through armor, then what Dodge multiplies.
+    """Effective health in two parts: health and healing over a fight through armor, then what Dodge and Speed multiply.
 
-    After wave 20, the same fight does more damage, so it leaves less time to heal.
+    Healing counts in proportion to health: with little health, a strong hit kills before it can heal.
     """
     get = lambda stat: stats.get(stat, 0)
-    seconds = FIGHT_SECONDS / (1 + endless_factor(get("Wave")))
     rule = profile.get("health")
     armor = get("Armor")
     taken = 1 / (1 + armor / 15) if armor >= 0 else (15 - 2 * armor) / (15 - armor)
     avoided = 1 / (1 - min(cap(profile, "Dodge"), max(0, get("Dodge"))) / 100)
+    avoided *= 1 + tune.SPEED_EVASION_WEIGHT * clamp(get("Speed") / 100, tune.SPEED_LIMITS)
+    held = sum(n for _, n in loadout)
+    melee = sum(n for w, n in loadout if w["kind"] == "melee") / held if held else 0
+    avoided *= 1 + tune.MELEE_RANGE_SAFETY * melee * clamp(get("Range") / 100, tune.MELEE_RANGE_LIMITS)
     if rule == "one hit":
         return 10, avoided
     if rule == "materials":
@@ -454,8 +483,27 @@ def survival(loadout, stats, parts, profile):
     healed = 0 if rule == "no healing" else healing([(w, 1) for w, _ in steal], add(stats, *(
         {"Life Steal": profile["class_bonus"][c].get("Life Steal", 0)} for c in {c for w, _ in loadout for c in w["classes"]}
         if c in profile.get("class_bonus", {}))), parts)
-    lost = rule if isinstance(rule, int) else 0
-    return max(1, max(1, get("Max HP")) + (healed - lost) * seconds) / taken, avoided
+    if get("Fruits") and rule != "no healing" and not get("Torture"):
+        fruits = get("Fruits") + get("Trees") * tree_consumables(1, stats) + get("Garden") * structure_speed(stats) / GARDEN_SECONDS
+        healed += fruits * consumable_heal(profile, get("Consumable Heal"))
+    lost = (rule if isinstance(rule, int) else 0) + get("Self Damage")
+    health = max(1, get("Max HP"))
+    return max(1, health * (1 + tune.HEALING_SECONDS * (healed - lost) / (health + big_hit(get("Wave"))))) / taken, avoided
+
+
+def tree_consumables(trees, stats):
+    """Consumables per second that this many points of the tree statistic bring, when every tree is destroyed.
+
+    A tree has one third of a chance to appear every 10 seconds for each point. The Endless factor lowers its drops.
+    Source: pages "Trees" and "Endless Mode" of the Brotato Wiki.
+    """
+    chance = max(0, 1 + stats.get("Luck", 0) / 100) / (1 + endless_factor(stats.get("Wave", 0)))
+    return trees / 3 / 10 * min(1, chance)
+
+
+def consumable_heal(profile, more=0):
+    """Health given by a consumable: 3, with the changes of the character and of the items."""
+    return max(0, (3 + profile.get("consumable", 0) + more) * profile.get("consumable_factor", 1))
 
 
 def cap(profile, stat):
@@ -469,11 +517,17 @@ def score(loadout, raw, profile, placed=()):
     """
     stats = final(raw, profile)
     single, crowd, parts = damage(loadout, stats, profile, placed)
+    single, crowd = (d / (1 + stats.get("Enemy Health", 0) / 100) for d in (single, crowd))
     tough, avoided = map(math.log, survival(loadout, stats, parts, profile))
+    tough -= math.log(1 + stats.get("Enemy Damage", 0) / 100)
     if profile.get("health") == "peaceful":  # no damage to compare: survival keeps its whole weight
         return tough + avoided
     weight = profile.get("crowd", 0.5)
-    return (1 - weight) * math.log(single) + weight * math.log(crowd) + toughness_weight(stats["Wave"]) * tough + avoided
+    hurt = (1 - weight) * math.log(single) + weight * math.log(crowd)
+    if mode.endless:
+        return hurt + toughness_weight(stats["Wave"]) * tough + avoided
+    share = damage_weight(stats["Wave"])
+    return 2 * (share * hurt + (1 - share) * (tough + avoided))
 
 
 def in_reach(loadout, raw, profile):
@@ -693,54 +747,98 @@ EFFECT = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+)$")
 GROWTH = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) (at the end of a wave|when you level up)$")
 
 
+def bought():
+    """Wave where the items that grow, and those that change the experience, are bought: 14, or 20 in Endless."""
+    return LAST_NORMAL if mode.endless else CHECKPOINTS[1]["wave"]
+
+
 def growth(effect, profile):
-    """What a growing item gives at the end of Endless, when it is bought at wave 20: (stat, value) or None."""
-    found = GROWTH.match(effect) if mode.endless else None
+    """What a growing item gives at the last wave measured: (stat, value) or None."""
+    found = GROWTH.match(effect)
     if not found or found[2] not in UPGRADES:
         return None
     last = mode.points[-1]["wave"]
-    times = last - LAST_NORMAL if "wave" in found[3] else level(last, profile) - level(LAST_NORMAL, profile)
+    times = last - bought() if "wave" in found[3] else level(last, profile) - level(bought(), profile)
     return found[2], int(found[1]) * times
+
+
+def seconds_of(wave):
+    """Length of a wave. Source: page "Waves" of the Brotato Wiki. The waves after wave 20 are supposed to last 60 seconds."""
+    return 90 if wave == LAST_NORMAL else min(60, 15 + 5 * wave)
+
+
+def average_climb(step, every, wave):
+    """Average over a wave of a bonus that rises by one step at regular times."""
+    times = seconds_of(wave) // every
+    return step * every * sum(range(times)) / (times * every)
+
+
+def experience(profile, percent, start, end):
+    """Levels gained or lost between two waves with this change to XP Gain. The changes of XP Gain add up."""
+    own = profile.get("xp_gain", 0)
+    earned = lambda wave: sum((n + 3) ** 2 if n < LAST_NORMAL else
+                              (LAST_NORMAL + 2) ** 2 * material_chance(n + 1) / material_chance(LAST_NORMAL) for n in range(wave))
+    def reached(total):
+        steps = 0
+        while total >= (steps + 3) ** 2:
+            total -= (steps + 3) ** 2
+            steps += 1
+        return steps + total / (steps + 3) ** 2
+    before = profile.get("xp", 1) * earned(end)
+    more = profile.get("xp", 1) * (earned(end) - earned(start)) * percent / (100 + own)
+    return reached(max(0, before + more)) - reached(before)
 
 
 # Effects that can only help, and that the calculation cannot measure. The item is then worth at least its other effects.
 BENEFITS = re.compile(
-    r"^\+\d+% (pickup range|XP Gain|Explosion Size|stats gained from level upgrades)$|^Fog visibility increases|chance to (instantly attract|heal \d+ HP|double the value)"
-    r"|^\+.* while standing still$|^\+\d+ (HP recovered from consumables|Structure Range)$|^\+\d+% damage against|^HP Regeneration is doubled"
-    r"|^\+2 HP Regeneration every 5 seconds|^Projectiles get \+1 piercing on critical|^Burning (activates 20% faster|spreads)"
+    r"^\+\d+% (Explosion Size|materials dropped.*)$|^Fog visibility increases|chance to (instantly attract|heal \d+ HP|double the value)"
+    r"|^\+.* while standing still$|^\+\d+ Structure Range$|^\+\d+% damage against|^HP Regeneration is doubled"
+    r"|^Projectiles get \+1 piercing on critical|^Burning (activates 20% faster|spreads)"
     r"|^-\d+% (Reroll|Items) Price$|^\+10% Speed for 3 seconds|^\+1 HP Regeneration until the end|^\+1% Attack Speed every 1 seconds|^Bonus is lost"
-    r"|^\+20% Damage for 2 seconds|dodging their attack$|^Consumables have a 50% chance to explode|^Every ranged weapon's 5th")
+    r"|^\+20% Damage for 2 seconds|dodging their attack$|^Consumables have a 50% chance to explode|^Every ranged weapon's 5th"
+    r"|for every fossil item equipped$|^\+1 Max HP for every 80 Materials|^\+3% chance of finding an extra Pearl|^33% chance to shoot 8 spines"
+    r"|^Evolved .* charmed instead of dying$|^\+5% XP Gain at the end of a wave$")
+# Drawbacks or benefits that end after one wave, and effects that change nothing once the weapons are at tier IV.
+SHORT = re.compile(r"during the next wave$|at the beginning of the next wave$|^Start the next wave with 1 HP$"
+                   r"|^Weapons can no longer be upgraded|^-?\+?-\d+% pickup range$|^\+\d+% pickup range$")
 FOR_EVERY = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) for every (?:permanent )?(-?\d+)%? ([A-Z][A-Za-z ]+) you have$")
 FOR_WEAPONS = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) for every different weapon you have$")
-# Effects with their own place in the calculation: (text, name of the stat).
-NAMED = [(r"^Your structures can (crit)$", "Structure Crit"), (r"^Increases the attack speed of your structures by .*\((\d+)% Attack Speed\)", "Improved Tools"),
-         (r"^([+-]\d+)% Structure attack speed$", "Structure Speed"), (r"^([+-]\d+)% Explosion Damage$", "Explosion Damage"),
-         (r"^\+0\.(5)x Critical Damage Multiplier$", "Crit Damage"), (r"^Weapon and pet damage additionally scales with (\d+)% Engineering$", "Engineering Share"),
-         (r"^Projectiles pierce through (\d+) additional", "Pierce"), (r"^Your projectiles gain \+(\d+) bounce", "Bounce"),
-         (r"^([+-]\d+)% Piercing Damage", "Piercing Damage"),
-         (r"^Attacks have a (25)% chance to deal 3x1 \(100% Elemental Damage\) burning", "Scared Sausage")]
-# Its Regeneration grows with the Speed that it removes, and the calculation gives Speed a small flat value: a very low Speed would look free.
-NOT_JUDGED = {"Esty's Couch"}
-UNITS = {"crit": 1, "25": 1, "5": 50}   # values of NAMED that are not the number read
-STRUCTURE_STATS = {"Structure Crit", "Improved Tools", "Structure Speed"}
+CLIMB = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) every (\d+) seconds until the end of the wave$")
+# Effects with their own place in the calculation: (text, name of the stat, value when the text gives none).
+NAMED = [(r"^Your structures can crit$", "Structure Crit", 1), (r"^Increases the attack speed of your structures by .*\((\d+)% Attack Speed\)", "Improved Tools", None),
+         (r"^([+-]\d+)% Structure attack speed$", "Structure Speed", None), (r"^([+-]\d+)% Explosion Damage$", "Explosion Damage", None),
+         (r"^\+0\.5x Critical Damage Multiplier$", "Crit Damage", 50),
+         (r"^Weapon and pet damage additionally scales with (\d+)% Engineering$", "Engineering Share", None),
+         (r"^Weapon and pet damage additionally scales with (\d+)% Elemental Damage$", "Elemental Damage Share", None),
+         (r"^Projectiles pierce through (\d+) additional", "Pierce", None), (r"^Your projectiles gain \+(\d+) bounce", "Bounce", None),
+         (r"^([+-]\d+)% Piercing Damage", "Piercing Damage", None), (r"^Attacks have a 25% chance to deal 3x1 \(100% Elemental Damage\) burning", "Scared Sausage", 1),
+         (r"^([+-]\d+)% Enemy health$", "Enemy Health", None), (r"^([+-]\d+)% Enemy damage$", "Enemy Damage", None),
+         (r"^([+-]\d+) HP recovered from consumables$", "Consumable Heal", None), (r"^More trees spawn$", "Trees", 1),
+         (r"^Spawns a garden that creates a fruit", "Garden", 1), (r"^([+-]\d+) Knockback$", "Knockback", None),
+         (r"^([+-]\d+)% XP Gain$", "XP Gain", None), (r"^You take (\d+) damage per second", "Self Damage", None),
+         (r"^Restore (\d+) HP per second\. Cannot heal any other way", "Torture", None), (r"^Dodge is capped at (\d+)%$", "Dodge Cap", None),
+         (r"^\+(\d+) Weapon Slot$", "Weapon Slot", None),
+         (r"^Weapons have a minimum cooldown of 0\.75 seconds", "Shortest Pause", 75)]
+STRUCTURE_STATS = {"Structure Crit", "Improved Tools", "Structure Speed", "Structures"}
+CONSUMABLE_STATS = {"Consumable Heal", "Trees", "Garden"}
 
 
 def named(effect):
     """Effect with its own place in the calculation: (stat, value) or None."""
-    for pattern, stat in NAMED:
+    for pattern, stat, value in NAMED:
         if found := re.match(pattern, effect):
-            special = stat in ("Structure Crit", "Scared Sausage", "Crit Damage")
-            return stat, UNITS[found[1]] if special else int(found[1])
+            return stat, int(found[1]) if value is None else value
     return None
 
 
-def item_stats(item, profile, loose=False):
+def item_stats(item, profile, loose=False, grow=True):
     """What an item gives, or None when an effect that can harm is outside the method.
 
     stats: values added. placed: turrets, traps, mines and helpers. rules: stats that depend on others.
     partial: True when a benefit is left out. With loose, every unknown effect is left out.
+    Without grow, the effects repeated at each wave or level are left out.
     """
-    if item["name"] in NOT_JUDGED and not loose:
+    if item["name"] in helpful_items.LEFT_OUT and not loose:
         return None
     given = SimpleNamespace(stats={}, placed=[], rules=[], partial=False)
     known = given.stats
@@ -756,21 +854,36 @@ def item_stats(item, profile, loose=False):
             known[found[2]] = known.get(found[2], 0) + int(found[1])
         elif part := named(effect):
             known[part[0]] = known.get(part[0], 0) + part[1]
-        elif found and found[2] == "Knockback":  # pushes enemies away, without a figure to compare
-            continue
-        elif grown := growth(effect, profile):
+        elif climb := CLIMB.match(effect) if "Bonus is lost when taking damage" not in item["effects"] else None:
+            known[climb[2]] = known.get(climb[2], 0) + average_climb(int(climb[1]), int(climb[3]), mode.points[-1]["wave"])
+        elif grown := grow and growth(effect, profile):
             known[grown[0]] = known.get(grown[0], 0) + grown[1]
         elif "spawn" in item and "pawns" in effect:
             given.placed.append(item["spawn"])
-        elif (rule := FOR_EVERY.match(effect)) and {rule[2], rule[4]} <= {*UPGRADES}:
+        elif "pet" in item and "pawns" in effect:  # its secondary attacks and effects are left out
+            given.placed.append({"critFactor": 1.5, **item["pet"]})
+            given.partial = given.partial or item["name"] in ("Bonk Dog", "Catling Gun", "Hungry Hungry Dinosaur", "Mosquitor")
+        elif (rule := FOR_EVERY.match(effect)) and rule[2] in UPGRADES and rule[4] in {*UPGRADES, "Knockback", "Structure"}:
             given.rules.append((rule[2], int(rule[1]), rule[4], int(rule[3])))
+            if rule[4] == "Structure":
+                known["Structures"] = 0
         elif (rule := FOR_WEAPONS.match(effect)) and rule[2] in UPGRADES:
             given.rules.append((rule[2], int(rule[1]), None, 1))
+        elif effect.startswith("A random weapon is upgraded when entering a shop"):
+            if not mode.endless and profile.get("tiers", (1, 4))[1] > 2:
+                return given if loose else None  # it upgrades the weapons, which the calculation already takes to tier IV
+            known["Armor"] = known.get("Armor", 0) + 2 * (mode.points[-1]["wave"] - bought())
         elif loose or BENEFITS.search(effect):
             given.partial = True
-        else:
+        elif not SHORT.search(effect):
             return None
     return given
+
+
+def slowed_burn(item, loadout, profile):
+    """Frozen Heart slows the burning: its value is unknown for a build that burns the enemies."""
+    return "Burning activates -100% slower" in item["effects"] and (
+        any("burn" in w for w, _ in loadout) or {"Scared Sausage"} & set(profile.get("items", ())) or "explosion_burn" in profile)
 
 
 def item_value(item, build, profile, placed=(), loose=False):
@@ -782,26 +895,42 @@ def item_value(item, build, profile, placed=(), loose=False):
     if given is None:
         return None
     known, others, run = {}, 0, build["runs"][-1]
-    added = given.stats
+    loadout, added, raw = run["loadout"], dict(given.stats), run["raw"]
+    changed = profile
+    if not loose:
+        if added.get("Self Damage"):  # never for a character that one hit or a few seconds would kill
+            parts = damage(loadout, run["stats"], profile)[2]
+            if profile.get("health") or healing(loadout, run["stats"], parts) < 1 + added["Self Damage"]:
+                return None
+        if "Torture" in added and profile.get("heal_damage") or slowed_burn(item, loadout, profile):
+            return None
+    if limit := added.pop("Dodge Cap", 0):
+        if cap(profile, "Dodge") != CAPS["Dodge"]:
+            return None
+        changed = {**profile, "caps": {**profile.get("caps", {}), "Dodge": limit}}
     if given.rules:
-        now = final(add(run["raw"], added), profile)
-        added = add(added, *({stat: amount * (len(run["loadout"]) if source is None else max(0, int(now.get(source, 0) / every)))}
+        now = final(add(raw, added), changed)
+        now["Structure"] = len(placed) + sum(n for w, n in loadout if "spawn" in w) + sum("spawn" in ITEMS.get(n, {}) for n in profile.get("items", ()))
+        added = add(added, *({stat: amount * (len(loadout) if source is None else max(0, int(now.get(source, 0) / every)))}
                              for stat, amount, source, every in given.rules))
+    if slots := added.pop("Weapon Slot", 0):  # one more copy of the main weapon
+        loadout = [(w, n + slots * (i == 0)) for i, (w, n) in enumerate(loadout)]
+    if percent := added.pop("XP Gain", 0):
+        others += experience(profile, percent, bought(), mode.points[-1]["wave"]) * profile.get("level_gain", 1) * run["gain"]
+    if CONSUMABLE_STATS & added.keys():  # the consumables of the trees, which the builds leave out
+        raw = add(raw, {"Fruits": tree_consumables(1.5 + profile["trees"], run["stats"])})
     for stat, value in added.items():
         if stat == "Harvesting" and mode.endless:  # falls by 20% after each wave from wave 20
             continue
         if stat in OTHER_STATS and not any(stat == rule[2] for rule in profile.get("per", ())):
             others += OTHER_STAT_WEIGHT * run["gain"] * value * gain(profile, stat) / UPGRADES[stat]
-        elif stat == "Range" and not any(stat == rule[2] for rule in profile.get("per", ())):
-            weight = 1 if "Range" in run["bought"] else OTHER_STAT_WEIGHT
-            others += weight * run["gain"] * value * gain(profile, stat) / UPGRADES[stat]
         else:
             known[stat] = value
     if not loose and "Range" not in run["bought"] and added.get("Range", 0) < 0 and profile.get("health") != "peaceful" \
             and in_reach(run["loadout"], run["raw"], profile) and not in_reach(run["loadout"], add(run["raw"], added), profile):
         return None  # the weapons would no longer reach the enemies
-    before = score(run["loadout"], run["raw"], profile, placed) if placed else run["score"]
-    return score(run["loadout"], add(run["raw"], known), profile, [*placed, *given.placed]) - before + others
+    before = score(run["loadout"], raw, profile, placed) if placed or raw is not run["raw"] else run["score"]
+    return score(loadout, add(raw, known), changed, [*placed, *given.placed]) - before + others
 
 
 def belt_gain(build, profile, foe):
@@ -891,6 +1020,35 @@ def pick_items(build, character):
     return rank_items(build, character, placed)
 
 
+judged = {}   # the same weapons can come back in the builds without the expansions
+
+
+def simulated_items(build, character):
+    """Lists of items of a Danger 5 build, from simulated runs: (lists, items to avoid)."""
+    import simulate  # here, because simulate also reads this file
+    profile, special = CHARACTERS[character], list(build["runs"][-1]["special"])
+    key = character, tuple((w["name"], n) for w, n in build["copies"])
+    if key not in judged:
+        judged[key] = simulate.judge(build["copies"], character)
+    found = judged[key]
+    core, good, favored = list(found.core), list(found.good), list(found.favored)
+    if hurts_itself(build, character):  # each loss of health breaks one protection
+        core, good, favored = ([n for n in names if n != "Tardigrade"] for names in (core, good, favored))
+    economy = found.economy
+    if "Tardigrade" in core + good + favored:
+        core, good, favored, economy = ([n for n in names if not any("You take" in e for e in ITEMS[n]["effects"])]
+                                        for names in (core, good, favored, economy))
+    if wanted := profile.get("wanted_tag"):
+        entry = ENTRIES[character]
+        pets = [i for i in DATA["items"] if wanted in i["tags"] and i["set"] in ("base", entry["set"]) and number(i["price"])
+                and i["name"] not in entry["banned"]["items"]]
+        core = [i["name"] for i in sorted(pets, key=lambda i: number(i["price"]))][:6] + [n for n in core if wanted not in ITEMS[n]["tags"]][:2]
+    core = list(dict.fromkeys(special + core))
+    good = [n for n in good if n not in core]
+    return {"core": core, "good": good, "favored": [n for n in favored if n not in core + good],
+            "economy": [n for n in economy if n not in core + good]}, [n for n in found.avoid if n not in core + good]
+
+
 def rank_items(build, character, placed):
     entry, profile = ENTRIES[character], CHARACTERS[character]
     banned, own_set, wanted = entry["banned"], entry["set"], profile.get("wanted_tag")
@@ -910,6 +1068,8 @@ def rank_items(build, character, placed):
             else:
                 given = item_stats(item, profile)
                 value = None if given is None else item_value(item, build, profile, placed if STRUCTURE_STATS & given.stats.keys() else ())
+                if value is not None and given.stats.get("Self Damage") and (mode.endless or hurts_itself(build, character)):
+                    continue  # breaks the protection of Tardigrade, which Endless recommends to almost every build
                 if value is not None and given.partial and value <= 0:  # the benefit left out could be worth more
                     continue
             if any(f"+{n}" in e and stat in e for stat in profile.get("useless", ()) for n in range(1, 10) for e in item["effects"][:1]):
@@ -923,6 +1083,9 @@ def rank_items(build, character, placed):
         core += [r[2] for r in first]
         good += [r[2] for r in sorted((r for r in useful if r not in first), key=lambda r: -r[0])[:n_good]]
         avoid += [r[2] for r in sorted(rated)[:n_avoid] if r[0] < 0]
+    if "Tardigrade" in core + good + avoid:
+        core, good = ([n for n in names if not any("You take" in e for e in ITEMS[n]["effects"])] for names in (core, good))
+        favored = [f for f in favored if not any("You take" in e for e in ITEMS[f[1]]["effects"])]
     if wanted:
         pets = [i for i in DATA["items"] if wanted in i["tags"] and i["set"] in ("base", own_set) and number(i["price"])
                 and i["name"] not in banned["items"]]
@@ -1122,7 +1285,7 @@ def describe(build, character, builds):
     defense = [s for s in order if s in DEFENSE]
     # Everything bought until the first measured wave belongs to the first phase.
     phase = [sorted(more, key=lambda s: -more[s]) for more in (early["bought"], middle["added"], late["added"])]
-    items, avoid = pick_items(build, character)
+    items, avoid = pick_items(build, character) if mode.endless else simulated_items(build, character)
     extra = helpful(build, character, items, avoid)
     shown = {i["name"] for i in extra}
     items = {part: [n for n in names if n not in shown] for part, names in items.items()}
@@ -1229,9 +1392,11 @@ def main():
         for result in results[i * len(names):(i + 1) * len(names)]:
             done[result["character"]] = result
             print(chosen.name, result["character"], [(b["name"], b["strength"]) for b in result["builds"]])
+        shared = Counter(name for entry in done.values() for build in entry["builds"] for name in build["items"].get("economy", ()))
         content = {"meta": {"gameVersion": DATA["statistics"]["gameVersion"], "generated": date.today().isoformat(),
                             "waves": [point["wave"] for point in chosen.points[-chosen.measured:]],
                             "expansions": sorted({c["set"] for c in DATA["characters"]} - {"base"}),
+                            "economy": [name for name, _ in shared.most_common(ECONOMY_SHOWN) if ITEMS[name]["set"] == "base"],
                             "thresholds": {"thirdBuild": WEAK_THIRD, "strong": STRONG, "average": AVERAGE}},
                    "notice": "Worked out from the game statistics. Not tested in the game.",
                    "strength": "Strength multiplies the estimated damage by the estimated survival.",

@@ -18,7 +18,7 @@ COLUMNS = 16
 FOLDERS = {
     "characters": ("character_appearances", "dlc_1/character_appearances", "dlc_2/character_appearances"),
     "weapons": ("weapons", "dlc_1/weapons", "dlc_2/weapons"),
-    "items": ("items", "dlc_1/items", "dlc_2/items")}
+    "items": ("items", "dlc_1/items", "dlc_2/items", "dlc_2/neutrals_and_structures")}
 # Files whose name differs from the name shown in the game.
 FILES = {
     "Quarterstaff": "fighting_stick", "Flaming Brass Knuckles": "flaming_knuckles", "Thief Dagger": "dagger",
@@ -29,7 +29,9 @@ FILES = {
     "Catling Gun": "range_pet_box", "Doc Moth": "heal_booster_flower", "Explosive Turret": "rocket_turret",
     "Gobbler's Hat": "hat_evil", "Incendiary Turret": "flame_turret", "Jellyshield": "flying_pet_egg",
     "Lootworm": "egg_material_catcher", "Medical Turret": "healing_turret", "Ratzilla": "ratzilla_pet",
-    "Scapegoat": "aggro_balofhay", "Builder's Turret": "builder_turret_0"}
+    "Scapegoat": "aggro_balofhay", "Builder's Turret": "builder_turret_0",
+    "Alien Worm": "living_booger", "Eyes Surgery": "eye_surgery", "Hungry Hungry Dinosaur": "hungry_hungry_dino",
+    "Predator's Claw": "predators_fang", "Shackles": "schackles"}
 
 
 def key(name):

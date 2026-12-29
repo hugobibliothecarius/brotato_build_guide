@@ -174,3 +174,6 @@ def choose(offsets, tags, usable):
     take(tags, MOST)
     take(offsets, MOST)
     return [(item, reasons[item]) for item in picked]
+
+
+LEFT_OUT = {}

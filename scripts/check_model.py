@@ -50,7 +50,9 @@ def expected_targets(stats):
             share = critical / (critical + 1 - stats["crit"])
             direct = 1 + share * min(2, more)
     explode = stats.get("explode", 0)
-    return explode * 3 + (1 - explode) * direct
+    reach = 1 + 0.15 * stats["range"] / 100 if "attack" in stats else 1  # a longer melee weapon reaches more enemies
+    direct *= reach
+    return explode * max(3, direct) + (1 - explode) * direct
 
 
 def check_targets():
@@ -100,7 +102,7 @@ def check_tardigrade():
                for entry in json.loads((model.DATA_FOLDER / mode.file).read_text(encoding="utf-8"))["characters"]]
     for mode, entry in entries:
         for build in entry["builds"] + entry.get("withoutExpansions", []):
-            hurt = entry["character"] in harmful or any(f'"{name}"' in json.dumps(build) for name in harmful)
+            hurt = entry["character"] in harmful or any(f'"{name}"' in json.dumps({**build, "avoidItems": []}) for name in harmful)
             if "Tardigrade" in json.dumps(build["items"]) and (hurt or mode.endless) or (build.get("tardigrade") == "buy" and hurt):
                 problems.append(f"{entry['character']} / {build['name']}")
     return problems
