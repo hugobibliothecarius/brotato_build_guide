@@ -104,6 +104,44 @@ function foldTier(button) {
   button.setAttribute("aria-expanded", open);
   button.textContent = open ? "Show fewer" : "Show " + (items.length - TIER_FIRST) + " more";
 }
+const avoidedBy = build => [...(build.tardigrade === "avoid" ? ["Tardigrade"] : []), ...build.avoidItems];
+const avoidReason = name => name === "Tardigrade" ? "self-damage breaks its protection" : "it makes this build weaker";
+
+/* Search of an item among all those of the shop, whether the build wants them or not, so that each item gets an answer.
+   The items without a price, such as Broken Mirror, never come from the shop. */
+const RESULTS = 10;
+let shownBuild = null;
+const VERDICTS = { buy: ["pos", "✓", "Recommended"], avoid: ["neg", "✕", "Avoid"], no: ["muted", "–", "Not recommended for this build"] };
+function verdict(item) {
+  const target = shownBuild.shop.find(entry => entry.name === item.name), banned = game.characters[state.character].banned;
+  if (!owned(item.set)) return ["no", "Needs the expansion " + EXPANSIONS[item.set] + ", left out by your filters"];
+  if (target) return ["buy", target.reason];
+  if (banned.items.includes(item.name) || item.tags.some(tag => banned.groups.includes(tag))) return ["no", "The shop does not offer it to this character"];
+  if (avoidedBy(shownBuild).includes(item.name)) return ["avoid", avoidReason(item.name)[0].toUpperCase() + avoidReason(item.name).slice(1)];
+  return ["no", "No rule of this guide calls for it"];
+}
+function resultRow(item) {
+  const [kind, reason] = verdict(item), [color, sign, word] = VERDICTS[kind];
+  return '<li><span class="frame t' + item.tier + '">' + icon("items", item.name, "medium") + tierBadge(item.tier) + "</span><div><strong>" + escapeHtml(item.name) + '</strong><p class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + word + "</p>" +
+    "<p>" + escapeHtml(reason) + ".</p>" + '<p class="muted">' + escapeHtml(item.effects.join(" · ")) + "</p></div></li>";
+}
+/* The names that start with the search come first. */
+function renderItemSearch() {
+  const words = wordsOf($("item-search").value), searching = words.length > 0, block = $("shop-block");
+  const starts = item => slug(item.name).startsWith(words.join("-"));
+  const found = searching ? Object.values(game.items).filter(item => Number(item.price) > 1 && matches(item.name, words))
+    .sort((a, b) => starts(b) - starts(a) || a.name.localeCompare(b.name)) : [];
+  if (searching) hideTooltip();
+  const begins = searching && !block.classList.contains("searching");
+  block.classList.toggle("searching", searching);
+  $("item-results").hidden = !found.length;
+  $("item-results").innerHTML = found.slice(0, RESULTS).map(resultRow).join("");
+  $("item-found").textContent = !searching ? "" : !found.length ? "No shop item has this name. Check the spelling." :
+    found.length > RESULTS ? RESULTS + " of " + found.length + " items. Type more letters." : found.length + (found.length > 1 ? " items" : " item");
+  /* On a touch screen, the field goes to the top: the answer stays above the keyboard. */
+  if (begins && matchMedia("(hover: none)").matches) block.scrollIntoView();
+}
+
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
   .map(c => note("6 " + c + ": " + game.classes[c].bonuses[6])).join("");
@@ -192,8 +230,8 @@ const PINS = { favorite: ["Favorite", "★"], recent: ["Recent", ""] };
 const card = (name, pin) => '<li><a href="' + address(name) + '">' + icon("characters", name, "portrait") + '<span class="name">' + escapeHtml(name) + "</span>" +
   badge(game.characters[name].set) + (pin ? '<span class="' + pin + '" title="' + PINS[pin][0] + '"><span aria-hidden="true">' + PINS[pin][1] + '</span><span class="visually-hidden">' + PINS[pin][0] + "</span></span>" : "") + "</a></li>";
 function renderList() {
-  const words = slug($("search").value).split("-").filter(Boolean);
-  const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
+  const words = wordsOf($("search").value);
+  const found = characters().filter(c => matches(c.character, words));
   /* The characters are in alphabetical order, whatever their expansion. The favorites come first. Without any favorite, the last characters opened take their place,
      except during a search. The cards are really moved, so that the keyboard follows the order on the screen. */
   const names = found.map(c => c.character).sort((a, b) => a.localeCompare(b));
@@ -201,13 +239,33 @@ function renderList() {
   const recent = state.favorites.length || words.length ? [] : state.recent.filter(name => names.includes(name)).slice(0, RECENT);
   const pinned = [...favorites, ...recent], pin = favorites.length ? "favorite" : "recent";
   $("characters").innerHTML = pinned.map(name => card(name, pin)).join("") + names.filter(name => !pinned.includes(name)).map(name => card(name)).join("");
-  $("clear").hidden = !$("search").value;
-  $("shortcut").hidden = !!$("search").value;
   const total = guide.characters.length;
   $("found").textContent = (found.length < total ? found.length + " of " : "") + total + " characters";
   $("found").classList.toggle("visually-hidden", found.length === total);
   $("none").hidden = found.length > 0;
 }
+
+/* A search field: its clear button and its shortcut take turns. Escape clears the search and leaves the field. An open tooltip closes first. */
+function searchField(input, clear, search, enter) {
+  const update = () => {
+    clear.hidden = !input.value;
+    input.parentElement.querySelector(".shortcut").hidden = !!input.value;
+    if (guide) search();
+  };
+  const empty = () => { input.value = ""; update(); };
+  input.addEventListener("input", update);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing && input.value) enter();
+    if (event.key !== "Escape" || event.isComposing || openTerm) return;
+    event.preventDefault();
+    empty();
+    input.blur();
+  });
+  clear.addEventListener("click", () => { empty(); input.focus(); });
+  return empty;
+}
+const matches = (name, words) => words.every(word => slug(name).includes(word));
+const wordsOf = text => slug(text).split("-").filter(Boolean);
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
@@ -279,9 +337,10 @@ function renderBuild(entry) {
   const favored = item => item.tags.some(tag => tags.includes(tag));
   $("shop").innerHTML = shopTiers(build.shop, favored);
   $("shop").querySelectorAll(".more").forEach(foldTier);
-  const avoid = [...(build.tardigrade === "avoid" ? ["Tardigrade"] : []), ...build.avoidItems];
-  $("avoid").innerHTML = itemsOf(avoid).slice(0, AVOID_ITEMS).map(item =>
-    shopItem(item, { reason: item.name === "Tardigrade" ? "Avoid: self-damage breaks its protection" : "Avoid: it makes this build weaker" }, false, tierBadge(item.tier))).join("");
+  $("avoid").innerHTML = itemsOf(avoidedBy(build)).slice(0, AVOID_ITEMS).map(item =>
+    shopItem(item, { reason: "Avoid: " + avoidReason(item.name) }, false, tierBadge(item.tier))).join("");
+  shownBuild = build;
+  renderItemSearch();
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
   $("plan").innerHTML = build.phases.map(phase => "<li><h4>Waves " + escapeHtml(phase.waves) + ' <span class="muted">' + escapeHtml(phase.goal) + "</span></h4><dl>" +
@@ -335,6 +394,7 @@ async function follow(before) {
   readAddress();
   render();
   if (state.character === before) return;
+  clearItemSearch();
   scrollTo(0, state.character || !listScroll ? 0 : listScroll + $("characters").offsetTop);
   if (state.character) $("name").focus({ preventScroll: true });
   else if (before) $("characters").querySelector('[href="' + address(before) + '"]')?.focus({ preventScroll: true });
@@ -347,29 +407,20 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("popstate", () => { if (guide) follow(state.character); });
 
-$("search").addEventListener("input", () => { if (guide) renderList(); });
-$("search").addEventListener("keydown", event => {
+const clearSearch = searchField($("search"), $("clear"), renderList, () => {
   const first = $("characters").querySelector("a");
-  if (event.key === "Enter" && $("search").value && first) go(first.getAttribute("href"));
-  /* Escape clears the search and leaves the field. An open tooltip closes first. */
-  if (event.key !== "Escape" || event.isComposing || openTerm) return;
-  event.preventDefault();
-  $("search").value = "";
-  if (guide) renderList();
-  $("search").blur();
+  if (first) go(first.getAttribute("href"));
 });
+/* Enter closes the keyboard of a phone: the answer is already there. */
+const clearItemSearch = searchField($("item-search"), $("item-clear"), () => { if (state.character) renderItemSearch(); }, () => $("item-search").blur());
 document.addEventListener("keydown", event => {
-  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || $("list-screen").hidden || event.target.closest("input")) return;
+  const field = !$("list-screen").hidden ? $("search") : !$("character-screen").hidden ? $("item-search") : null;
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || !field || event.target.closest("input")) return;
   event.preventDefault();
-  $("search").focus();
-});
-$("clear").addEventListener("click", () => {
-  $("search").value = "";
-  renderList();
-  $("search").focus();
+  field.focus();
 });
 $("reset").addEventListener("click", () => {
-  $("search").value = "";
+  clearSearch();
   state.expansions = new Set(Object.keys(EXPANSIONS));
   saveChoices();
   render();

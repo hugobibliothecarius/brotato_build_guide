@@ -7,8 +7,8 @@
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1abd7bb643">
-<script src="js/app.js?v=1abd7bb643" defer></script>
+<link rel="stylesheet" href="css/style.css?v=965bb6276a">
+<script src="js/app.js?v=965bb6276a" defer></script>
 </head>
 <body>
 <main class="app">
@@ -20,8 +20,8 @@
       <p class="muted small">Select a character: <span id="mode-name">Danger 5</span> weapons, stats and items.</p>
     </div>
     <div class="controls">
-    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
-      <kbd class="shortcut" id="shortcut" aria-hidden="true">/</kbd>
+    <div class="search-row"><input type="search" class="search" id="search" placeholder="Search a character…" aria-label="Search a character" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="/">
+      <kbd class="shortcut" aria-hidden="true">/</kbd>
       <button type="button" class="clear" id="clear" aria-label="Clear the search" hidden>×</button></div>
     <div class="toolbar">
       <nav class="modes" aria-label="Game mode"></nav>
@@ -59,9 +59,14 @@
           <p class="note" id="note"></p></div>
       </div>
       <div class="block"><div class="heading"><h3 id="stats-title">Stats to raise</h3><button type="button" class="term help" data-help="stats" aria-label="About the stats to raise"><span aria-hidden="true">?</span></button></div><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
-      <div class="block"><div class="heading"><h3 id="shop-title">Shop targets</h3><button type="button" class="term help" data-help="shop" aria-label="About shop targets"><span aria-hidden="true">?</span></button></div>
+      <div class="block" id="shop-block"><div class="heading"><h3 id="shop-title">Shop targets</h3><button type="button" class="term help" data-help="shop" aria-label="About shop targets"><span aria-hidden="true">?</span></button></div>
+        <div class="search-row"><input type="search" class="search" id="item-search" placeholder="Search an item…" aria-label="Search an item in the shop targets" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="/">
+          <kbd class="shortcut" aria-hidden="true">/</kbd>
+          <button type="button" class="clear" id="item-clear" aria-label="Clear the item search" hidden>×</button></div>
+        <p class="muted small" id="item-found" role="status"></p>
+        <ul class="results" id="item-results" aria-label="Items found" hidden></ul>
         <div class="tiers" id="shop"></div>
-        <div class="avoid"><h3 id="avoid-title"><span aria-hidden="true">✕</span> Avoid</h3><ul id="avoid" aria-labelledby="avoid-title"></ul></div></div>
+        <div class="avoid" id="avoid-row"><h3 id="avoid-title"><span aria-hidden="true">✕</span> Avoid</h3><ul id="avoid" aria-labelledby="avoid-title"></ul></div></div>
       <details id="details">
         <summary><span class="when-closed">Details</span><span class="when-open">Close details</span></summary>
         <div class="details-body">
