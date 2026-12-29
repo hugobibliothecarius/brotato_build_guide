@@ -150,10 +150,11 @@ button { font: inherit; color: inherit; }
 .shop button { gap: 9px; }
 .shop .key { border: 2px solid var(--value); }
 .key-tag { position: absolute; bottom: -8px; left: 50%; padding: 0 4px; border-radius: 4px; background: var(--value); color: var(--bg); font-size: 11px; font-weight: 700; line-height: 14px; transform: translateX(-50%); }
+.frame .badge { top: 0; right: 0; padding: 3px 4px; border-radius: 0 7px 0 6px; background: var(--bg); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; color: var(--text-muted); font-size: 13px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .sample { width: 22px; height: 22px; border: 1px solid var(--mode); border-radius: 6px; background: var(--surface); }
-.legend .key-tag, .legend .favored { position: static; transform: none; }
+.legend .key-tag, .legend .favored, .legend .badge { position: static; transform: none; }
 .shop [hidden] { display: none; }
 .more { display: block; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
 .more:hover { background: var(--surface-alt); color: var(--text); }

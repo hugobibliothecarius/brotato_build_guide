@@ -152,7 +152,7 @@ The first three items are judged with the structures already recommended to the 
 
 ### Shop targets
 
-A page shows the items to buy by tier. The wave next to a tier is the first shop where this tier can appear. There is no maximum number of items. Each tier shows its first 12 items, and a button shows the others. The key items come first, then the others by their gain for their price. `shop_targets` in `generate_builds.py` makes the list, and `item_rules.py` holds the rules. The rules are the same for every character. No item is chosen by hand for a character.
+A page shows the items to buy by tier. The wave next to a tier is the first shop where this tier can appear. There is no maximum number of items. Each tier shows its first 12 items, and a button shows the others. The gain for the price chooses these 12 items. A tier shows the key items first, then the others, both in alphabetical order. `shop_targets` in `generate_builds.py` makes the list, and `item_rules.py` holds the rules. The rules are the same for every character. No item is chosen by hand for a character.
 
 The key items, up to eight, are always there, and so are the items that the lists of the build hold. Another item is there when one of these rules calls for it. The tooltip gives the first rule that applies:
 
@@ -170,14 +170,15 @@ Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules
 These rules leave an item out:
 
 - The character cannot buy the item, or the item is under “Avoid”.
-- The item comes from an expansion and the character does not come from the same one. The calculation does not evaluate it. The item search says so.
 - An effect of the character makes the item useless. Examples: healing items for Golem, and Piggy Bank for Entrepreneur, who loses all materials at the start of waves. The table `USELESS` links the texts.
 - The calculation measures a larger loss, or a loss for an item without a link to the character.
 - In Endless, the item stops working at wave 20 or only raises Harvesting. Items that hurt the character every second are also left out.
 
 The tooltip adds the condition of a benefit that depends on the way to play, such as “Works on the materials that you keep”. Tardigrade and an item that hurts the character every second can both be there. Their tooltips then say to choose one.
 
-On Danger 5, the first 20 runs measure every item of a tier in one shop: wave 5 for tier I, 10 for tier II, 14 for tier III and 17 for tier IV. In Endless, the gain is what the item adds to the score at wave 40. `check_builds.py` lists items that players expect for some characters. When one is missing, a rule needs a correction.
+On Danger 5, the first 20 runs measure every item of a tier in one shop: wave 5 for tier I, 10 for tier II, 14 for tier III and 17 for tier IV. In Endless, the gain is what the item adds to the score at wave 40. The first letter of an expansion marks its items, and the expansion filter hides them. An item of an expansion is measured for every character. The game data support this: the list of items that a character never finds names expansion items for characters of the base game, such as Goblet for Golem. An item from another expansion than the one of the character is only compared. It never changes the builds, the key items or the strength, so that these stay valid without the expansion.
+
+`check_builds.py` lists items that players expect for some characters. When one is missing, a rule needs a correction.
 
 ## Assumptions of Endless
 

@@ -239,13 +239,17 @@ def without(state, bought, levels):
     return new
 
 
-def offered_items(character, copies):
-    """Items that the shop can offer to this character, and that the method can judge."""
+def offered_items(character, copies, visiting=False):
+    """Items that the shop can offer to this character, and that the method can judge.
+
+    The runs buy the items of the base game and of the expansion of the character. visiting gives those of the other expansions instead:
+    they are only compared, so that the builds and the key items stay the same for a reader without these expansions.
+    """
     entry, profile = model.ENTRIES[character], model.CHARACTERS[character]
     banned, out = entry["banned"], []
     owned = {n for e in entry["effects"] for n in re.findall(r"^You start with \d+ (.+)$", e)} | {*profile.get("items", ())}
     for item in model.DATA["items"]:
-        if (item["set"] not in ("base", entry["set"]) or model.number(item["price"]) <= 1 or item["name"] in banned["items"]
+        if ((item["set"] in ("base", entry["set"])) == visiting or model.number(item["price"]) <= 1 or item["name"] in banned["items"]
                 or set(item["tags"]) & set(banned["groups"]) or profile.get("builder_turret") and model.places_structure(item)
                 or item["name"] in owned and str(item["limit"]) == "1"
                 or profile.get("health") and any(e.startswith("You take") for e in item["effects"])):
@@ -294,7 +298,7 @@ def play(copies, character, seed, compared=None):
         cost = lambda i: economy.price(wave, model.number(i["price"]))
         if compared is not None and wave in tune.TIER_WAVES.values():
             before, future = state.goal(wave), state.future(wave, harvesting, experience)
-            for item in items:
+            for item in items + offered_items(character, copies, visiting=True):
                 if tune.TIER_WAVES[int(item["tier"])] == wave and available(item):
                     combat, later, _ = shop.gain(state, item["name"], before, unit, harvesting, experience, future)
                     compared[item["name"]] = [a + b for a, b in zip(compared[item["name"]], (1, combat, later))]

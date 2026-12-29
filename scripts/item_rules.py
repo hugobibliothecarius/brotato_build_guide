@@ -67,6 +67,7 @@ CONDITIONS = [
     (r"while standing still", "Works while you stand still"),
     (r"while at maximum health", "Works at full health"),
     (r"less than 50% health", "Works below half of your health"),
+    (r"Weapons can no longer be upgraded", "Your weapons then stay at their tier"),
     (r"player is inside its aura", "Works near the pet"),
     (r"until the end of the wave.*|Bonus is lost when taking damage", "Grows during the wave"),
 ]

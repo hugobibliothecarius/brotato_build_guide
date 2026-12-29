@@ -1055,7 +1055,8 @@ def rank_items(build, character, placed):
     entry, profile = ENTRIES[character], CHARACTERS[character]
     banned, own_set, wanted = entry["banned"], entry["set"], profile.get("wanted_tag")
     core, good, avoid, favored, more, measured, special = [], [], [], [], [], [], list(build["runs"][-1]["special"])
-    for item_set, n_core, n_good, n_avoid in (("base", 5, 4, 3), (own_set, 2, 2, 0)):
+    others = sorted({i["set"] for i in DATA["items"]} - {"base", own_set})  # only measured, see offered_items in simulate.py
+    for item_set, n_core, n_good, n_avoid in (("base", 5, 4, 3), (own_set, 2, 2, 0), *((s, 0, 0, 0) for s in others)):
         if item_set == "base" and core:
             continue
         rated = []
@@ -1075,6 +1076,8 @@ def rank_items(build, character, placed):
                 kind = UNKNOWN if value is None else AT_LEAST if given.partial else EXACT
                 measured.append(SimpleNamespace(name=item["name"], gain=(value or 0) / max(1e-9, build["runs"][-1]["gain"]),
                                                 price=number(item["price"]) / UPGRADE_PRICE, kind=kind, income=False))
+                if item_set in others:
+                    continue
                 if value is not None and given.partial and value <= 0:  # the benefit left out could be worth more
                     continue
             if any(f"+{n}" in e and stat in e for stat in profile.get("useless", ()) for n in range(1, 10) for e in item["effects"][:1]):
