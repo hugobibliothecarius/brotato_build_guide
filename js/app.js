@@ -78,12 +78,31 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return '<li><span class="weapon">' + icon("weapons", name, size) + '<span class="count">' + count + "×</span></span><strong>" + term(name, name) + "</strong></li>";
 }
-/* An item of the shop: its tier is a color and a small number, and a dot means that the shop favors it for this character.
-   The tooltip gives the reason. */
-function shopItem(item, reason, favored) {
-  return '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame">' + icon("items", item.name, "medium") +
-    (favored ? '<span class="favored" aria-hidden="true"></span>' : "") + tierBadge(item.tier) + '</span><span class="item-name">' + escapeHtml(item.name) + "</span>" +
+/* An item of the shop: its tier is the color of the frame, and a dot means that the shop favors it for this character.
+   The name of a key item is white. The tooltip gives the reason. */
+function shopItem(item, { reason, key }, favored, badge = "") {
+  return '<li><button type="button" class="term t' + item.tier + (key ? " key" : "") + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame">' + icon("items", item.name, "medium") +
+    (favored ? '<span class="favored" aria-hidden="true"></span>' : "") + badge + '</span><span class="item-name">' + escapeHtml(item.name) + "</span>" +
     (favored ? '<span class="visually-hidden">, favored by the shop</span>' : "") + "</button></li>";
+}
+/* The items to buy, by tier. Each tier keeps the order of the list, by priority. */
+function shopTiers(shop, favored) {
+  const entries = Object.fromEntries(shop.map(entry => [entry.name, entry]));
+  const items = itemsOf(Object.keys(entries));
+  return guide.meta.tierWaves.map((wave, i) => {
+    const shown = items.filter(item => Number(item.tier) === i + 1);
+    return shown.length ? '<section><h4 id="tier-' + (i + 1) + '"><span class="tier t' + (i + 1) + '">Tier ' + ROMAN[i + 1] + '</span> <span class="muted">from wave ' + wave + '</span></h4><ul class="shop" id="shop-' + (i + 1) + '" aria-labelledby="tier-' + (i + 1) + '">' +
+      shown.map(item => shopItem(item, entries[item.name], favored(item))).join("") + "</ul>" +
+      (shown.length > TIER_FIRST ? '<button type="button" class="more" data-tier="' + (i + 1) + '" aria-controls="shop-' + (i + 1) + '"></button>' : "") + "</section>" : "";
+  }).join("");
+}
+/* A tier shows its first items, then all of them on request. The choice stays for the other builds and characters. */
+const TIER_FIRST = 12, openTiers = new Set();
+function foldTier(button) {
+  const open = openTiers.has(button.dataset.tier), items = [...$(button.getAttribute("aria-controls")).children];
+  items.forEach((item, i) => { item.hidden = !open && i >= TIER_FIRST; });
+  button.setAttribute("aria-expanded", open);
+  button.textContent = open ? "Show fewer" : "Show " + (items.length - TIER_FIRST) + " more";
 }
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
@@ -112,7 +131,7 @@ function withTerms(text) {
 }
 /* Help on the sections. renderCharacter and renderBuild add the texts that depend on the character. */
 const HELP = {
-  shop: "In order of priority. The first items add the most to the fight. The next ones offset a weakness, suit the character, or bring materials. The last ones are other good choices.</p><p>I to IV: tier of the item.</p><p>● The shop offers it more often to this character.",
+  shop: "By tier, from the first items that the shop offers to the last ones. The wave is the first shop where the tier can appear. Each tier is in order of priority.</p><p>Name in white: key item, among those that add the most to the fight.</p><p>● The shop offers it more often to this character.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name, reason) {
   const weapon = game.weapons[name];
@@ -192,7 +211,7 @@ function renderList() {
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
-const SHOP_ITEMS = 24, AVOID_ITEMS = 3, LABEL_LENGTH = 32;
+const AVOID_ITEMS = 3, LABEL_LENGTH = 32;
 
 /* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
 function mainEffects(character) {
@@ -258,11 +277,11 @@ function renderBuild(entry) {
   $("note-weight").hidden = state.mode !== "endless";
   const tags = game.characters[state.character].tags;
   const favored = item => item.tags.some(tag => tags.includes(tag));
-  const reasons = Object.fromEntries(build.shop.map(({ name, reason }) => [name, reason]));
-  $("shop").innerHTML = itemsOf(Object.keys(reasons)).slice(0, SHOP_ITEMS).map(item => shopItem(item, reasons[item.name], favored(item))).join("");
+  $("shop").innerHTML = shopTiers(build.shop, favored);
+  $("shop").querySelectorAll(".more").forEach(foldTier);
   const avoid = [...(build.tardigrade === "avoid" ? ["Tardigrade"] : []), ...build.avoidItems];
   $("avoid").innerHTML = itemsOf(avoid).slice(0, AVOID_ITEMS).map(item =>
-    shopItem(item, item.name === "Tardigrade" ? "Avoid: self-damage breaks its protection" : "Avoid: it makes this build weaker")).join("");
+    shopItem(item, { reason: item.name === "Tardigrade" ? "Avoid: self-damage breaks its protection" : "Avoid: it makes this build weaker" }, false, tierBadge(item.tier))).join("");
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
   $("plan").innerHTML = build.phases.map(phase => "<li><h4>Waves " + escapeHtml(phase.waves) + ' <span class="muted">' + escapeHtml(phase.goal) + "</span></h4><dl>" +
@@ -374,6 +393,13 @@ $("close-details").addEventListener("click", () => {
   box.open = false;
   title.scrollIntoView({ block: "center" });
   title.focus({ preventScroll: true });
+});
+$("shop").addEventListener("click", event => {
+  const button = event.target.closest(".more");
+  if (!button) return;
+  const tier = button.dataset.tier;
+  if (!openTiers.delete(tier)) openTiers.add(tier);
+  foldTier(button);
 });
 $("tabs").addEventListener("click", event => { if (event.target.closest("button")) openBuild(event.target.closest("button")); });
 $("tabs").addEventListener("keydown", event => {

@@ -6,9 +6,14 @@ import json
 import sys
 from pathlib import Path
 
-from generate_builds import ALSO_SHOWN, ALWAYS_SHOWN, CHARACTERS, MODES, SHOP_ITEMS, slot_count, use
+from generate_builds import CHARACTERS, MODES, slot_count, use
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
+LEAST_ITEMS = 24   # in the shop grid of a build
+# Test cases for item_rules.py: items that players expect. They are never added by hand. When one is missing, a rule needs a correction.
+EXPECTED = {"Explorer": ("Boxing Glove", "Lemonade", "Metal Detector", "Pocket Factory", "Coupon", "Medal", "Wings", "Alien Tongue",
+                         "Piggy Bank"),
+            "Engineer": ("Pencil",), "Farmer": ("Tractor",), "Entrepreneur": ("Tractor",)}
 OTHER_STATS = {"Curse", "Knockback", "Evolution", "Weapon Range"}
 
 
@@ -16,10 +21,13 @@ def check(data, builds):
     """Return the list of problems found."""
     characters = {c["name"]: c for c in data["characters"]}
     weapons = {w["name"]: w for w in data["weapons"]}
-    items = {i["name"] for i in data["items"]}
+    items = {i["name"]: i["tier"] for i in data["items"]}
     upgrades = {u["stat"] for u in data["upgrades"]}
     problems = []
     for entry in builds["characters"]:
+        shown = {i["name"] for build in entry["builds"] for i in build["shop"] if build["mode"] == "danger-5"}
+        if missing := [n for n in EXPECTED.get(entry["character"], ()) if shown and n not in shown]:
+            problems.append(f"{entry['character']}: the rules of the items leave out {', '.join(missing)}")
         name = entry["character"]
         if name not in characters:
             problems.append(f"{name}: unknown character")
@@ -51,16 +59,15 @@ def check(data, builds):
                 needed = weapons[weapon]["set"]
                 if needed not in ("base", characters[name]["set"], *build["requires"]):
                     problems.append(f"{where}: {weapon} needs {needed}")
-            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["items"].get("economy", []) + build["avoidItems"] + [i["name"] for i in build["helpful"] + build["shop"]]:
+            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["items"].get("economy", []) + build["avoidItems"] + [i["name"] for i in build["shop"]]:
                 if item not in items:
                     problems.append(f"{where}: unknown item {item}")
             shop = [entry["name"] for entry in build["shop"]]
-            if len(shop) < SHOP_ITEMS or len(set(shop)) < len(shop) or set(shop) & set(build["avoidItems"]):
+            if len(shop) < LEAST_ITEMS or len(set(shop)) < len(shop) or set(shop) & set(build["avoidItems"]):
                 problems.append(f"{where}: the shop grid has {len(shop)} items, or an item twice, or an item to avoid")
-            if not set(ALWAYS_SHOWN.get(name, ())) <= set(shop[:SHOP_ITEMS]) and build["mode"] == "danger-5":
-                problems.append(f"{where}: an item that the page always shows is missing")
-            if not set(ALSO_SHOWN.get(name, ())) <= set(shop[:SHOP_ITEMS]):
-                problems.append(f"{where}: an item chosen by hand is missing")
+            for tier in "1234":
+                if not any(items[n] == tier for n in shop if n in items):
+                    problems.append(f"{where}: no item of tier {tier}")
             advised = build["items"]["core"] + build["items"]["good"]
             if twice := {n for n in advised if advised.count(n) > 1} | set(advised) & set(build["avoidItems"]):
                 problems.append(f"{where}: listed twice, or advised and avoided: {', '.join(sorted(twice))}")

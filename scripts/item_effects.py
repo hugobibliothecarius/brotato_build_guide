@@ -2,7 +2,7 @@
 
 An item that is absent from this list only adds stats, a structure or a pet: item_stats of generate_builds.py reads it.
 EXACT, also for the items absent from this list: every effect is counted. AT_LEAST: a benefit is left out. AT_MOST: a drawback or a limit is left out.
-UNKNOWN: the main effect has no measure, so the item is never recommended.
+UNKNOWN: the main effect has no measure, so the item is never a key item. item_rules.py can still show it.
 """
 import math
 

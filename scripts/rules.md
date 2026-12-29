@@ -152,29 +152,31 @@ The first three items are judged with the structures already recommended to the 
 
 ### Shop targets
 
-A page shows one list of 24 items to buy, in order of priority. `shop_targets` in `generate_builds.py` makes the list. The first 12 places follow these rules:
+A page shows the items to buy by tier. The wave next to a tier is the first shop where this tier can appear. There is no maximum number of items. Each tier shows its first 12 items, and a button shows the others. The key items come first, then the others by their gain for their price. `shop_targets` in `generate_builds.py` makes the list, and `item_rules.py` holds the rules. The rules are the same for every character. No item is chosen by hand for a character.
 
-1. The key items come first, up to eight.
-2. Tractor always appears for Farmer and Entrepreneur on Danger 5. This choice is made by hand.
-3. Tardigrade follows when it passes its test.
-4. The helpful items, the items that the shop favors and the items that bring materials or experience take turns for the other places.
+The key items, up to eight, are always there, and so are the items that the lists of the build hold. Another item is there when one of these rules calls for it. The tooltip gives the first rule that applies:
 
-The next 12 places offer more choices, in this order:
+1. Weakness or special rule: the text of the item answers an effect of the character. Example: Metal Detector answers -50% materials dropped. The table `NEEDS` links the texts.
+2. Lowered stat: the item raises a stat that the character lowers. Example: Coffee answers -40% Attack Speed.
+3. Tag: the item shares a tag with the character. An item with the Structure tag also suits a build that raises Engineering or whose weapons place structures.
+4. Price: the gain of the item is worth its price.
+5. No drawback: the item takes nothing away, and its gain is worth 25% of its price or more. Example: Boxing Glove.
+6. Materials and experience: the item brings some without a drawback, even when the calculation cannot measure how much. Examples: Coupon and Piggy Bank. The tooltip says that an early purchase brings more.
+7. Protection: the item blocks shots, draws the enemies away or slows them, without a drawback. Example: Jellyshield. The calculation does not measure this benefit.
+8. Stat of the build: the benefit of the item is not measured, the item has no drawback, and one of its tags is a stat that the build raises.
 
-1. The other items that add to the fight, then the other items that the shop favors.
-2. Medal, Wings and Alien Tongue for Explorer. This choice is made by hand.
-3. In turns, the other helpful items, the other items that share a tag with the character, and the next items by their gain.
+Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules 1, 3, 6, 7 and 8 accept a benefit without a measure when the measured drawbacks cost less than two tier II upgrades.
 
-An item of these last places can have a gain below its price. A dot marks the items that share a tag with the character. The tooltip of each item gives its reason. Up to six more items are kept for a reader who leaves an expansion out.
+These rules leave an item out:
 
-### Helpful items
+- The character cannot buy the item, or the item is under “Avoid”.
+- An effect of the character makes the item useless. Examples: healing items for Golem, and Piggy Bank for Entrepreneur, who loses all materials at the start of waves. The table `USELESS` links the texts.
+- The calculation measures a larger loss, or a loss for an item without a link to the character.
+- In Endless, the item stops working at wave 20 or only raises Harvesting. Items that hurt the character every second are also left out.
 
-`helpful_items.py` links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score, and appear among the shop targets.
+The tooltip adds the condition of a benefit that depends on the way to play, such as “Works on the materials that you keep”. Tardigrade and an item that hurts the character every second can both be there. Their tooltips then say to choose one.
 
-- Up to five items take part in the first 12 places of the shop targets, and up to six others in the next places.
-- Among the first five, at most three are for the weaknesses when tags can fill the other places.
-- For a lowered stat, such as -40% Damage, the item is the one that raises this stat the most for its price. Nothing appears when a key item already raises it.
-- An item is left out when the character cannot buy it, does not benefit from it, or loses more than one tier II upgrade with its drawbacks.
+On Danger 5, the first 20 runs measure every item of a tier in one shop: wave 5 for tier I, 10 for tier II, 14 for tier III and 17 for tier IV. In Endless, the gain is what the item adds to the score at wave 40. `check_builds.py` lists items that players expect for some characters. When one is missing, a rule needs a correction.
 
 ## Assumptions of Endless
 

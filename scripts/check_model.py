@@ -8,7 +8,7 @@ import re
 import sys
 
 import generate_builds as model
-import helpful_items
+import item_rules
 
 # Share of the damage taken with each amount of armor.
 # Source: https://brotato.wiki.spellsandguns.com/Armor
@@ -105,11 +105,14 @@ def check_tardigrade():
             hurt = entry["character"] in harmful or any(f'"{name}"' in json.dumps({**build, "avoidItems": []}) for name in harmful)
             if "Tardigrade" in json.dumps(build["items"]) and (hurt or mode.endless) or (build.get("tardigrade") == "buy" and hurt):
                 problems.append(f"{entry['character']} / {build['name']}")
+            shop = {i["name"]: i["reason"] for i in build["shop"]}
+            if "Tardigrade" in shop and any(name in shop and "Not with Tardigrade" not in shop[name] for name in harmful):
+                problems.append(f"{entry['character']} / {build['name']}: Tardigrade and self-damage in the shop targets, without a word")
     return problems
 
 
 def check_structures():
-    """Values of the wiki for the items that strengthen structures, and the lists of helpful items."""
+    """Values of the wiki for the items that strengthen structures, and the texts read by the rules of the items."""
     turret, stats = model.ITEMS["Turret"]["spawn"], {"Engineering": 50, "Attack Speed": 100, "Crit Chance": 50}
     rate = lambda name: model.spawn_damage(turret, model.add(stats, model.item_stats(model.ITEMS[name], {}).stats
                                                              if name else {}), True)[0]
@@ -118,10 +121,10 @@ def check_structures():
     expected = {"Improved Tools": 1.55, "Clockwork Wasp": 1.1, "Pile of Books": 1.55 * hit(53) / hit(50)}
     problems = [f"{name}: ×{rate(name) / rate(None):.3f} instead of ×{factor:.3f}"
                 for name, factor in expected.items() if abs(rate(name) / rate(None) - factor) > 0.001]
-    listed = {i for *_, items in helpful_items.NEEDS for i in items} | {i for items in helpful_items.TAGS.values() for i in items}
-    problems += [f"{name}: missing from GIVES or from the game" for name in listed if name not in helpful_items.GIVES or name not in model.ITEMS]
-    tags = {tag for entry in model.DATA["characters"] for tag in entry["tags"]}
-    return problems + [f"{tag}: unknown tag" for tag in helpful_items.TAGS if tag not in tags]
+    effects = [e for item in model.DATA["items"] for e in item["effects"]]
+    own = [e for entry in model.DATA["characters"] for e in entry["effects"]]
+    problems += [f"{rule}: no character has this effect" for rule, *_ in item_rules.NEEDS + item_rules.USELESS if not item_rules.said(rule, own)]
+    return problems + [f"{text}: no item has this effect" for *_, text in item_rules.NEEDS + item_rules.USELESS if not item_rules.said(text, effects)]
 
 
 def check_dodge(mode):
@@ -151,6 +154,6 @@ if __name__ == "__main__":
     enemies, tardigrade, structures = check_enemies(), check_tardigrade(), check_structures()
     dodge = [problem for mode in model.MODES.values() for problem in check_dodge(mode)]
     print(f"Weapons that hit one enemy at a time: {', '.join(alone)}")
-    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies and Giant Belt", enemies), ("Tardigrade and self-damage", tardigrade), ("Structures and helpful items", structures)):
+    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies and Giant Belt", enemies), ("Tardigrade and self-damage", tardigrade), ("Structures and item rules", structures)):
         print(f"{title}: {'; '.join(found) or 'correct'}")
     sys.exit(bool(armor or targets or dodge or endless or enemies or tardigrade or structures))

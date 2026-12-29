@@ -17,14 +17,15 @@ import math
 import re
 import sys
 from datetime import date
-from itertools import zip_longest
 from multiprocessing import Pool
 from pathlib import Path
 from statistics import median
 from types import SimpleNamespace
 
 import calibration as tune
-import helpful_items
+import economy
+import item_rules
+from item_effects import AT_LEAST, EXACT, UNKNOWN
 from characters import ALL_DAMAGE, CHARACTERS
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
@@ -35,13 +36,7 @@ CHECKPOINTS = [{"wave": 5, "tier": 1, "items": 1}, {"wave": 14, "tier": 3, "item
                {"wave": 20, "tier": 4, "items": 20}]
 ENDLESS_WAVES = (30, 40)   # with wave 20, the waves where the two bosses appear together
 LAST_NORMAL = 20
-SHOP_ITEMS = 24        # items of the shop grid of a page
-SHOP_FIRST = 12        # places shared between the lists of a build, before the other items that strengthen it
-SHOP_SPARE = 6         # more items, for a reader who leaves an expansion out
 SHOP_KEYS = 8          # places kept for the items that add the most to the fight
-# Items always in the shop grid of these characters on Danger 5. Chosen by hand.
-ALWAYS_SHOWN = {"Farmer": ("Tractor",), "Entrepreneur": ("Tractor",)}
-ALSO_SHOWN = {"Explorer": ("Medal", "Wings", "Alien Tongue")}   # the same, in both modes, after the first places
 TOUGHNESS_HALVED = 20 # waves after wave 20 until damage counts twice as much as health, Armor and healing
 MIX_GAIN = 0.02       # score that a second weapon must add to be recommended
 MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones first
@@ -844,8 +839,6 @@ def item_stats(item, profile, loose=False, grow=True):
     partial: True when a benefit is left out. With loose, every unknown effect is left out.
     Without grow, the effects repeated at each wave or level are left out.
     """
-    if item["name"] in helpful_items.LEFT_OUT and not loose:
-        return None
     given = SimpleNamespace(stats={}, placed=[], rules=[], partial=False)
     known = given.stats
     if profile.get("pets") and "pet" in item:
@@ -1038,12 +1031,13 @@ def simulated_items(build, character):
         judged[key] = simulate.judge(build["copies"], character)
     found = judged[key]
     core, good, favored = list(found.core), list(found.good), list(found.favored)
-    economy, tagged, more = found.economy, found.tagged, found.more
+    income, tagged, more, measured = found.economy, found.tagged, found.more, found.measured
     if hurts_itself(build, character):  # each loss of health breaks one protection
         core, good, favored, tagged, more = ([n for n in names if n != "Tardigrade"] for names in (core, good, favored, tagged, more))
     if "Tardigrade" in core + good + favored:
-        core, good, favored, economy, tagged, more = ([n for n in names if not any("You take" in e for e in ITEMS[n]["effects"])]
-                                        for names in (core, good, favored, economy, tagged, more))
+        core, good, favored, income, tagged, more = ([n for n in names if not any("You take" in e for e in ITEMS[n]["effects"])]
+                                        for names in (core, good, favored, income, tagged, more))
+        measured = [m for m in measured if not any("You take" in e for e in ITEMS[m.name]["effects"])]
     if wanted := profile.get("wanted_tag"):
         entry = ENTRIES[character]
         pets = [i for i in DATA["items"] if wanted in i["tags"] and i["set"] in ("base", entry["set"]) and number(i["price"])
@@ -1053,13 +1047,14 @@ def simulated_items(build, character):
     good = [n for n in good if n not in core]
     return {"core": core, "good": good, "favored": [n for n in favored if n not in core + good],
             "tagged": [n for n in tagged if n not in core + good], "more": [n for n in more if n not in core + good + favored],
-            "economy": [n for n in economy if n not in core + good]}, [n for n in found.avoid if n not in core + good]
+            "measured": [m for m in measured if m.name != "Tardigrade" or not hurts_itself(build, character)],
+            "economy": [n for n in income if n not in core + good]}, [n for n in found.avoid if n not in core + good]
 
 
 def rank_items(build, character, placed):
     entry, profile = ENTRIES[character], CHARACTERS[character]
     banned, own_set, wanted = entry["banned"], entry["set"], profile.get("wanted_tag")
-    core, good, avoid, favored, more, special = [], [], [], [], [], list(build["runs"][-1]["special"])
+    core, good, avoid, favored, more, measured, special = [], [], [], [], [], [], list(build["runs"][-1]["special"])
     for item_set, n_core, n_good, n_avoid in (("base", 5, 4, 3), (own_set, 2, 2, 0)):
         if item_set == "base" and core:
             continue
@@ -1075,8 +1070,11 @@ def rank_items(build, character, placed):
             else:
                 given = item_stats(item, profile)
                 value = None if given is None else item_value(item, build, profile, placed if STRUCTURE_STATS & given.stats.keys() else ())
-                if value is not None and given.stats.get("Self Damage") and (mode.endless or hurts_itself(build, character)):
+                if any("You take" in e for e in item["effects"]) and (mode.endless or hurts_itself(build, character)):
                     continue  # breaks the protection of Tardigrade, which Endless recommends to almost every build
+                kind = UNKNOWN if value is None else AT_LEAST if given.partial else EXACT
+                measured.append(SimpleNamespace(name=item["name"], gain=(value or 0) / max(1e-9, build["runs"][-1]["gain"]),
+                                                price=number(item["price"]) / UPGRADE_PRICE, kind=kind, income=False))
                 if value is not None and given.partial and value <= 0:  # the benefit left out could be worth more
                     continue
             if any(f"+{n}" in e and stat in e for stat in profile.get("useless", ()) for n in range(1, 10) for e in item["effects"][:1]):
@@ -1103,53 +1101,8 @@ def rank_items(build, character, placed):
     favored = [n for _, n in sorted(favored, reverse=True) if n not in core + good]
     more = [r[2] for r in sorted(more, key=lambda r: -r[0]) if r[2] not in core + good + favored[:4]]
     tagged = [n for n in more if n in favored][:tune.MORE_ITEMS]
-    return {"core": core, "good": good, "favored": favored[:4], "tagged": tagged,
+    return {"core": core, "good": good, "favored": favored[:4], "tagged": tagged, "measured": measured,
             "more": [n for n in more if n not in tagged][:tune.MORE_ITEMS]}, avoid
-
-
-def helpful(build, character, items, avoid):
-    """Items that offset a weakness or serve a tag of the character, outside the score: [{name, gives, reason}]."""
-    entry, profile, run = ENTRIES[character], CHARACTERS[character], build["runs"][-1]
-    banned, useless = entry["banned"], helpful_items.USELESS.get(character, ())
-    owned = {n for e in entry["effects"] for n in re.findall(r"^You start with \d+ (.+)$", e)} | {*profile.get("items", ())}
-
-    def allowed_item(name):
-        item, needed = ITEMS[name], helpful_items.REQUIRES.get(name)
-        return not (item["set"] not in ("base", entry["set"]) or name in banned["items"] or set(item["tags"]) & set(banned["groups"])
-                    or name in useless or name in avoid or name in items["core"] or (name in owned and item["limit"] == "1")
-                    or (mode.endless and name in helpful_items.NOT_IN_ENDLESS) or (needed and needed not in run["bought"])
-                    or (profile.get("builder_turret") and places_structure(item)) or (character == "King" and str(item["tier"]) == "1")
-                    # its known drawbacks cost less than one upgrade
-                    or item_value(item, build, profile, loose=True) < -max(0, run["gain"]))
-
-    offsets, gives = [], dict(helpful_items.GIVES)
-    for place, (effect, tone) in enumerate(zip(entry["effects"], entry["tones"])):
-        order = (tone != "weakness", place)  # weaknesses first, then the special rules, as on the page
-        if need := helpful_items.need(effect):
-            offsets.append((order, *need))
-            continue
-        found = re.match(r"^(-\d+)(%?) ([A-Z][A-Za-z ]+?)(?= for every| at the end| when| while|$)", effect)
-        stat = found and ALIASES.get(found[3], found[3])
-        if tone != "weakness" or not found or stat not in UPGRADES or gain(profile, stat) < 1 or stat in {*profile.get("useless", ()), *banned["upgrades"]}:
-            continue
-        raised, rated = lambda n: score(run["loadout"], add(run["raw"], {stat: n}), profile) - run["score"] > 1e-6 or stat in OTHER_STATS | {"Range"}, []
-        for item in DATA["items"]:
-            line = next((e for e in item["effects"] if (m := EFFECT.match(e)) and m[2] == stat and int(m[1]) > 0), None)
-            if line and number(item["price"]) and (item["name"] in items["core"] or allowed_item(item["name"])) \
-                    and raised(number(line)) and (item_value(item, build, profile) or 0) > 1e-6:
-                rated.append((number(line) / number(item["price"]), item["name"], line))
-        if any(name in items["core"] for _, name, _ in rated) or not rated:
-            continue  # nothing helps, or a key item already does
-        _, name, line = max(rated)
-        times = " per " + times[1] if (times := re.search(r"for every (.+?)(?: you have)?$", effect)) else ""
-        gives[name] = line
-        offsets.append((order, f"Offsets {found[1]}{found[2]} {stat}{helpful_items.pace(effect)}{times}", (name,)))
-    offsets = [(reason, names) for _, reason, names in sorted(offsets)]
-    fresh = lambda name: not any(name in names for names in items.values())
-    tags = [(f"{tag} tag", helpful_items.TAGS[tag]) for tag in entry["tags"] if tag in helpful_items.TAGS]
-    if "Structure" not in entry["tags"] and ("Engineering" in run["bought"] or any("spawn" in w for w, _ in run["loadout"])):
-        tags.append(("Suits the structures", helpful_items.TAGS["Structure"]))
-    return [{"name": name, "gives": gives[name], "reason": reason} for name, reason in helpful_items.choose(offsets, tags, allowed_item, fresh)]
 
 
 # ---------------------------------------------------------------- texts
@@ -1288,39 +1241,37 @@ def stat_table(build, profile):
     return rows
 
 
-def shop_targets(page, character):
-    """What to buy, in one list: the items that add the most to the fight, then the ones that suit the character.
+def shop_targets(page, character, spawns):
+    """What to buy: [{name, reason, key}]. The key items first, then the others by their gain for their price.
 
-    Each item comes with the reason that the page shows: [{name, reason}]. The lists of the build take turns for the last places.
+    spawns tells whether the weapons place structures. An item is there when the lists of the build hold it, or when a rule of item_rules.py gives a reason to buy it.
     """
-    items, tags = page["items"], set(ENTRIES[character]["tags"])
-    common = lambda name: " and ".join(sorted(tags & set(ITEMS[name]["tags"]))[:2])
-    fight = [*items["core"], *(items["good"] if mode.endless else ())][:SHOP_KEYS]
-    suited = [(h["name"], f"{h['gives']}. {h['reason']}") for h in page["helpful"]]
-    favored = [(n, f"{common(n)} tag" if common(n) else "Good value for its price") for n in items["favored"]]
-    income = [(n, "Brings materials or experience") for n in items.get("economy", ())]
-    others = [(n, "Also adds to the fight") for n in items["good"]]
-    tagged = [(n, f"{common(n)} tag") for n in items["tagged"]]
-    more = [entry for turn in zip_longest(suited[helpful_items.MOST:], tagged, [(n, "Also adds to the fight") for n in items["more"]])
-            for entry in turn if entry]
-    suited = suited[:helpful_items.MOST]
-    chosen = [(n, "Key item: among those that add the most to the fight") for n in fight]
-    chosen += [(n, f"{common(n)} tag") for n in ALWAYS_SHOWN.get(character, ()) if not mode.endless]
+    items, entry, measured = page["items"], ENTRIES[character], {m.name: m for m in page["items"]["measured"]}
+    keys = [*items["core"], *(items["good"] if mode.endless else ())][:SHOP_KEYS]
+    bought = [n for part in ("core", "good", "favored", "tagged", "more", "economy") for n in items.get(part, ())]
     if page.get("tardigrade") == "buy":
-        chosen.append(("Tardigrade", "Blocks one hit per wave"))
-    chosen += [*suited[:1], *favored[:1], *suited[1:2], *income[:1], *suited[2:3], *favored[1:], *others[:1], *income[1:], *suited[3:], *others[1:]]
+        bought.append("Tardigrade")
+    worth = lambda n: measured[n].gain / measured[n].price if n in measured else math.inf
+    raised = [*page["upgrades"], *(["Structure"] if "Engineering" in page["upgrades"] or spawns else [])]
     listed = {}
-
-    def add_items(entries, most):
-        for name, reason in entries:
-            if name not in page["avoidItems"] and len(listed) < most:
-                listed.setdefault(name, reason)
-
-    add_items(chosen, SHOP_FIRST)
-    known = dict([*chosen, *others, *favored, *more])
-    asked = [(n, known.get(n, f"{common(n)} tag" if common(n) else "Suits this character")) for n in ALSO_SHOWN.get(character, ())]
-    add_items([*others, *favored, *asked, *more, *chosen], SHOP_ITEMS + SHOP_SPARE)  # what strengthens the build comes first
-    return [{"name": name, "reason": reason} for name, reason in listed.items()]
+    for name in dict.fromkeys([*bought, *measured]):
+        why = item_rules.reason(ITEMS[name], entry, measured[name], raised, mode.endless) if name in measured else None
+        if name in keys:
+            why = "Key item: among those that add the most to the fight"
+        elif name == "Tardigrade" and mode.endless:
+            why = "Blocks one hit per wave"
+        elif name in bought:
+            why = why or (item_rules.EARLY if name in items.get("economy", ()) else "Also adds to the fight")
+        if why and name not in page["avoidItems"]:
+            listed[name] = why
+    # A loss of health every second breaks one protection of Tardigrade: the reader chooses one or the other.
+    harmful = [n for n in listed if any("You take" in e for e in ITEMS[n]["effects"])]
+    if "Tardigrade" in listed and harmful:
+        listed["Tardigrade"] += f". Not with {join(harmful)}"
+        for name in harmful:
+            listed[name] += ". Not with Tardigrade"
+    order = sorted(listed, key=lambda n: (keys.index(n) if n in keys else len(keys), -worth(n)))
+    return [{"name": name, "reason": listed[name], **({"key": True} if name in keys else {})} for name in order]
 
 
 def describe(build, character, builds):
@@ -1333,9 +1284,6 @@ def describe(build, character, builds):
     # Everything bought until the first measured wave belongs to the first phase.
     phase = [sorted(more, key=lambda s: -more[s]) for more in (early["bought"], middle["added"], late["added"])]
     items, avoid = pick_items(build, character) if mode.endless else simulated_items(build, character)
-    extra = helpful(build, character, items, avoid)
-    shown = {i["name"] for i in extra[:helpful_items.MOST]}
-    items = {part: [n for n in names if n not in shown] for part, names in items.items()}
     later = late_weapon(build, character)
 
     single, crowd, _ = damage(loadout, late["stats"], profile)
@@ -1388,7 +1336,7 @@ def describe(build, character, builds):
             "start": start,
             "weapons": [{"name": w["name"], "count": n} for w, n in weapons],
             "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
-            "lateWeapons": later, "upgrades": order, "targets": targets, "items": items, "helpful": extra,
+            "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
             "avoidStats": unused, "avoidItems": avoid, **({"tardigrade": advice} if (advice := tardigrade_advice(build, character)) else {}),
             "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": [f"{action}: {what}" for action, what in todo]}
                        for point, percent, (waves, goal, todo) in zip(mode.points[-mode.measured:], phase_strength(build, builds), (
@@ -1398,10 +1346,10 @@ def describe(build, character, builds):
                            ("6 to 14", "Growth and defense", second), ("15 to 20", "Survival", third)))],
             "stats": stat_table(build, profile), "upgradeCount": sum(late["bought"].values()) + SPECIAL_COST * len(late["special"]),
             "why": figures}
-    shop = shop_targets(page, character)
-    for part in ("tagged", "more"):  # the shop grid already holds what the page needs from these lists
+    shop = shop_targets(page, character, any("spawn" in w for w, _ in loadout))
+    for part in ("tagged", "more", "measured"):  # the shop grid already holds what the page needs from these lists
         del page["items"][part]
-    return {**page, "helpful": extra[:helpful_items.MOST], "shop": shop}
+    return {**page, "shop": shop}
 
 
 def compute(task):
@@ -1446,11 +1394,14 @@ def main():
         content = {"meta": {"gameVersion": DATA["statistics"]["gameVersion"], "generated": date.today().isoformat(),
                             "waves": [point["wave"] for point in chosen.points[-chosen.measured:]],
                             "expansions": sorted({c["set"] for c in DATA["characters"]} - {"base"}),
+                            "tierWaves": [1, *(first for first, _, _ in economy.CHANCES)],
                             "thresholds": {"thirdBuild": WEAK_THIRD, "strong": STRONG, "average": AVERAGE}},
                    "notice": "Worked out from the game statistics. Not tested in the game.",
                    "strength": "Strength multiplies the estimated damage by the estimated survival.",
                    "characters": [done[c["name"]] for c in DATA["characters"] if c["name"] in done]}
-        path.write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        text = json.dumps(content, ensure_ascii=False, indent=1)
+        text = re.sub(r'\{\s*("name": "[^"]*"),\s*("reason": "[^"]*")(?:,\s*("key": true))?\s*\}', lambda m: "{" + ", ".join(filter(None, m.groups())) + "}", text)
+        path.write_text(text + "\n", encoding="utf-8")  # one line for each item of the shop targets
 
 
 if __name__ == "__main__":

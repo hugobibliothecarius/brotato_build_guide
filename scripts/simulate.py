@@ -254,8 +254,11 @@ def offered_items(character, copies):
     return out
 
 
-def play(copies, character, seed):
-    """One run: what each item bought adds to the final score, and the gain of each item seen."""
+def play(copies, character, seed, compared=None):
+    """One run: what each item bought adds to the final score, and the gain of each item seen.
+
+    compared receives the gain of every item of a tier in one shop, whether or not the shop offers it: {name: [times, combat, economy]}.
+    """
     rng, state, items = random.Random(seed), State(copies, character), offered_items(character, copies)
     harvesting = state.profile.get("stats", {}).get("Harvesting", 0)
     purse = experience = levels = 0
@@ -289,6 +292,12 @@ def play(copies, character, seed):
         unit, shop = max(1e-3, state.best_upgrade(wave)[0]), Shop(state, wave)
         available = lambda i: state.owned[i["name"]] < min(int(i["limit"] or 9), tune.MOST_COPIES[int(i["tier"])])
         cost = lambda i: economy.price(wave, model.number(i["price"]))
+        if compared is not None and wave in tune.TIER_WAVES.values():
+            before, future = state.goal(wave), state.future(wave, harvesting, experience)
+            for item in items:
+                if tune.TIER_WAVES[int(item["tier"])] == wave and available(item):
+                    combat, later, _ = shop.gain(state, item["name"], before, unit, harvesting, experience, future)
+                    compared[item["name"]] = [a + b for a, b in zip(compared[item["name"]], (1, combat, later))]
         for _ in range(tune.REROLLS + 1):  # the first offer, then the rerolls, paid outside of the purse of the items
             offer = []
             for _ in range(4):
@@ -333,14 +342,14 @@ def linked(character, name):
 
 
 def judge(copies, character, runs=None):
-    """Items of a build, from the simulated runs: key, good, favored, tagged, more, avoid and economy.
+    """Items of a build, from the simulated runs: key, good, favored, tagged, more, avoid, economy, useful and unmeasured.
 
     The key items are those that add the most to the fight. An economy item joins them only when it suits the character.
     """
     runs = runs or tune.RUNS
-    added, seen = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0, 0.0, 0.0])
+    added, seen, compared = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0, 0.0, 0.0]), defaultdict(lambda: [0, 0.0, 0.0])
     for seed in range(runs):
-        for total, one in zip((added, seen), play(copies, character, seed)):
+        for total, one in zip((added, seen), play(copies, character, seed, compared if seed < tune.TIER_RUNS else None)):
             for name, values in one.items():
                 total[name] = [a + b for a, b in zip(total[name], values)]
     kinds = {name: effect["kind"] for name, effect in Shop(State(copies, character), 1).read[LAST].items()}
@@ -350,9 +359,9 @@ def judge(copies, character, runs=None):
     worth = {n: (fight + later if n in suited else fight) / runs for n, (fight, later) in added.items() if n in suited or n not in economic}
     ranked = sorted((n for n in worth if worth[n] > 0), key=lambda n: -worth[n])
     sure = [n for n in ranked if kind(n) != item_effects.AT_MOST]  # a gain without its drawback cannot make a key item
-    unmeasured = [i["name"] for i in offered_items(character, copies)
+    kept = [i["name"] for i in offered_items(character, copies)
                   if kind(i["name"]) == item_effects.UNKNOWN and set(i["tags"]) <= ECONOMY_TAGS and linked(character, i["name"])]
-    core = sure[:tune.KEY_ITEMS - len(unmeasured)] + unmeasured
+    core = sure[:tune.KEY_ITEMS - len(kept)] + kept
     good = [n for n in ranked if n not in core][:4]
     mean = {n: (fight + later) / times for n, (times, fight, later) in seen.items()}
     favored = [n for n in sorted(mean, key=lambda n: -mean[n] / model.number(model.ITEMS[n]["price"]))
@@ -362,7 +371,14 @@ def judge(copies, character, runs=None):
     # The next items that the shop favors, by the gain when the shop offers them: a rare item is seldom bought in the runs.
     tagged = sorted(favored[4:], key=lambda n: -mean[n])[:tune.MORE_ITEMS]
     more = [n for n in ranked if n not in core + good + favored[:4] + tagged][:tune.MORE_ITEMS]
-    return SimpleNamespace(core=core, good=good, favored=favored[:4], tagged=tagged, more=more, avoid=avoid,
+    # What each item adds in one shop, and its price, both in tier II upgrades. item_rules.py decides from it what the page shows.
+    def measure(name, times, fight, later):
+        wave, price = tune.TIER_WAVES[int(model.ITEMS[name]["tier"])], model.number(model.ITEMS[name]["price"])
+        return SimpleNamespace(name=name, gain=(fight + later) / times, price=economy.price(wave, price) / economy.price(wave, tune.UPGRADE_PRICE),
+                               kind=kind(name), income=later > fight)
+
+    measured = [measure(name, *values) for name, values in compared.items()]
+    return SimpleNamespace(core=core, measured=measured, good=good, favored=favored[:4], tagged=tagged, more=more, avoid=avoid,
                            economy=sorted(economic - suited, key=lambda n: -sum(added[n]))[:6], worth=worth)
 
 
