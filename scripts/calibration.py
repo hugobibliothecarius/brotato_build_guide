@@ -28,3 +28,4 @@ MOST_COPIES = {1: 3, 2: 2, 3: 1, 4: 1}    # copies bought of an item, by tier
 REROLLS = 2                        # in each shop
 RUNS = 100                         # simulated runs for one build
 KEY_ITEMS = 8
+MORE_ITEMS = 16                    # other items with a gain, kept to fill the shop grid

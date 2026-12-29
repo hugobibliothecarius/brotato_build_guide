@@ -333,7 +333,7 @@ def linked(character, name):
 
 
 def judge(copies, character, runs=None):
-    """Items of a build, from the simulated runs: key, good, favored, avoid and economy.
+    """Items of a build, from the simulated runs: key, good, favored, tagged, more, avoid and economy.
 
     The key items are those that add the most to the fight. An economy item joins them only when it suits the character.
     """
@@ -358,7 +358,11 @@ def judge(copies, character, runs=None):
     favored = [n for n in sorted(mean, key=lambda n: -mean[n] / model.number(model.ITEMS[n]["price"]))
                if mean[n] > 0 and kind(n) != item_effects.UNKNOWN and set(model.ENTRIES[character]["tags"]) & set(model.ITEMS[n]["tags"])]
     avoid = [n for n in sorted(mean, key=mean.get) if mean[n] < 0 and kind(n) in (item_effects.EXACT, item_effects.AT_MOST)][:3]
-    return SimpleNamespace(core=core, good=good, favored=[n for n in favored if n not in core + good][:4], avoid=avoid,
+    favored = [n for n in favored if n not in core + good]
+    # The next items that the shop favors, by the gain when the shop offers them: a rare item is seldom bought in the runs.
+    tagged = sorted(favored[4:], key=lambda n: -mean[n])[:tune.MORE_ITEMS]
+    more = [n for n in ranked if n not in core + good + favored[:4] + tagged][:tune.MORE_ITEMS]
+    return SimpleNamespace(core=core, good=good, favored=favored[:4], tagged=tagged, more=more, avoid=avoid,
                            economy=sorted(economic - suited, key=lambda n: -sum(added[n]))[:6], worth=worth)
 
 
@@ -366,4 +370,4 @@ if __name__ == "__main__":
     for name in sys.argv[1:]:
         build = model.compute((name, "danger-5"))["builds"][0]
         found = judge([(model.WEAPONS[w["name"]], w["count"]) for w in build["weapons"]], name)
-        print(name, build["name"], *(f"\n  {part}: {', '.join(getattr(found, part))}" for part in ("core", "good", "favored", "avoid", "economy")))
+        print(name, build["name"], *(f"\n  {part}: {', '.join(getattr(found, part))}" for part in ("core", "good", "favored", "tagged", "more", "avoid", "economy")))

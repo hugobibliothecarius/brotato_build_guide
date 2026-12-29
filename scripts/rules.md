@@ -152,20 +152,27 @@ The first three items are judged with the structures already recommended to the 
 
 ### Shop targets
 
-A page shows one list of 10 to 12 items to buy, in order of priority. `shop_targets` in `generate_builds.py` makes the list:
+A page shows one list of 24 items to buy, in order of priority. `shop_targets` in `generate_builds.py` makes the list. The first 12 places follow these rules:
 
 1. The key items come first, up to eight.
 2. Tractor always appears for Farmer and Entrepreneur on Danger 5. This choice is made by hand.
 3. Tardigrade follows when it passes its test.
 4. The helpful items, the items that the shop favors and the items that bring materials or experience take turns for the other places.
 
-A dot marks the items that share a tag with the character. The tooltip of each item gives its reason. Up to four more items are kept for a reader who leaves an expansion out.
+The next 12 places offer more choices, in this order:
+
+1. The other items that add to the fight, then the other items that the shop favors.
+2. Medal, Wings and Alien Tongue for Explorer. This choice is made by hand.
+3. In turns, the other helpful items, the other items that share a tag with the character, and the next items by their gain.
+
+An item of these last places can have a gain below its price. A dot marks the items that share a tag with the character. The tooltip of each item gives its reason. Up to six more items are kept for a reader who leaves an expansion out.
 
 ### Helpful items
 
 `helpful_items.py` links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score, and appear among the shop targets.
 
-- Up to five items are chosen, with at most three for the weaknesses when tags can fill the other places.
+- Up to five items take part in the first 12 places of the shop targets, and up to six others in the next places.
+- Among the first five, at most three are for the weaknesses when tags can fill the other places.
 - For a lowered stat, such as -40% Damage, the item is the one that raises this stat the most for its price. Nothing appears when a key item already raises it.
 - An item is left out when the character cannot buy it, does not benefit from it, or loses more than one tier II upgrade with its drawbacks.
 

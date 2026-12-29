@@ -112,7 +112,7 @@ function withTerms(text) {
 }
 /* Help on the sections. renderCharacter and renderBuild add the texts that depend on the character. */
 const HELP = {
-  shop: "In order of priority. The first items add the most to the fight. The last ones offset a weakness, suit the character, or bring materials.</p><p>I to IV: tier of the item.</p><p>● The shop offers it more often to this character.",
+  shop: "In order of priority. The first items add the most to the fight. The next ones offset a weakness, suit the character, or bring materials. The last ones are other good choices.</p><p>I to IV: tier of the item.</p><p>● The shop offers it more often to this character.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name, reason) {
   const weapon = game.weapons[name];
@@ -192,7 +192,7 @@ function renderList() {
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
-const SHOP_ITEMS = 12, AVOID_ITEMS = 3, LABEL_LENGTH = 32;
+const SHOP_ITEMS = 24, AVOID_ITEMS = 3, LABEL_LENGTH = 32;
 
 /* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
 function mainEffects(character) {

@@ -8,7 +8,8 @@ Lower values of a stat, such as -40% Damage, are not in NEEDS: the calculation f
 """
 import re
 
-MOST = 5              # items shown
+MOST = 5              # items that take turns with the other lists for the first places
+MORE = 6              # items kept after them
 FROM_WEAKNESSES = 3   # of which weaknesses, when tags can fill the other places
 
 GIVES = {
@@ -153,10 +154,11 @@ def pace(effect):
     return " per wave" if "at the end of a wave" in effect else " per level" if "when you level up" in effect else ""
 
 
-def choose(offsets, tags, usable):
+def choose(offsets, tags, usable, fresh):
     """The items to show: [(item, reason)]. One item for each weakness, then one for each tag, then second choices.
 
-    offsets and tags are lists of (reason, items). usable tells whether this build can buy an item.
+    offsets and tags are lists of (reason, items). usable tells whether this build can buy an item,
+    and fresh whether the other lists leave it out.
     """
     picked, reasons = [], {}
 
@@ -173,6 +175,11 @@ def choose(offsets, tags, usable):
     take(offsets, FROM_WEAKNESSES if any(usable(i) for _, items in tags for i in items) else MOST)
     take(tags, MOST)
     take(offsets, MOST)
+    # The next ones come from the needs without an item, then from the second choices, without what the other lists show.
+    can_buy, usable = usable, lambda name: can_buy(name) and fresh(name)
+    served = set(reasons.values())
+    take([group for group in offsets + tags if group[0] not in served], MOST + MORE)
+    take(offsets + tags, MOST + MORE)
     return [(item, reasons[item]) for item in picked]
 
 

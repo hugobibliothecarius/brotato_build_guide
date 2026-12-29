@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from generate_builds import ALWAYS_SHOWN, CHARACTERS, MODES, SHOP_ITEMS, slot_count, use
+from generate_builds import ALSO_SHOWN, ALWAYS_SHOWN, CHARACTERS, MODES, SHOP_ITEMS, slot_count, use
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 OTHER_STATS = {"Curse", "Knockback", "Evolution", "Weapon Range"}
@@ -55,10 +55,12 @@ def check(data, builds):
                 if item not in items:
                     problems.append(f"{where}: unknown item {item}")
             shop = [entry["name"] for entry in build["shop"]]
-            if len(shop) < SHOP_ITEMS - 2 or len(set(shop)) < len(shop) or set(shop) & set(build["avoidItems"]):
+            if len(shop) < SHOP_ITEMS or len(set(shop)) < len(shop) or set(shop) & set(build["avoidItems"]):
                 problems.append(f"{where}: the shop grid has {len(shop)} items, or an item twice, or an item to avoid")
             if not set(ALWAYS_SHOWN.get(name, ())) <= set(shop[:SHOP_ITEMS]) and build["mode"] == "danger-5":
                 problems.append(f"{where}: an item that the page always shows is missing")
+            if not set(ALSO_SHOWN.get(name, ())) <= set(shop[:SHOP_ITEMS]):
+                problems.append(f"{where}: an item chosen by hand is missing")
             advised = build["items"]["core"] + build["items"]["good"]
             if twice := {n for n in advised if advised.count(n) > 1} | set(advised) & set(build["avoidItems"]):
                 problems.append(f"{where}: listed twice, or advised and avoided: {', '.join(sorted(twice))}")

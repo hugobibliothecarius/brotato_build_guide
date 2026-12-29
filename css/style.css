@@ -231,7 +231,7 @@ tbody td:last-child { color: var(--value); font-weight: 600; }
 
 @media (max-width: 339px) { table { letter-spacing: -0.03em; } }
 
-/* Wider screen: two columns under the tabs, six items in a row, and the name on the same line as the modes. */
+/* Wider screen: two columns under the tabs, six items in a row, eight when the longest names fit, and the name on the same line as the modes. */
 @media (min-width: 640px) {
   .app, .footer { max-width: 880px; }
   .controls { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; background: var(--bg); }
@@ -250,3 +250,5 @@ tbody td:last-child { color: var(--value); font-weight: 600; }
   .plan dl div { grid-template-columns: 1fr; gap: 0; }
   .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (min-width: 840px) { .shop { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
