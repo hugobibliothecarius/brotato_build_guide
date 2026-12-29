@@ -1,5 +1,6 @@
 /* Two screens, designed for a phone of 360 px: the grid of characters, then the plan of one character.
-   Three sizes of text: 11 px for the titles of the sections, 15 px for the main values, 13 px for the rest. Thin lines separate the sections. A gray background means that the element can be clicked. What is only read stays on the black of the page. Every touch target is at least 44 px high. */
+   Three sizes of text: 12 px for the titles of the sections, 15 px for the main values, 13 px for the rest.
+   Four levels of color: gold for the structure (titles of the sections, active tab, star), white for the key data, light gray for the labels, dark gray for the lines and the controls. A gray background means that the element can be clicked. What is only read stays on the black of the page. Every touch target is at least 44 px high. */
 
 /* Lilita One, SIL Open Font License 1.1 (assets/fonts/OFL.txt), for headings only. */
 @font-face {
@@ -17,12 +18,13 @@
   --surface-alt: #242429;
   --mode: #3f3f46;
   --text: #f4f4f5;
+  --value: #ffffff;
   --text-muted: #a1a1aa;
   --text-dim: #8b8b95;
   --control: #71717a;
   --line: #27272a;
-  --rule: #1c1c20;
-  --accent: #e5a93c;
+  --rule: #222226;
+  --accent: #eab308;
   --pos: #6ee79a;
   --neg: #f87171;
   --neu: #c4c4cc;
@@ -43,10 +45,14 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 -app
 h1, h2, h3, h4, p, dl, dd { margin: 0; }
 h1 { font: 400 20px/1.2 "Lilita One", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 #title { font-size: 24px; }
-h3 { margin-bottom: 12px; color: var(--text-dim); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+h3 { color: var(--accent); font-size: 12px; font-weight: 700; line-height: 18px; letter-spacing: 0.08em; text-transform: uppercase; }
+/* A thin line under the title of each section. */
+h3, .heading { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.heading h3 { margin: 0; padding: 0; border: 0; }
 h4 { font-size: 15px; font-weight: 600; }
 ol, ul { margin: 0; padding: 0; list-style: none; }
-a { color: var(--accent); text-underline-offset: 2px; }
+a { color: var(--text-muted); text-underline-offset: 2px; }
+a:hover { color: var(--text); }
 button { font: inherit; color: inherit; }
 .muted { color: var(--text-muted); }
 .small { font-size: 13px; }
@@ -116,11 +122,11 @@ button { font: inherit; color: inherit; }
 .hint-icons { display: flex; align-items: center; gap: 2px; min-height: 24px; color: var(--text-muted); font-size: 13px; }
 .hint { margin: -4px 0 12px; }
 .block { padding: 16px 0; }
-.block + .block { border-top: 1px solid var(--rule); }
+.block + .block { padding-top: 4px; }
 .summary-grid { display: grid; gap: 16px 32px; }
 .weapons { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .weapons li { display: flex; align-items: center; gap: 12px; }
-.weapons strong { font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.weapons strong { color: var(--value); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
 .weapons.many { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 16px; }
 .weapon { position: relative; display: flex; flex: none; min-width: 24px; min-height: 20px; }
 .count { position: absolute; right: -4px; bottom: -2px; padding: 0 4px; border-radius: 6px; background: var(--bg); font-size: 13px; font-weight: 700; line-height: 17px; }
@@ -128,17 +134,18 @@ button { font: inherit; color: inherit; }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; counter-reset: stat; }
 .stats li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; counter-increment: stat; }
 .stats li > span:first-child::before { content: counter(stat); display: inline-block; width: 14px; color: var(--text-dim); font-size: 13px; }
-.stats strong { font-weight: 600; }
+.stats li { color: var(--text-muted); }
+.stats strong { color: var(--value); font-weight: 600; }
 
 /* Items to buy: one grid of equal columns, whatever the length of the names. The tier is the color of the frame, with a small number. */
 .shop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; }
 .shop button, .avoid button { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 44px; color: var(--text-muted); font-size: 13px; line-height: 1.2; text-decoration: none; cursor: help; }
 .shop button { flex-direction: column; width: 100%; height: 100%; text-align: center; }
 .shop button:hover, .avoid button:hover { color: var(--text); }
-.favored { position: absolute; top: 3px; left: 3px; width: 8px; height: 8px; border: 1px solid var(--bg); border-radius: 50%; background: var(--accent); }
+.favored { position: absolute; top: 3px; left: 3px; width: 8px; height: 8px; border: 1px solid var(--bg); border-radius: 50%; background: var(--value); }
 /* Items to avoid: a thinner row, with a sign and a word. */
 .avoid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 4px; margin-top: 8px; }
-.avoid h3 { margin: 0; text-align: center; }
+.avoid h3 { margin: 0; padding: 0; border: 0; color: var(--text-muted); font-weight: 600; text-align: center; }
 .avoid h3 span { color: var(--neg); }
 .avoid ul { display: contents; }
 .avoid li { align-self: start; }
@@ -151,10 +158,10 @@ button { font: inherit; color: inherit; }
 .tier { color: var(--tier); font-size: 13px; font-weight: 600; }
 .phases { display: flex; flex-wrap: wrap; gap: 8px 40px; }
 .phases li { display: flex; flex-direction: column; font-size: 13px; line-height: 1.35; }
-.phases strong { font-size: 15px; font-weight: 600; }
-.state-pos, .state-pos strong { color: var(--pos); }
-.state-neu, .state-neu strong { color: var(--neu); }
-.state-neg, .state-neg strong { color: var(--neg); }
+.phases strong { color: var(--value); font-size: 15px; font-weight: 600; }
+.labels .state-pos, .state-pos [aria-hidden] { color: var(--pos); }
+.labels .state-neu, .state-neu [aria-hidden] { color: var(--neu); }
+.labels .state-neg, .state-neg [aria-hidden] { color: var(--neg); }
 .note { margin-top: 8px; font-size: 13px; }
 
 /* Details, closed at first: what helps during a run, then the technical data in small text. */
@@ -166,11 +173,12 @@ details[open] summary::after { content: "↑" / ""; }
 .close-details { color: var(--text-muted); font-size: 13px; font-weight: 500; }
 .details-body > * { margin-top: 24px; }
 .plan > li + li { margin-top: 14px; }
-.plan h4 .muted { font-weight: 400; }
+.plan h4 { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); color: var(--value); }
+.plan h4 .muted { font-size: 13px; font-weight: 400; }
 .plan dl { margin-top: 4px; }
 .plan dl div { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 2px 0; font-size: 13px; }
-.plan dt { font-weight: 600; }
-.plan dd { color: var(--text-muted); }
+.plan dt { color: var(--text-muted); }
+.plan dd { color: var(--value); font-weight: 500; }
 .tier-values { display: inline-grid; flex: none; grid-template-columns: repeat(4, 3.6ch); gap: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .tier-values span { color: color-mix(in srgb, var(--tier) 75%, var(--bg)); }
 .tier-values .t4 { color: var(--tier); font-weight: 700; }
@@ -180,7 +188,8 @@ tbody tr { border-top: 1px solid var(--line); }
 th:first-child { padding-left: 0; text-align: left; }
 td:last-child, th:last-child { padding-right: 0; }
 thead th { color: var(--text-dim); font-weight: 500; }
-tbody th { font-weight: 600; }
+tbody th { color: var(--text-muted); font-weight: 400; }
+tbody td:last-child { color: var(--value); font-weight: 600; }
 .notes { display: grid; gap: 12px 32px; color: var(--text-dim); font-size: 13px; }
 .notes p + p { margin-top: 6px; }
 .notes .muted { color: inherit; }

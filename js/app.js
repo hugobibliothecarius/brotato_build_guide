@@ -91,7 +91,7 @@ const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
 /* A stat to raise: its rank, the value to reach, then what an upgrade of each tier gives. */
 function statRow(stat, target) {
   const values = game.upgrades[stat].tiers.map((v, t) => '<span class="t' + (t + 1) + '" title="Tier ' + ROMAN[t + 1] + '">+' + v + "</span>").join("");
-  return "<li><span><strong>" + escapeHtml(stat) + " " + escapeHtml((target || "").replace(/^(.*) \(cap\)$/, "max $1")) + '</strong></span><span class="tier-values">' + values + "</span></li>";
+  return "<li><span>" + escapeHtml(stat) + (/\(cap\)$/.test(target) ? " max" : "") + " <strong>" + escapeHtml((target || "").replace(" (cap)", "")) + '</strong></span><span class="tier-values">' + values + "</span></li>";
 }
 
 /* Terms: each weapon or item named in a text, singular or plural, opens a tooltip. */
