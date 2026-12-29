@@ -11,7 +11,7 @@ The guide is available at [hugobernier.info/brotato_build_guide](https://hugober
 - Two modes: Danger 5 and Endless
 - Two or three builds for each character and each mode, in tabs, from the strongest to the weakest
 - Weapons and class bonuses, stats to raise with the value of each upgrade tier, and strength at three waves
-- Shop targets: every useful item to buy, by tier and by priority, with the reason in a tooltip, and three items to avoid
+- Shop targets: every useful item to buy, by tier, the key items first, with the reason in a tooltip, and three items to avoid
 - A search among all the items of the shop, which tells whether the open build wants the item found
 - A plan by waves, the origin of each stat and the technical notes, under “Details”
 - Colors that always come with a sign and a word

@@ -137,7 +137,7 @@ button { font: inherit; color: inherit; }
 .stats li { color: var(--text-muted); }
 .stats strong { color: var(--value); font-weight: 600; }
 
-/* Items to buy, by tier: grids of equal columns, whatever the length of the names. The tier is the color of the frame, with a small number. */
+/* Items to buy, by tier: grids of equal columns, whatever the length of the names. */
 .tiers { display: grid; gap: 12px 32px; }
 .tiers h4 { margin-bottom: 8px; }
 .tiers h4 .tier { font-size: 15px; }
@@ -145,7 +145,15 @@ button { font: inherit; color: inherit; }
 .shop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; }
 .shop button, .avoid button { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 44px; color: var(--text-muted); font-size: 13px; line-height: 1.2; text-decoration: none; cursor: help; }
 .shop button { flex-direction: column; width: 100%; height: 100%; text-align: center; }
-.shop .key { color: var(--value); font-weight: 600; }
+/* A key item: a white and thicker frame, with the word KEY on its lower edge. The title of the tier already gives the color of the tier. */
+.shop .frame, .sample { border-color: var(--mode); }
+.shop button { gap: 9px; }
+.shop .key { border: 2px solid var(--value); }
+.key-tag { position: absolute; bottom: -8px; left: 50%; padding: 0 4px; border-radius: 4px; background: var(--value); color: var(--bg); font-size: 11px; font-weight: 700; line-height: 14px; transform: translateX(-50%); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; color: var(--text-muted); font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sample { width: 22px; height: 22px; border: 1px solid var(--mode); border-radius: 6px; background: var(--surface); }
+.legend .key-tag, .legend .favored { position: static; transform: none; }
 .shop [hidden] { display: none; }
 .more { display: block; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
 .more:hover { background: var(--surface-alt); color: var(--text); }
@@ -154,7 +162,7 @@ button { font: inherit; color: inherit; }
 /* Search of an item: the answer for the build replaces the tiers, in plain view, without a tooltip.
    The block keeps the height of the screen, so that the field stays in place above the keyboard of a phone. */
 .block.searching { min-height: 100vh; min-height: 100svh; }
-.searching .tiers, .searching .avoid { display: none; }
+.searching .legend, .searching .tiers, .searching .avoid { display: none; }
 #item-found:not(:empty) { margin-bottom: 8px; }
 .results li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 13px; }
 .results .frame { flex: none; }
