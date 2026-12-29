@@ -12,7 +12,7 @@ DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 LEAST_ITEMS = 24   # in the shop grid of a build
 # Test cases for item_rules.py: items that players expect. They are never added by hand. When one is missing, a rule needs a correction.
 EXPECTED = {"Explorer": ("Boxing Glove", "Lemonade", "Metal Detector", "Pocket Factory", "Coupon", "Medal", "Wings", "Alien Tongue",
-                         "Piggy Bank"),
+                         "Piggy Bank", "Baby Gecko"),
             "Engineer": ("Pencil",), "Farmer": ("Tractor",), "Entrepreneur": ("Tractor",)}
 OTHER_STATS = {"Curse", "Knockback", "Evolution", "Weapon Range"}
 

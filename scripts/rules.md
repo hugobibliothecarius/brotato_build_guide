@@ -156,7 +156,7 @@ A page shows the items to buy by tier. The wave next to a tier is the first shop
 
 The key items, up to eight, are always there, and so are the items that the lists of the build hold. Another item is there when one of these rules calls for it. The tooltip gives the first rule that applies:
 
-1. Weakness or special rule: the text of the item answers an effect of the character. Example: Metal Detector answers -50% materials dropped. The table `NEEDS` links the texts.
+1. Weakness or special rule: the text of the item answers an effect of the character. Example: Metal Detector answers -50% materials dropped. The table `NEEDS` links the texts. An effect that the game words in several ways counts the same. Example: Baby Gecko, which attracts materials, answers +33% Map Size like a longer pickup range.
 2. Lowered stat: the item raises a stat that the character lowers. Example: Coffee answers -40% Attack Speed.
 3. Tag: the item shares a tag with the character. An item with the Structure tag also suits a build that raises Engineering or whose weapons place structures.
 4. Price: the gain of the item is worth its price.
@@ -170,6 +170,7 @@ Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules
 These rules leave an item out:
 
 - The character cannot buy the item, or the item is under “Avoid”.
+- The item comes from an expansion and the character does not come from the same one. The calculation does not evaluate it. The item search says so.
 - An effect of the character makes the item useless. Examples: healing items for Golem, and Piggy Bank for Entrepreneur, who loses all materials at the start of waves. The table `USELESS` links the texts.
 - The calculation measures a larger loss, or a loss for an item without a link to the character.
 - In Endless, the item stops working at wave 20 or only raises Harvesting. Items that hurt the character every second are also left out.

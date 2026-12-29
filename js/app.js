@@ -111,13 +111,14 @@ const avoidReason = name => name === "Tardigrade" ? "self-damage breaks its prot
    The items without a price, such as Broken Mirror, never come from the shop. */
 const RESULTS = 10;
 let shownBuild = null;
-const VERDICTS = { buy: ["pos", "✓", "Recommended"], avoid: ["neg", "✕", "Avoid"], no: ["muted", "–", "Not recommended for this build"] };
+const VERDICTS = { buy: ["pos", "✓", "Recommended"], avoid: ["neg", "✕", "Avoid"], no: ["muted", "–", "Not recommended for this build"], unknown: ["muted", "?", "Not evaluated for this character"] };
 function verdict(item) {
   const target = shownBuild.shop.find(entry => entry.name === item.name), banned = game.characters[state.character].banned;
   if (!owned(item.set)) return ["no", "Needs the expansion " + EXPANSIONS[item.set] + ", left out by your filters"];
   if (target) return ["buy", target.reason];
   if (banned.items.includes(item.name) || item.tags.some(tag => banned.groups.includes(tag))) return ["no", "The shop does not offer it to this character"];
   if (avoidedBy(shownBuild).includes(item.name)) return ["avoid", avoidReason(item.name)[0].toUpperCase() + avoidReason(item.name).slice(1)];
+  if (!["base", game.characters[state.character].set].includes(item.set)) return ["unknown", "The guide evaluates the items of an expansion only for the characters of this expansion"];
   return ["no", "No rule of this guide calls for it"];
 }
 function resultRow(item) {

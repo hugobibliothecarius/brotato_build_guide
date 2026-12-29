@@ -15,11 +15,13 @@ INCOME = r"^\+\d+%? (of your )?materials?\b|^Gain .*materials|gain 1 material|do
 PRICES = r"^-\d+% (Items|Reroll) Price|free reroll|^Gain .*materials from recycling items"
 EXPERIENCE = r"^\+\d+% XP Gain"
 SLOWER_ENEMIES = r"^-\d+% Enemy Speed|of their speed|slow(s|ed)\b.*(enem|by \d+%)|enem.*\bslow(s|ed)\b"
-PROTECTION = r"block projectiles|gets targeted by enemies instead|Nullifies the damage"
+PROTECTION = r"block projectiles|gets targeted by enemies instead|Nullifies the damage|do not die when your life reaches 0"
 HEALING = r"chance to heal|\bhealing \d|^Restore|^\+\d+ HP recovered|creates a fruit|dropping fruits"
 CONSUMABLES = r"consumable|fruit"
 TREES = r"\btrees?\b"
-CRATES = r"extra item in a crate"
+CRATES = r"extra item in a crate|dig up a crate"
+GATHERING = r"^\+\d+% pickup range|attract a material|collects materials"
+TOUGH_ENEMIES = r"take \d+% more damage|damage against (bosses|targets above)|enemy's current health|current enemy HP"
 EARLY = "Brings materials or experience: the earlier, the better"
 
 # (effect of the character, reason shown, effect of the item). \1 is the number of the effect of the character.
@@ -37,11 +39,12 @@ NEEDS = [
     (r"You can't heal in any way", "Lost health never returns", PROTECTION),
     (r"HP is not restored between waves", "Health stays low between waves", HEALING),
     (r"(\+\d+%) Enemy Speed", r"Offsets \1 Enemy Speed", SLOWER_ENEMIES),
-    (r"(\+\d+%) Enemy health", r"Offsets \1 Enemy health", r"take \d+% more damage|damage against bosses"),
+    (r"(\+\d+%) Enemy health", r"Offsets \1 Enemy health", TOUGH_ENEMIES),
     (r"(\+\d+%) Enemy damage", r"Offsets \1 Enemy damage", PROTECTION),
     (r"permanent obscuring fog", "Offsets the fog", r"^Fog visibility"),
     (r"(\+\d+%) Enemies$", r"Suits \1 Enemies", r"every current living enemy|slows down nearby enemies"),
-    (r"(\+\d+%) Map Size", r"Suits \1 Map Size", r"^\+\d+% pickup range|collects materials"),
+    (r"(\+\d+%) Map Size", r"Suits \1 Map Size", GATHERING),
+    (r"[Pp]ick(ing)? up a material", "Suits the picked up materials", GATHERING),
     (r"More trees spawn", "Suits the extra trees", TREES),
     (r"picking up a consumable|[Cc]onsumables .*explode", "Suits the consumables", CONSUMABLES),
 ]
@@ -50,12 +53,12 @@ USELESS = [
     (r"dies in One Hit|can't heal in any way|removes materials instead of HP", rf"{HEALING}|{CONSUMABLES}|HP regeneration"),
     (r"fruits are poisoned", r"creates a fruit|dropping fruits"),
     (r"for every living tree|every current living tree", r"destroys trees|Killing a tree|Trees die"),
-    (r"uncollected materials", r"collects materials|attract a material|^\+\d+% pickup range"),
+    (r"uncollected materials", GATHERING),
     (r"every living enemy at the end of a wave", r"when (they|an enemy) dies?|explode|Burning spreads"),
     (r"-100% of your materials", r"of your materials at the start|Materials you have"),
 ]
 USELESS_IN_ENDLESS = r"stops working at wave 20|^Harvesting increases"   # Harvesting falls after wave 20
-HIDDEN = r"^\+\d+% pickup range|chance to instantly attract|^\+\d+ Knockback$|for every current living enemy"
+HIDDEN = rf"{GATHERING}|^\+\d+ Knockback$|for every current living enemy"
 NO_UPGRADES = r"when you level up instead of a stat upgrade"   # experience is measured in upgrades
 # Benefits that depend on the way to play, and the words that the reason adds: (effect of the item, condition).
 CONDITIONS = [
