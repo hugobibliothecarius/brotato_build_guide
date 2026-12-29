@@ -16,7 +16,6 @@ import json
 import math
 import re
 import sys
-from collections import Counter
 from datetime import date
 from multiprocessing import Pool
 from pathlib import Path
@@ -35,7 +34,11 @@ CHECKPOINTS = [{"wave": 5, "tier": 1, "items": 1}, {"wave": 14, "tier": 3, "item
                {"wave": 20, "tier": 4, "items": 20}]
 ENDLESS_WAVES = (30, 40)   # with wave 20, the waves where the two bosses appear together
 LAST_NORMAL = 20
-ECONOMY_SHOWN = 5      # items of the note on the economy, the same for every character
+SHOP_ITEMS = 12        # items of the shop grid of a page
+SHOP_SPARE = 4         # more items, for a reader who leaves an expansion out
+SHOP_KEYS = 8          # places kept for the items that add the most to the fight
+# Items always in the shop grid of these characters on Danger 5. Chosen by hand.
+ALWAYS_SHOWN = {"Farmer": ("Tractor",), "Entrepreneur": ("Tractor",)}
 TOUGHNESS_HALVED = 20 # waves after wave 20 until damage counts twice as much as health, Armor and healing
 MIX_GAIN = 0.02       # score that a second weapon must add to be recommended
 MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones first
@@ -1276,6 +1279,30 @@ def stat_table(build, profile):
     return rows
 
 
+def shop_targets(page, character):
+    """What to buy, in one list: the items that add the most to the fight, then the ones that suit the character.
+
+    Each item comes with the reason that the page shows: [{name, reason}]. The lists of the build take turns for the last places.
+    """
+    items, tags = page["items"], set(ENTRIES[character]["tags"])
+    common = lambda name: " and ".join(sorted(tags & set(ITEMS[name]["tags"]))[:2])
+    fight = [*items["core"], *(items["good"] if mode.endless else ())][:SHOP_KEYS]
+    suited = [(h["name"], f"{h['gives']}. {h['reason']}") for h in page["helpful"]]
+    favored = [(n, f"{common(n)} tag" if common(n) else "Good value for its price") for n in items["favored"]]
+    income = [(n, "Brings materials or experience") for n in items.get("economy", ())]
+    others = [(n, "Also adds to the fight") for n in items["good"]]
+    chosen = [(n, "Key item: among those that add the most to the fight") for n in fight]
+    chosen += [(n, f"{common(n)} tag") for n in ALWAYS_SHOWN.get(character, ()) if not mode.endless]
+    if page.get("tardigrade") == "buy":
+        chosen.append(("Tardigrade", "Blocks one hit per wave"))
+    chosen += [*suited[:1], *favored[:1], *suited[1:2], *income[:1], *suited[2:3], *favored[1:], *others[:1], *income[1:], *suited[3:], *others[1:]]
+    listed = {}
+    for name, reason in chosen:
+        if name not in page["avoidItems"]:
+            listed.setdefault(name, reason)
+    return [{"name": name, "reason": reason} for name, reason in listed.items()][:SHOP_ITEMS + SHOP_SPARE]
+
+
 def describe(build, character, builds):
     entry, profile = ENTRIES[character], CHARACTERS[character]
     early, middle, late = build["runs"][-mode.measured:]
@@ -1335,7 +1362,7 @@ def describe(build, character, builds):
     what = (join(names) if len(names) in (1, 2) else "Six different weapons" if names else "No weapon")
     counts = class_counts(weapons and [({"classes": w["classes"]}, n) for w, n in weapons], profile)
     start = entry["startingWeapons"][0] if profile.get("loadout") == "shop" else weapons[0][0]["name"] if weapons else ""
-    return {"name": build_name(build, profile), "mode": mode.name, "strength": strength(build, builds[0]),
+    page = {"name": build_name(build, profile), "mode": mode.name, "strength": strength(build, builds[0]),
             "requires": sorted({w["set"] for w, _ in weapons} - {"base", entry["set"]}),
             "summary": f"{what}{(' with ' if names else ': ') + means if means else ''}{', protected by ' + join(defense[:2]) if defense else ''}.",
             "start": start,
@@ -1351,6 +1378,7 @@ def describe(build, character, builds):
                            ("6 to 14", "Growth and defense", second), ("15 to 20", "Survival", third)))],
             "stats": stat_table(build, profile), "upgradeCount": sum(late["bought"].values()) + SPECIAL_COST * len(late["special"]),
             "why": figures}
+    return {**page, "shop": shop_targets(page, character)}
 
 
 def compute(task):
@@ -1392,11 +1420,9 @@ def main():
         for result in results[i * len(names):(i + 1) * len(names)]:
             done[result["character"]] = result
             print(chosen.name, result["character"], [(b["name"], b["strength"]) for b in result["builds"]])
-        shared = Counter(name for entry in done.values() for build in entry["builds"] for name in build["items"].get("economy", ()))
         content = {"meta": {"gameVersion": DATA["statistics"]["gameVersion"], "generated": date.today().isoformat(),
                             "waves": [point["wave"] for point in chosen.points[-chosen.measured:]],
                             "expansions": sorted({c["set"] for c in DATA["characters"]} - {"base"}),
-                            "economy": [name for name, _ in shared.most_common(ECONOMY_SHOWN) if ITEMS[name]["set"] == "base"],
                             "thresholds": {"thirdBuild": WEAK_THIRD, "strong": STRONG, "average": AVERAGE}},
                    "notice": "Worked out from the game statistics. Not tested in the game.",
                    "strength": "Strength multiplies the estimated damage by the estimated survival.",

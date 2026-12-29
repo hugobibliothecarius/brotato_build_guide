@@ -10,9 +10,9 @@ The guide is available at [hugobernier.info/brotato_build_guide](https://hugober
 - Favorites, chosen with the star of a character and shown first in the grid
 - Two modes: Danger 5 and Endless
 - Two or three builds for each character and each mode, in tabs, from the strongest to the weakest
-- Weapons and class bonuses, stats to raise, key items with their tier, and strength at three waves
-- Helpful items outside the score, which offset the weaknesses of the character, under “Details”
-- A plan by waves, options to avoid, the parameters of the calculation and the origin of each stat, under “Details”
+- Weapons and class bonuses, stats to raise with the value of each upgrade tier, and strength at three waves
+- Shop targets: 10 to 12 items to buy, by priority, with the reason in a tooltip, and three items to avoid
+- A plan by waves, the origin of each stat and the technical notes, under “Details”
 - Colors that always come with a sign and a word
 - An address for each character and each build, such as `#crazy`, `#crazy--six-claws` and `#endless/crazy`
 

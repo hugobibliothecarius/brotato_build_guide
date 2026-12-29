@@ -65,10 +65,8 @@ function icon(part, name, className = "") {
   if (place === undefined || place === null) return "";
   return '<span class="icon ' + className + '" aria-hidden="true" style="--x:' + place % icons.columns + ";--y:" + Math.floor(place / icons.columns) + '"></span>';
 }
-const row = (start, body, end = "") => '<li class="item">' + start + '<div class="item-body">' + body + "</div>" + end + "</li>";
 const tierBadge = tier => '<span class="tier t' + tier + '">' + ROMAN[tier] + "</span>";
 const note = text => text ? '<p class="muted small">' + escapeHtml(text) + "</p>" : "";
-const rank = n => '<span class="rank" aria-hidden="true">' + n + "</span>";
 const unlock = thing => /^(|-|default|unlocked by default)$/i.test(thing.unlockedBy) ? "" : note("Unlock: " + thing.unlockedBy);
 const expansion = thing => thing.set === "base" ? "" : note(EXPANSIONS[thing.set]);
 
@@ -80,17 +78,20 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return '<li><span class="weapon">' + icon("weapons", name, size) + '<span class="count">' + count + "×</span></span><strong>" + term(name, name) + "</strong></li>";
 }
-/* An item looks the same everywhere: its tier is a color and a small number. */
-const keyItem = item => '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '"><span class="frame">' + icon("items", item.name, "medium") + tierBadge(item.tier) +
-  '</span><span class="item-name">' + escapeHtml(item.name) + "</span></button></li>";
-/* An item outside the score: what it brings, then why this character needs it. */
-const helpfulItem = ({ name, gives, reason }) => keyItem(game.items[name]).replace("</li>", '<p>' + escapeHtml(gives) + '<br><span class="muted">' + escapeHtml(reason) + "</span></p></li>");
+/* An item of the shop: its tier is a color and a small number, and a dot means that the shop favors it for this character.
+   The tooltip gives the reason. */
+function shopItem(item, reason, favored) {
+  return '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame">' + icon("items", item.name, "medium") +
+    (favored ? '<span class="favored" aria-hidden="true"></span>' : "") + tierBadge(item.tier) + '</span><span class="item-name">' + escapeHtml(item.name) + "</span>" +
+    (favored ? '<span class="visually-hidden">, favored by the shop</span>' : "") + "</button></li>";
+}
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
   .map(c => note("6 " + c + ": " + game.classes[c].bonuses[6])).join("");
-function upgradeRow(stat, i) {
+/* A stat to raise: its rank, the value to reach, then what an upgrade of each tier gives. */
+function statRow(stat, target) {
   const values = game.upgrades[stat].tiers.map((v, t) => '<span class="t' + (t + 1) + '" title="Tier ' + ROMAN[t + 1] + '">+' + v + "</span>").join("");
-  return row(rank(i + 1), "<strong>" + escapeHtml(stat) + "</strong>", '<span class="value tier-values small">' + values + "</span>");
+  return "<li><span><strong>" + escapeHtml(stat) + " " + escapeHtml((target || "").replace(/^(.*) \(cap\)$/, "max $1")) + '</strong></span><span class="tier-values">' + values + "</span></li>";
 }
 
 /* Terms: each weapon or item named in a text, singular or plural, opens a tooltip. */
@@ -111,14 +112,14 @@ function withTerms(text) {
 }
 /* Help on the sections. renderCharacter and renderBuild add the texts that depend on the character. */
 const HELP = {
-  helpful: "Items that offset a weakness or suit the character. They do not count in the strength or in the order of the builds.",
+  shop: "In order of priority. The first items add the most to the fight. The last ones offset a weakness, suit the character, or bring materials.</p><p>I to IV: tier of the item.</p><p>● The shop offers it more often to this character.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
-function tooltipHtml(name) {
+function tooltipHtml(name, reason) {
   const weapon = game.weapons[name];
   if (!weapon) {
     const item = game.items[name];
     return '<p class="title">' + tierBadge(item.tier) + icon("items", name) + "<strong>" + escapeHtml(name) + "</strong></p>" +
-      item.effects.map(e => "<p>" + escapeHtml(e) + "</p>").join("") + expansion(item) + unlock(item);
+      item.effects.map(e => "<p>" + escapeHtml(e) + "</p>").join("") + (reason ? '<p class="reason">' + escapeHtml(reason) + ".</p>" : "") + expansion(item) + unlock(item);
   }
   const tiers = Object.keys(weapon.tiers);
   return '<p class="title">' + icon("weapons", name) + "<strong>" + escapeHtml(name) + '</strong> <span class="muted">' + escapeHtml(weapon.classes.join(", ")) + "</span></p>" +
@@ -132,7 +133,7 @@ function showTooltip(button) {
   hideTooltip();
   openTerm = button;
   const tip = $("tooltip");
-  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" : tooltipHtml(button.dataset.term);
+  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" : tooltipHtml(button.dataset.term, button.dataset.reason);
   tip.hidden = false;
   button.setAttribute("aria-describedby", "tooltip");
   /* Below the term, or above it when the space is too small. */
@@ -191,7 +192,7 @@ function renderList() {
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
-const STATS_SHOWN = 6, KEY_ITEMS = 8, LABEL_LENGTH = 32;
+const SHOP_ITEMS = 12, AVOID_ITEMS = 3, LABEL_LENGTH = 32;
 
 /* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
 function mainEffects(character) {
@@ -211,13 +212,11 @@ function renderCharacter(entry) {
   $("name").textContent = entry.character;
   $("portrait").innerHTML = icon("characters", entry.character, "large");
   $("labels").innerHTML = mainEffects(character).map(([tone, e]) => '<li class="state-' + TONES[tone][1] + '">' + TONES[tone][2] + " " + escapeHtml(e) + "</li>").join("");
-  $("origin").textContent = (EXPANSIONS[character.set] || "Base game") + ". " + character.unlockedBy + ".";
-  HELP.favored = "Item tags: " + escapeHtml(character.tags.join(", ")) + ". Each item in the shop has a 5% chance to come from them.</p><p>These items have the best value for this build among the items with these tags.";
-  $("effects").innerHTML = Object.entries(TONES).map(([tone, [title, color, sign]]) => {
-    const effects = character.effects.filter((e, i) => character.tones[i] === tone);
-    return effects.length ? '<div><h4 class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + title + "</h4><ul>" +
-      effects.map(e => "<li>" + withTerms(e) + "</li>").join("") + "</ul></div>" : "";
-  }).join("");
+  $("effects").innerHTML = "<p><strong>" + escapeHtml(entry.character) + ".</strong> " + escapeHtml((EXPANSIONS[character.set] || "Base game") + ". " + character.unlockedBy) + ".</p>" +
+    Object.entries(TONES).map(([tone, [title, color, sign]]) => {
+      const effects = character.effects.filter((e, i) => character.tones[i] === tone);
+      return effects.length ? '<p><strong class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + title + ".</strong> " + effects.map(withTerms).join(" · ") + "</p>" : "";
+    }).join("") + (character.tags.length ? "<p><strong>Item tags.</strong> " + escapeHtml(character.tags.join(", ")) + "</p>" : "");
   $("note").innerHTML = withTerms(entry.note);
   $("note").hidden = !entry.note;
 }
@@ -248,48 +247,31 @@ function renderBuild(entry) {
   $("weapons").classList.toggle("many", many);
   $("weapons").innerHTML = build.weapons.map(w => weaponCard(w.name, w.count, many ? "medium" : "large")).join("") ||
     "<li><div><strong>No weapon</strong> " + escapeHtml(build.name) + "</div></li>";
+  const single = build.weapons.length === 1 && build.weapons[0].name === build.start && !build.lateWeapons.length;
   $("weapon-notes").innerHTML = (build.classes.length ? '<p class="muted">' + build.classes.map(c => c.count + " " + escapeHtml(c.name) + ": " + escapeHtml(c.bonus)).join(" · ") + "</p>" : "") +
-    (build.start ? '<p class="muted">Start with ' + term(build.start, build.start) + "." +
+    (build.start && !single ? '<p class="muted">Start with ' + term(build.start, build.start) + "." +
       (build.lateWeapons.length ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "");
-  $("stats").innerHTML = build.upgrades.slice(0, STATS_SHOWN).map((stat, i) =>
-    "<li><span><b>" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
+  $("stats").innerHTML = build.upgrades.map(stat => statRow(stat, build.targets[stat])).join("");
   const last = build.phases[build.phases.length - 1].at;
-  const more = build.upgrades.length - STATS_SHOWN;
-  HELP.stats = "In order of priority, with the values to reach by wave " + last + "." + (more > 0 ? "</p><p>+" + more + " more in Details." : "");
+  HELP.stats = "In order of priority, with the value to reach by wave " + last + ", then what an upgrade gives at tiers I to IV." +
+    (build.avoidStats.length ? "</p><p>✕ Avoid: " + escapeHtml(build.avoidStats.join(", ")) + "." : "");
   $("note-weight").hidden = state.mode !== "endless";
-  const core = itemsOf(build.items.core);
-  $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
-  $("tardigrade").hidden = build.tardigrade !== "buy";
-  $("tardigrade").innerHTML = "Also buy " + term("Tardigrade", "Tardigrade") + " (blocks 1 hit/wave).";
-  const banned = game.characters[state.character].banned;
-  const economy = (guide.meta.economy || []).filter(name => !build.items.core.includes(name) && !banned.items.includes(name)
-    && !game.items[name].tags.some(tag => banned.groups.includes(tag)));
-  HELP.tiers = "These items add the most to the fight. I to IV: tier of the item." +
-    (build.tardigrade === "buy" ? "</p><p>Tardigrade blocks one hit per wave. It is recommended for almost every Endless build." : "") +
-    (economy.length ? "</p><p>For materials and experience, with any character:</p><ul><li>" + economy.map(name =>
-      "<strong>" + escapeHtml(name) + "</strong>: " + escapeHtml(game.items[name].effects.join(", "))).join("</li><li>") + "</li></ul><p>" : "");
+  const tags = game.characters[state.character].tags;
+  const favored = item => item.tags.some(tag => tags.includes(tag));
+  const reasons = Object.fromEntries(build.shop.map(({ name, reason }) => [name, reason]));
+  $("shop").innerHTML = itemsOf(Object.keys(reasons)).slice(0, SHOP_ITEMS).map(item => shopItem(item, reasons[item.name], favored(item))).join("");
+  const avoid = [...(build.tardigrade === "avoid" ? ["Tardigrade"] : []), ...build.avoidItems];
+  $("avoid").innerHTML = itemsOf(avoid).slice(0, AVOID_ITEMS).map(item =>
+    shopItem(item, item.name === "Tardigrade" ? "Avoid: self-damage breaks its protection" : "Avoid: it makes this build weaker")).join("");
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
-  $("build-name").textContent = build.name;
-  $("summary").innerHTML = withTerms(build.summary);
   $("plan").innerHTML = build.phases.map(phase => "<li><h4>Waves " + escapeHtml(phase.waves) + ' <span class="muted">' + escapeHtml(phase.goal) + "</span></h4><dl>" +
     phase.steps.map(step => step.split(/: (.*)/)).map(([action, what]) => "<div><dt>" + escapeHtml(action) + "</dt><dd>" + withTerms(what) + "</dd></div>").join("") + "</dl></li>").join("");
-  $("upgrades").innerHTML = build.upgrades.map(upgradeRow).join("");
-  $("good").innerHTML = [...core.slice(KEY_ITEMS), ...itemsOf(build.items.good)].map(keyItem).join("");
-  $("helpful").innerHTML = build.helpful.map(helpfulItem).join("");
-  $("helpful-box").hidden = !build.helpful.length;
-  $("favored").innerHTML = itemsOf(build.items.favored).map(keyItem).join("");
-  $("favored-box").hidden = !$("favored").innerHTML;
-  $("avoid-stats").hidden = !build.avoidStats.length;
-  $("avoid-stats").innerHTML = '<span class="muted">Upgrades:</span> ' + escapeHtml(build.avoidStats.join(", "));
-  $("avoid").innerHTML = itemsOf([...build.avoidItems, ...(build.tardigrade === "avoid" ? ["Tardigrade"] : [])]).map(keyItem).join("");
-  $("avoid-reason").hidden = build.tardigrade !== "avoid";
-  $("parameters").innerHTML = [["Mode", MODES[state.mode].name], ["Waves measured", guide.meta.waves.join(", ")],
-    ["Upgrade strategy", "Best gain first, " + build.upgradeCount + " tier II upgrades, items included"], ["Game version", guide.meta.gameVersion]]
-    .map(([key, value]) => "<div><dt>" + key + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");
+  $("parameters").innerHTML = "<strong>Simulation.</strong> " + escapeHtml(MODES[state.mode].name + ", waves " + guide.meta.waves.join(", ") + ". Best gain first, " +
+    build.upgradeCount + " tier II upgrades, items included. Game version " + guide.meta.gameVersion + ".");
   HELP.breakdown = "Estimated values at wave " + last + ". “Character” includes levels, waves and converted stats.";
   $("breakdown").innerHTML = build.stats.map(breakdownRow).join("");
-  $("why").innerHTML = build.why.map(reason => "<li>" + withTerms(reason) + "</li>").join("");
+  $("why").innerHTML = "<strong>Limits and figures.</strong> " + build.why.map(withTerms).join(" ");
 }
 
 function render() {

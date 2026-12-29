@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from generate_builds import CHARACTERS, MODES, slot_count, use
+from generate_builds import ALWAYS_SHOWN, CHARACTERS, MODES, SHOP_ITEMS, slot_count, use
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
 OTHER_STATS = {"Curse", "Knockback", "Evolution", "Weapon Range"}
@@ -18,7 +18,7 @@ def check(data, builds):
     weapons = {w["name"]: w for w in data["weapons"]}
     items = {i["name"] for i in data["items"]}
     upgrades = {u["stat"] for u in data["upgrades"]}
-    problems = [f"economy note: unknown item {n}" for n in builds["meta"].get("economy", []) if n not in items]
+    problems = []
     for entry in builds["characters"]:
         name = entry["character"]
         if name not in characters:
@@ -51,14 +51,19 @@ def check(data, builds):
                 needed = weapons[weapon]["set"]
                 if needed not in ("base", characters[name]["set"], *build["requires"]):
                     problems.append(f"{where}: {weapon} needs {needed}")
-            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["items"].get("economy", []) + build["avoidItems"] + [i["name"] for i in build["helpful"]]:
+            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["items"].get("economy", []) + build["avoidItems"] + [i["name"] for i in build["helpful"] + build["shop"]]:
                 if item not in items:
                     problems.append(f"{where}: unknown item {item}")
+            shop = [entry["name"] for entry in build["shop"]]
+            if len(shop) < SHOP_ITEMS - 2 or len(set(shop)) < len(shop) or set(shop) & set(build["avoidItems"]):
+                problems.append(f"{where}: the shop grid has {len(shop)} items, or an item twice, or an item to avoid")
+            if not set(ALWAYS_SHOWN.get(name, ())) <= set(shop[:SHOP_ITEMS]) and build["mode"] == "danger-5":
+                problems.append(f"{where}: an item that the page always shows is missing")
             advised = build["items"]["core"] + build["items"]["good"]
             if twice := {n for n in advised if advised.count(n) > 1} | set(advised) & set(build["avoidItems"]):
                 problems.append(f"{where}: listed twice, or advised and avoided: {', '.join(sorted(twice))}")
             banned = characters[name]["banned"]["items"]
-            if refused := [n for n in advised if n in banned]:
+            if refused := [n for n in advised + shop if n in banned]:
                 problems.append(f"{where}: banned for the character: {', '.join(refused)}")
             for stat in build["upgrades"] + build["avoidStats"]:
                 if stat not in upgrades:

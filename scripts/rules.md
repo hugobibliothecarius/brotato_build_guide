@@ -83,7 +83,7 @@ The value of these two items depends on the enemies. Giant Belt removes a part o
 2. The item must add more to the score than the tier II upgrades of the same base price. An upgrade is worth 37 materials: this is the median of the 73 items that only change stats. Giant Belt costs 110 materials, or 3 upgrades. Tardigrade costs 50 materials, or 1.4 upgrades.
 3. The item must pass this test against each of three enemies: Baby Alien (low health), Helmet Alien (strong hits) and Bruiser (high health). Its lowest value then ranks it among the other items.
 
-On Danger 5, the simulated runs judge them like the other items, with the lowest value against the three enemies. In Endless, Tardigrade passes the test for almost every build. A note above the key items recommends it to these builds, and the next item takes its place in the list. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
+On Danger 5, the simulated runs judge them like the other items, with the lowest value against the three enemies. In Endless, Tardigrade passes the test for almost every build. The shop targets of these builds always include it, after the key items. A build that loses health every second shows it among the items to avoid. Nothing appears for Bull and Sick, because the game bans the item for them.
 
 The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/Enemies) page of the wiki. Health and damage are (base + growth × (wave − 1)) × 1.4 for Danger 5, then multiplied by the Endless values above after wave 20. The table gives these values:
 
@@ -118,8 +118,8 @@ The lists of a build come from these runs:
 
 - The key items add the most to the fight: this is the score lost at wave 20 when the item is taken away.
 - An item that mostly brings materials or experience is a key item only when it suits the character. The game gives them a common tag, such as Harvesting for Tractor and Farmer, or both depend on the materials kept, such as Piggy Bank and Saver. The gain of Piggy Bank is not measured.
-- The other items of this kind are in a note, the same for every character.
-- An item with a drawback or a limit that the calculation leaves out is never a key item. It can appear among the other useful items. `item_effects.py` gives the reading of each item.
+- The other items of this kind can only fill the last places of the shop targets.
+- An item with a drawback or a limit that the calculation leaves out is never a key item. It can fill one of the last places of the shop targets. `item_effects.py` gives the reading of each item.
 - 30 items have no measure for their main effect, and are never bought in the runs.
 
 The runs add these assumptions:
@@ -150,11 +150,22 @@ The first three items are judged with the structures already recommended to the 
 - An item that brings the weapons under their minimum reach is not recommended.
 - Esty's Couch is not judged. Its healing grows with the Speed that it removes, and the calculation does not measure the risk of a very low Speed.
 
+### Shop targets
+
+A page shows one list of 10 to 12 items to buy, in order of priority. `shop_targets` in `generate_builds.py` makes the list:
+
+1. The key items come first, up to eight.
+2. Tractor always appears for Farmer and Entrepreneur on Danger 5. This choice is made by hand.
+3. Tardigrade follows when it passes its test.
+4. The helpful items, the items that the shop favors and the items that bring materials or experience take turns for the other places.
+
+A dot marks the items that share a tag with the character. The tooltip of each item gives its reason. Up to four more items are kept for a reader who leaves an expansion out.
+
 ### Helpful items
 
-`helpful_items.py` links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score.
+`helpful_items.py` links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score, and appear among the shop targets.
 
-- Up to five items appear, with at most three for the weaknesses when tags can fill the other places.
+- Up to five items are chosen, with at most three for the weaknesses when tags can fill the other places.
 - For a lowered stat, such as -40% Damage, the item is the one that raises this stat the most for its price. Nothing appears when a key item already raises it.
 - An item is left out when the character cannot buy it, does not benefit from it, or loses more than one tier II upgrade with its drawbacks.
 

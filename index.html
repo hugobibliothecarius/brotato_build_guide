@@ -7,8 +7,8 @@
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=b1e72eda00">
-<script src="js/app.js?v=b1e72eda00" defer></script>
+<link rel="stylesheet" href="css/style.css?v=e14952c1aa">
+<script src="js/app.js?v=e14952c1aa" defer></script>
 </head>
 <body>
 <main class="app">
@@ -40,16 +40,13 @@
   </section>
 
   <section id="character-screen" aria-labelledby="name" hidden>
-    <a class="back" href="#" aria-label="All characters">←<span> All characters</span></a>
     <div class="character-head">
       <div class="identity">
+        <a class="back" href="#" aria-label="All characters" title="All characters">←</a>
         <span id="portrait" style="display: contents"></span>
-        <div><h1 id="name" tabindex="-1"></h1><ul class="labels" id="labels" aria-label="Main effects"></ul></div>
+        <div><div class="name-row"><h1 id="name" tabindex="-1"></h1><button type="button" class="favorite" id="favorite" aria-label="Favorite" title="Pin to the top of the grid"></button></div><ul class="labels" id="labels" aria-label="Main effects"></ul></div>
       </div>
-      <div class="actions">
-        <nav class="modes" aria-label="Game mode"></nav>
-        <button type="button" class="favorite" id="favorite" aria-label="Favorite" title="Pin to the top of the grid"></button>
-      </div>
+      <nav class="modes" aria-label="Game mode"></nav>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Builds"></div>
     <div id="build" role="tabpanel" aria-labelledby="tab-0">
@@ -62,26 +59,19 @@
           <p class="note" id="note"></p></div>
       </div>
       <div class="block"><div class="heading"><h3 id="stats-title">Stats to raise</h3><button type="button" class="term help" data-help="stats" aria-label="About the stats to raise"><span aria-hidden="true">?</span></button></div><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
-      <div class="block"><div class="heading"><h3 id="core-title">Key items in the shop</h3><button type="button" class="term help" data-help="tiers" aria-label="About key items"><span aria-hidden="true">?</span></button></div><p class="small hint" id="tardigrade"></p><ul class="key-items" id="core" aria-labelledby="core-title"></ul></div>
+      <div class="block"><div class="heading"><h3 id="shop-title">Shop targets</h3><button type="button" class="term help" data-help="shop" aria-label="About shop targets"><span aria-hidden="true">?</span></button></div>
+        <ul class="shop" id="shop" aria-labelledby="shop-title"></ul>
+        <div class="avoid"><h3 id="avoid-title"><span aria-hidden="true">✕</span> Avoid</h3><ul id="avoid" aria-labelledby="avoid-title"></ul></div></div>
       <details id="details">
         <summary><span class="when-closed">Details</span><span class="when-open">Close details</span></summary>
         <div class="details-body">
-          <div><h3 id="build-name"></h3><p id="summary"></p></div>
-          <div id="helpful-box"><div class="heading"><h3 id="helpful-title">Helpful items</h3><button type="button" class="term help" data-help="helpful" aria-label="About helpful items"><span aria-hidden="true">?</span></button></div><ul class="key-items helpful" id="helpful" aria-labelledby="helpful-title"></ul></div>
           <div><h3 id="plan-title">Plan, by waves</h3><ol class="plan" id="plan" aria-labelledby="plan-title"></ol></div>
-          <div><h3 id="upgrades-title">All upgrades, with their value by tier</h3><ol id="upgrades" aria-labelledby="upgrades-title"></ol></div>
-          <div><h3 id="good-title">Other useful items</h3><ul class="key-items" id="good" aria-labelledby="good-title"></ul></div>
-          <div id="favored-box"><div class="heading"><h3 id="favored-title">Items the shop favors</h3><button type="button" class="term help" data-help="favored" aria-label="About the items the shop favors"><span aria-hidden="true">?</span></button></div><ul class="key-items" id="favored" aria-labelledby="favored-title"></ul></div>
-          <div><h3 id="avoid-title"><span class="neg" aria-hidden="true">✕</span> Avoid</h3><p class="avoid-stats" id="avoid-stats"></p>
-            <ul class="key-items" id="avoid" aria-labelledby="avoid-title"></ul><p class="muted small" id="avoid-reason">Tardigrade: self-damage breaks its protection.</p></div>
           <div><div class="heading"><h3 id="breakdown-title">Full stat breakdown</h3><button type="button" class="term help" data-help="breakdown" aria-label="About the stat breakdown"><span aria-hidden="true">?</span></button></div>
             <table aria-labelledby="breakdown-title"><thead><tr><th scope="col">Stat</th><th scope="col">Character</th><th scope="col">Weapons</th><th scope="col">Upgrades</th><th scope="col">Total</th></tr></thead><tbody id="breakdown"></tbody></table></div>
-          <div class="meta">
-          <div><h3>Character</h3><p class="muted small" id="origin"></p><div class="effects" id="effects"></div></div>
-          <div><h3>Simulation parameters</h3><dl class="parameters" id="parameters"></dl></div>
-          <div><h3>Methodology note</h3><p>Strength combines the estimated damage per second and the estimated survival at three waves<span id="note-weight">, with more weight on damage after wave 20</span>. The <a href="https://github.com/hugobibliothecarius/brotato_build_guide/blob/main/scripts/rules.md">calculation rules</a> give the formulas and the assumptions, and explain how <a href="https://github.com/hugobibliothecarius/brotato_build_guide/blob/main/scripts/rules.md#giant-belt-and-tardigrade">Giant Belt and Tardigrade</a> are judged.</p></div>
-          <div><h3 id="why-title">Limits and figures</h3><ul class="bullets" id="why" aria-labelledby="why-title"></ul></div>
-          </div>
+          <div><h3>Technical notes</h3><div class="notes"><div id="effects"></div>
+            <div><p id="parameters"></p>
+              <p><strong>Methodology.</strong> Strength combines the estimated damage per second and the estimated survival at three waves<span id="note-weight">, with more weight on damage after wave 20</span>. The <a href="https://github.com/hugobibliothecarius/brotato_build_guide/blob/main/scripts/rules.md">calculation rules</a> give the formulas and the assumptions.</p>
+              <p id="why"></p></div></div></div>
           <button type="button" class="close-details" id="close-details">Close details <span aria-hidden="true">↑</span></button>
         </div>
       </details>
