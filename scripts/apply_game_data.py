@@ -100,6 +100,19 @@ def pet(effects):
     return None
 
 
+def helpers(effects):
+    """Sources of damage that are neither a turret nor a simple pet: Alien Eyes and Bot-O-Mine."""
+    for effect in effects:
+        raw = effect.get("weapon_stats")
+        if effect["script"] == "bot_o_mine_effect":  # both parts follow the stats of the pets and the speed of the structures
+            both = {"damage": raw["damage"], "scaling": scaling(raw["scaling_stats"]), "critFactor": raw["crit_damage"], "pet": True}
+            return [{**both, "perSecond": 60 / raw["cooldown"]}, {**both, "perSecond": 1 / effect["text"]["args"][1]["value"], "area": True}]
+        if effect["key"] == "alien_eyes":
+            return [{"damage": raw["damage"], "scaling": scaling(raw["scaling_stats"]), "critFactor": raw["crit_damage"],
+                     "perSecond": effect["value"] / effect["effect_cooldown"], "scattered": True}]
+    return None
+
+
 def weapon_stats(entry):
     """Numbers of one weapon tier that the ranking uses."""
     raw = entry["stats"]
@@ -187,6 +200,8 @@ def apply(data, game):
             item["spawn"] = placed
         if companion := pet(entry["effects"]):
             item["pet"] = companion
+        if sources := helpers(entry["effects"]):
+            item["helpers"] = sources
     names_by_id = {i["id"]: item["name"] for item in data["items"] for i in game["items"] if key(i["name"]) == key(item["name"])}
     characters = {key(c["name"]): c for c in game["characters"]}
     for character in data["characters"]:

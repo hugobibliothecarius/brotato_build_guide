@@ -1,5 +1,5 @@
 """Check the rules of the calculation in generate_builds.py: negative armor, enemies hit, dodge cap, Endless factor,
-enemies, Giant Belt, Tardigrade.
+enemies, Giant Belt, Tardigrade, items for structures.
 
 Usage: python3 scripts/check_model.py
 """
@@ -8,6 +8,7 @@ import re
 import sys
 
 import generate_builds as model
+import helpful_items
 
 # Share of the damage taken with each amount of armor.
 # Source: https://brotato.wiki.spellsandguns.com/Armor
@@ -105,6 +106,22 @@ def check_tardigrade():
     return problems
 
 
+def check_structures():
+    """Values of the wiki for the items that strengthen structures, and the lists of helpful items."""
+    turret, stats = model.ITEMS["Turret"]["spawn"], {"Engineering": 50, "Attack Speed": 100, "Crit Chance": 50}
+    rate = lambda name: model.spawn_damage(turret, model.add(stats, model.item_stats(model.ITEMS[name], {}).stats
+                                                             if name else {}), True)[0]
+    # Improved Tools gives +10% Attack Speed, and half of the 110% to the structures. Pile of Books: 55% critical hits, ×2, +3 Engineering.
+    hit = lambda engineering: turret["damage"] + turret["scaling"]["Engineering"] * engineering
+    expected = {"Improved Tools": 1.55, "Clockwork Wasp": 1.1, "Pile of Books": 1.55 * hit(53) / hit(50)}
+    problems = [f"{name}: ×{rate(name) / rate(None):.3f} instead of ×{factor:.3f}"
+                for name, factor in expected.items() if abs(rate(name) / rate(None) - factor) > 0.001]
+    listed = {i for *_, items in helpful_items.NEEDS for i in items} | {i for items in helpful_items.TAGS.values() for i in items}
+    problems += [f"{name}: missing from GIVES or from the game" for name in listed if name not in helpful_items.GIVES or name not in model.ITEMS]
+    tags = {tag for entry in model.DATA["characters"] for tag in entry["tags"]}
+    return problems + [f"{tag}: unknown tag" for tag in helpful_items.TAGS if tag not in tags]
+
+
 def check_dodge(mode):
     """No upgrade is spent on dodge once the cap is reached, and no build aims above the cap."""
     model.use(mode.name)
@@ -129,9 +146,9 @@ def check_dodge(mode):
 
 if __name__ == "__main__":
     armor, (targets, alone), endless = check_armor(), check_targets(), check_endless()
-    enemies, tardigrade = check_enemies(), check_tardigrade()
+    enemies, tardigrade, structures = check_enemies(), check_tardigrade(), check_structures()
     dodge = [problem for mode in model.MODES.values() for problem in check_dodge(mode)]
     print(f"Weapons that hit one enemy at a time: {', '.join(alone)}")
-    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies and Giant Belt", enemies), ("Tardigrade and self-damage", tardigrade)):
+    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies and Giant Belt", enemies), ("Tardigrade and self-damage", tardigrade), ("Structures and helpful items", structures)):
         print(f"{title}: {'; '.join(found) or 'correct'}")
-    sys.exit(bool(armor or targets or dodge or endless or enemies or tardigrade))
+    sys.exit(bool(armor or targets or dodge or endless or enemies or tardigrade or structures))

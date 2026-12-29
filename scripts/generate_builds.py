@@ -23,6 +23,7 @@ from pathlib import Path
 from statistics import median
 from types import SimpleNamespace
 
+import helpful_items
 from characters import ALL_DAMAGE, CHARACTERS
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
@@ -44,6 +45,7 @@ THRUST_TARGETS = 2    # enemies hit by a thrust in a crowd
 SCATTER = 1 / 3       # share of the projectiles that hit when they leave in all directions
 SPECIAL_ITEMS = ("Ricochet", "Bandana", "Sharp Bullet")   # change the enemies hit by the projectiles
 SPECIAL_COST = 3      # tier II upgrades given up for one of these items
+STRUCTURE_CRIT = 2    # critical factor of the structures, once Pile of Books lets them crit
 PET_SHARE = 0.5       # part of each damage stat that a pet of Beast Master gains: supposed, the game does not show it
 FIGHT_SECONDS = 10    # healing counted in the effective health, up to wave 20
 MIN_REACH = {"melee": 125, "ranged": 250}
@@ -320,7 +322,7 @@ def weapon_damage(weapon, copies, stats, profile, held):
     get = lambda stat: stats.get(stat, 0)
     curse = profile.get("curse_scaling", 0) * get("Curse")
     hit = weapon["damage"] + (copies - 1) * weapon.get("damagePerOtherCopy", 0) + curse + get("Hit")
-    hit += sum(share * get(stat) for stat, share in weapon["scaling"].items())
+    hit += sum(share * get(stat) for stat, share in weapon["scaling"].items()) + get("Engineering Share") / 100 * max(0, get("Engineering"))
     explode = weapon.get("explode", 0)
     percent = max(0.05, 1 + (get("Damage") + explode * get("Explosion Damage")) / 100)
     chance = min(1, max(0, weapon["crit"] + get("Crit Chance") / 100))
@@ -349,16 +351,25 @@ def weapon_damage(weapon, copies, stats, profile, held):
     return SimpleNamespace(one=one, crowd=crowd, burn=burn, hits=hits, chance=chance)
 
 
+def structure_speed(stats):
+    """Factor on the rate of the structures. Improved Tools adds a share of Attack Speed."""
+    share = stats.get("Improved Tools", 0) / 100 * max(0, stats.get("Attack Speed", 0))
+    return max(0.1, 1 + (stats.get("Structure Speed", 0) + share) / 100)
+
+
 def spawn_damage(source, stats, structure):
     """Damage per second of a turret, a mine, a pet or an effect of the character."""
     get = lambda stat: stats.get(stat, 0)
     bonus = get("Explosion Damage") if source.get("area") else 0
     rate, crit = source["perSecond"], 1
+    chance = min(1, max(0, get("Crit Chance") / 100))
+    if structure or source.get("pet"):  # Bot-O-Mine is a pet that also follows the speed of the structures
+        rate *= structure_speed(stats)
     if structure:
-        rate *= max(0.1, 1 + get("Structure Speed") / 100)
+        crit += (STRUCTURE_CRIT - 1) * chance * min(1, get("Structure Crit"))
     else:
         bonus += get("Damage")
-        crit += 0.5 * min(1, max(0, get("Crit Chance") / 100))
+        crit += (source.get("critFactor", 1.5) - 1) * chance
     hit = max(1, scaled(source, stats) * max(0.05, 1 + bonus / 100)) * crit
     if source.get("scattered"):
         rate *= SCATTER
@@ -394,19 +405,19 @@ def damage(loadout, stats, profile, placed=()):
     held = sum(copies for _, copies in loadout)
     parts = [weapon_damage(weapon, copies, stats, profile, held) for weapon, copies in loadout]
     burn = max((p.burn for p in parts), default=0)  # burns do not stack: the strongest one counts, one tick per second
-    if "Scared Sausage" in profile.get("items", ()):
+    if "Scared Sausage" in profile.get("items", ()) or stats.get("Scared Sausage"):
         burn = max(burn, (1 + max(0, stats.get("Elemental Damage", 0))) * max(0.05, 1 + stats.get("Damage", 0) / 100))
     one, crowd = sum(p.one for p in parts) + burn, sum(p.crowd for p in parts) + burn * CROWD
     sources = [(s, copies) for weapon, copies in loadout if (s := weapon.get("spawn"))]
     sources += [(ITEMS[name]["spawn"], 1) for name in profile.get("items", ()) if "spawn" in ITEMS.get(name, {})]
-    sources += [(s, 1) for s in placed]
+    sources += [(s, 1) for s in placed if "critFactor" not in s]
     if profile.get("builder_turret"):
         sources.append((builder_turret(loadout, stats), 1))
     for source, copies in sources:
         single, group = spawn_damage(source, stats, True)
         one, crowd = one + single * copies, crowd + group * copies
     pets = [pet_source(ITEMS[name]) for name in stats if "pet" in ITEMS.get(name, {})]
-    for source in [*profile.get("spawns", ()), *pets]:
+    for source in [*profile.get("spawns", ()), *pets, *(s for s in placed if "critFactor" in s)]:
         single, group = spawn_damage(source, stats, False)
         one, crowd = one + single, crowd + group
     if profile.get("heal_damage"):
@@ -493,7 +504,7 @@ def special_items(copies, character):
         names = SPECIAL_ITEMS
     else:
         return {}
-    return {n: item_stats(ITEMS[n], profile)[0] for n in names
+    return {n: item_stats(ITEMS[n], profile).stats for n in names
             if n not in entry["banned"]["items"] and not set(ITEMS[n]["tags"]) & set(entry["banned"]["groups"])}
 
 
@@ -692,43 +703,91 @@ def growth(effect, profile):
     return found[2], int(found[1]) * times
 
 
-def item_stats(item, profile):
-    """What an item gives: stats, then turrets, traps or mines. None when an effect is outside the method."""
-    known, placed = {}, []
+# Effects that can only help, and that the calculation cannot measure. The item is then worth at least its other effects.
+BENEFITS = re.compile(
+    r"^\+\d+% (pickup range|XP Gain|Explosion Size|stats gained from level upgrades)$|^Fog visibility increases|chance to (instantly attract|heal \d+ HP|double the value)"
+    r"|^\+.* while standing still$|^\+\d+ (HP recovered from consumables|Structure Range)$|^\+\d+% damage against|^HP Regeneration is doubled"
+    r"|^\+2 HP Regeneration every 5 seconds|^Projectiles get \+1 piercing on critical|^Burning (activates 20% faster|spreads)"
+    r"|^-\d+% (Reroll|Items) Price$|^\+10% Speed for 3 seconds|^\+1 HP Regeneration until the end|^\+1% Attack Speed every 1 seconds|^Bonus is lost"
+    r"|^\+20% Damage for 2 seconds|dodging their attack$|^Consumables have a 50% chance to explode|^Every ranged weapon's 5th")
+FOR_EVERY = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) for every (?:permanent )?(-?\d+)%? ([A-Z][A-Za-z ]+) you have$")
+FOR_WEAPONS = re.compile(r"^([+-]\d+)%? ([A-Z][A-Za-z ]+) for every different weapon you have$")
+# Effects with their own place in the calculation: (text, name of the stat).
+NAMED = [(r"^Your structures can (crit)$", "Structure Crit"), (r"^Increases the attack speed of your structures by .*\((\d+)% Attack Speed\)", "Improved Tools"),
+         (r"^([+-]\d+)% Structure attack speed$", "Structure Speed"), (r"^([+-]\d+)% Explosion Damage$", "Explosion Damage"),
+         (r"^\+0\.(5)x Critical Damage Multiplier$", "Crit Damage"), (r"^Weapon and pet damage additionally scales with (\d+)% Engineering$", "Engineering Share"),
+         (r"^Projectiles pierce through (\d+) additional", "Pierce"), (r"^Your projectiles gain \+(\d+) bounce", "Bounce"),
+         (r"^([+-]\d+)% Piercing Damage", "Piercing Damage"),
+         (r"^Attacks have a (25)% chance to deal 3x1 \(100% Elemental Damage\) burning", "Scared Sausage")]
+# Its Regeneration grows with the Speed that it removes, and the calculation gives Speed a small flat value: a very low Speed would look free.
+NOT_JUDGED = {"Esty's Couch"}
+UNITS = {"crit": 1, "25": 1, "5": 50}   # values of NAMED that are not the number read
+STRUCTURE_STATS = {"Structure Crit", "Improved Tools", "Structure Speed"}
+
+
+def named(effect):
+    """Effect with its own place in the calculation: (stat, value) or None."""
+    for pattern, stat in NAMED:
+        if found := re.match(pattern, effect):
+            special = stat in ("Structure Crit", "Scared Sausage", "Crit Damage")
+            return stat, UNITS[found[1]] if special else int(found[1])
+    return None
+
+
+def item_stats(item, profile, loose=False):
+    """What an item gives, or None when an effect that can harm is outside the method.
+
+    stats: values added. placed: turrets, traps, mines and helpers. rules: stats that depend on others.
+    partial: True when a benefit is left out. With loose, every unknown effect is left out.
+    """
+    if item["name"] in NOT_JUDGED and not loose:
+        return None
+    given = SimpleNamespace(stats={}, placed=[], rules=[], partial=False)
+    known = given.stats
     if profile.get("pets") and "pet" in item:
-        return {item["name"]: 1}, placed
+        known[item["name"]] = 1
+        return given
+    if "helpers" in item:
+        given.placed += item["helpers"]
+        return given
     for effect in item["effects"]:
         found = EFFECT.match(effect)
-        if pierce := re.match(r"Projectiles pierce through (\d+) additional", effect):
-            known["Pierce"] = int(pierce[1])
+        if found and found[2] in UPGRADES:
+            known[found[2]] = known.get(found[2], 0) + int(found[1])
+        elif part := named(effect):
+            known[part[0]] = known.get(part[0], 0) + part[1]
+        elif found and found[2] == "Knockback":  # pushes enemies away, without a figure to compare
             continue
-        if bounce := re.match(r"Your projectiles gain \+(\d+) bounce", effect):
-            known["Bounce"] = int(bounce[1])
-            continue
-        if part := re.match(r"([+-]\d+)% Piercing Damage", effect):
-            known["Piercing Damage"] = int(part[1])
-            continue
-        if found and found[2] == "Knockback":  # pushes enemies away, without a figure to compare
-            continue
-        if grown := growth(effect, profile):
+        elif grown := growth(effect, profile):
             known[grown[0]] = known.get(grown[0], 0) + grown[1]
-            continue
-        if not found and "spawn" in item and "pawns" in effect:
-            placed.append(item["spawn"])
-            continue
-        if not found or found[2] not in UPGRADES:
+        elif "spawn" in item and "pawns" in effect:
+            given.placed.append(item["spawn"])
+        elif (rule := FOR_EVERY.match(effect)) and {rule[2], rule[4]} <= {*UPGRADES}:
+            given.rules.append((rule[2], int(rule[1]), rule[4], int(rule[3])))
+        elif (rule := FOR_WEAPONS.match(effect)) and rule[2] in UPGRADES:
+            given.rules.append((rule[2], int(rule[1]), None, 1))
+        elif loose or BENEFITS.search(effect):
+            given.partial = True
+        else:
             return None
-        known[found[2]] = known.get(found[2], 0) + int(found[1])
-    return known, placed
+    return given
 
 
-def item_value(item, build, profile):
-    """Gain of an item at the last checkpoint, or None when an effect is outside the method."""
-    given = item_stats(item, profile)
+def item_value(item, build, profile, placed=(), loose=False):
+    """Gain of an item at the last checkpoint, or None when an effect is outside the method.
+
+    placed holds the structures already bought, for the items that make them stronger.
+    """
+    given = item_stats(item, profile, loose)
     if given is None:
         return None
     known, others, run = {}, 0, build["runs"][-1]
-    for stat, value in given[0].items():
+    added = given.stats
+    if given.rules:
+        now = final(add(run["raw"], added), profile)
+        added = add(added, *({stat: amount * (len(run["loadout"]) if source is None else max(0, int(now.get(source, 0) / every)))}
+                             for stat, amount, source, every in given.rules))
+    for stat, value in added.items():
         if stat == "Harvesting" and mode.endless:  # falls by 20% after each wave from wave 20
             continue
         if stat in OTHER_STATS and not any(stat == rule[2] for rule in profile.get("per", ())):
@@ -738,7 +797,11 @@ def item_value(item, build, profile):
             others += weight * run["gain"] * value * gain(profile, stat) / UPGRADES[stat]
         else:
             known[stat] = value
-    return score(run["loadout"], add(run["raw"], known), profile, given[1]) - run["score"] + others
+    if not loose and "Range" not in run["bought"] and added.get("Range", 0) < 0 and profile.get("health") != "peaceful" \
+            and in_reach(run["loadout"], run["raw"], profile) and not in_reach(run["loadout"], add(run["raw"], added), profile):
+        return None  # the weapons would no longer reach the enemies
+    before = score(run["loadout"], run["raw"], profile, placed) if placed else run["score"]
+    return score(run["loadout"], add(run["raw"], known), profile, [*placed, *given.placed]) - before + others
 
 
 def belt_gain(build, profile, foe):
@@ -817,7 +880,18 @@ def tardigrade_advice(build, character):
     return "buy" if mode.endless and enemy_item(item, build, character) else None
 
 
+def places_structure(item):
+    return "Structure" in item["tags"] and any("pawns" in e for e in item["effects"])
+
+
 def pick_items(build, character):
+    """Lists of items. The items that strengthen structures are judged with the structures that the first lists recommend."""
+    lists, _ = rank_items(build, character, ())
+    placed = [ITEMS[n]["spawn"] for n in lists["core"] + lists["good"] if "spawn" in ITEMS[n]]
+    return rank_items(build, character, placed)
+
+
+def rank_items(build, character, placed):
     entry, profile = ENTRIES[character], CHARACTERS[character]
     banned, own_set, wanted = entry["banned"], entry["set"], profile.get("wanted_tag")
     core, good, avoid, favored, special = [], [], [], [], list(build["runs"][-1]["special"])
@@ -827,14 +901,17 @@ def pick_items(build, character):
         rated = []
         for item in DATA["items"]:
             if (item["set"] != item_set or number(item["price"]) == 0 or item["name"] in banned["items"] + special
-                    or set(item["tags"]) & set(banned["groups"]) or (profile.get("builder_turret") and "spawn" in item)):
+                    or set(item["tags"]) & set(banned["groups"]) or (profile.get("builder_turret") and places_structure(item))):
                 continue
             if item["name"] == "Tardigrade" and (mode.endless or hurts_itself(build, character)):  # see tardigrade_advice
                 continue
             if item["name"] in ENEMY_ITEMS:
                 value = enemy_item(item, build, character)
             else:
-                value = item_value(item, build, profile)
+                given = item_stats(item, profile)
+                value = None if given is None else item_value(item, build, profile, placed if STRUCTURE_STATS & given.stats.keys() else ())
+                if value is not None and given.partial and value <= 0:  # the benefit left out could be worth more
+                    continue
             if any(f"+{n}" in e and stat in e for stat in profile.get("useless", ()) for n in range(1, 10) for e in item["effects"][:1]):
                 continue
             if value is not None:
@@ -854,6 +931,50 @@ def pick_items(build, character):
     good = [name for name in dict.fromkeys(good) if name not in core]
     return {"core": core, "good": good,
             "favored": [n for _, n in sorted(favored, reverse=True) if n not in core + good][:4]}, avoid
+
+
+def helpful(build, character, items, avoid):
+    """Items that offset a weakness or serve a tag of the character, outside the score: [{name, gives, reason}]."""
+    entry, profile, run = ENTRIES[character], CHARACTERS[character], build["runs"][-1]
+    banned, useless = entry["banned"], helpful_items.USELESS.get(character, ())
+    owned = {n for e in entry["effects"] for n in re.findall(r"^You start with \d+ (.+)$", e)} | {*profile.get("items", ())}
+
+    def allowed_item(name):
+        item, needed = ITEMS[name], helpful_items.REQUIRES.get(name)
+        return not (item["set"] not in ("base", entry["set"]) or name in banned["items"] or set(item["tags"]) & set(banned["groups"])
+                    or name in useless or name in avoid or name in items["core"] or (name in owned and item["limit"] == "1")
+                    or (mode.endless and name in helpful_items.NOT_IN_ENDLESS) or (needed and needed not in run["bought"])
+                    or (profile.get("builder_turret") and places_structure(item)) or (character == "King" and str(item["tier"]) == "1")
+                    # its known drawbacks cost less than one upgrade
+                    or item_value(item, build, profile, loose=True) < -max(0, run["gain"]))
+
+    offsets, gives = [], dict(helpful_items.GIVES)
+    for place, (effect, tone) in enumerate(zip(entry["effects"], entry["tones"])):
+        order = (tone != "weakness", place)  # weaknesses first, then the special rules, as on the page
+        if need := helpful_items.need(effect):
+            offsets.append((order, *need))
+            continue
+        found = re.match(r"^(-\d+)(%?) ([A-Z][A-Za-z ]+?)(?= for every| at the end| when| while|$)", effect)
+        stat = found and ALIASES.get(found[3], found[3])
+        if tone != "weakness" or not found or stat not in UPGRADES or gain(profile, stat) < 1 or stat in {*profile.get("useless", ()), *banned["upgrades"]}:
+            continue
+        raised, rated = lambda n: score(run["loadout"], add(run["raw"], {stat: n}), profile) - run["score"] > 1e-6 or stat in OTHER_STATS | {"Range"}, []
+        for item in DATA["items"]:
+            line = next((e for e in item["effects"] if (m := EFFECT.match(e)) and m[2] == stat and int(m[1]) > 0), None)
+            if line and number(item["price"]) and (item["name"] in items["core"] or allowed_item(item["name"])) \
+                    and raised(number(line)) and (item_value(item, build, profile) or 0) > 1e-6:
+                rated.append((number(line) / number(item["price"]), item["name"], line))
+        if any(name in items["core"] for _, name, _ in rated) or not rated:
+            continue  # nothing helps, or a key item already does
+        _, name, line = max(rated)
+        times = " per " + times[1] if (times := re.search(r"for every (.+?)(?: you have)?$", effect)) else ""
+        gives[name] = line
+        offsets.append((order, f"Offsets {found[1]}{found[2]} {stat}{helpful_items.pace(effect)}{times}", (name,)))
+    offsets = [(reason, names) for _, reason, names in sorted(offsets)]
+    tags = [(f"{tag} tag", helpful_items.TAGS[tag]) for tag in entry["tags"] if tag in helpful_items.TAGS]
+    if "Structure" not in entry["tags"] and ("Engineering" in run["bought"] or any("spawn" in w for w, _ in run["loadout"])):
+        tags.append(("Suits the structures", helpful_items.TAGS["Structure"]))
+    return [{"name": name, "gives": gives[name], "reason": reason} for name, reason in helpful_items.choose(offsets, tags, allowed_item)]
 
 
 # ---------------------------------------------------------------- texts
@@ -1002,6 +1123,9 @@ def describe(build, character, builds):
     # Everything bought until the first measured wave belongs to the first phase.
     phase = [sorted(more, key=lambda s: -more[s]) for more in (early["bought"], middle["added"], late["added"])]
     items, avoid = pick_items(build, character)
+    extra = helpful(build, character, items, avoid)
+    shown = {i["name"] for i in extra}
+    items = {part: [n for n in names if n not in shown] for part, names in items.items()}
     later = late_weapon(build, character)
 
     single, crowd, _ = damage(loadout, late["stats"], profile)
@@ -1054,7 +1178,7 @@ def describe(build, character, builds):
             "start": start,
             "weapons": [{"name": w["name"], "count": n} for w, n in weapons],
             "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
-            "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
+            "lateWeapons": later, "upgrades": order, "targets": targets, "items": items, "helpful": extra,
             "avoidStats": unused, "avoidItems": avoid, **({"tardigrade": advice} if (advice := tardigrade_advice(build, character)) else {}),
             "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": [f"{action}: {what}" for action, what in todo]}
                        for point, percent, (waves, goal, todo) in zip(mode.points[-mode.measured:], phase_strength(build, builds), (

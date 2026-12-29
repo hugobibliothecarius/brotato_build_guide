@@ -88,7 +88,36 @@ The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/E
 - Giant Belt: a critical hit also removes 10% of the current health. The gain is the time saved to kill the enemy, and a kill takes at least one attack. The effect is multiplied by 5 ÷ Endless factor, 1 at most. This formula was deduced from the table of the [Giant Belt](https://brotato.wiki.spellsandguns.com/Giant_Belt) page, and gives 79% at wave 40. The 1% against bosses and elites is not counted.
 - Tardigrade: the hits that the character can take are health and healing ÷ damage of a hit after Armor, rounded up. Tardigrade adds one hit. Dodge applies apart. Because of the rounding, a small change of health can change the value of the item.
 
-### Assumptions of Endless
+### Items
+
+An item is worth what it adds to the score at the last wave, for its price. This choice comes after the weapons and the upgrades, so it never changes the strength or the order of the builds.
+
+### Items for structures
+
+- Pile of Books: structures use the Crit Chance of the character. Their own Crit Chance is 0% and their critical factor is 2. Sources: [Pile of Books](https://brotato.wiki.spellsandguns.com/Pile_of_Books) page of the wiki and game files.
+- Improved Tools: half of the Attack Speed is added to the speed of the structures. At +100% Attack Speed, turrets attack 50% faster. Source: [Improved Tools](https://brotato.wiki.spellsandguns.com/Improved_Tools).
+- Clockwork Wasp: +10% speed for the structures.
+- Bot-O-Mine: its shots and its mines follow Engineering, % Damage and Crit Chance, at the speed of the structures. Source: [Bot-O-Mine](https://brotato.wiki.spellsandguns.com/Bot-O-Mine).
+
+The first three items are judged with the structures already recommended to the build, one copy of each.
+
+### Items with several effects
+
+- An effect that depends on another stat, such as +1% Damage for every 1% Speed, follows the stats of the build.
+- A benefit without a figure to compare, such as a longer pickup range, counts for nothing. The item is then worth at least its other effects. It never appears under “Avoid”.
+- An item with a harmful effect that the calculation cannot measure, such as stronger enemies, is not judged.
+- An item that brings the weapons under their minimum reach is not recommended.
+- Esty's Couch is not judged. Its healing grows with the Speed that it removes, and the calculation does not measure the risk of a very low Speed.
+
+### Helpful items
+
+The calculation cannot measure materials, experience, consumables or slower enemies. `helpful_items.py` therefore links the weaknesses, the special rules and the item tags of each character to items. The choice of these items is made by hand, from the effects written in the game. They are outside the score.
+
+- Up to five items appear, with at most three for the weaknesses when tags can fill the other places.
+- For a lowered stat, such as -40% Damage, the item is the one that raises this stat the most for its price. Nothing appears when a key item already raises it.
+- An item is left out when the character cannot buy it, does not benefit from it, or loses more than one tier II upgrade with its drawbacks.
+
+## Assumptions of Endless
 
 The calculation of Endless adds these assumptions:
 
@@ -109,7 +138,7 @@ The calculation of Endless adds these assumptions:
 - “Damage modifications” cover % Damage, Melee Damage, Ranged Damage and Elemental Damage.
 - A projectile bounces first, then pierces, and stops after three enemies. Each step loses the share of damage that the game gives to the weapon. An explosion counts once per projectile.
 - From wave 14, Ricochet, Bandana or Sharp Bullet can replace three tier II upgrades, once each, for builds with ranged weapons. The pets of Beast Master follow the same rule.
-- The other items with special effects are not compared, except turrets, traps, mines, Giant Belt and Tardigrade. Cyberball, Rip and Tear and Spicy Sauce depend on the enemies killed or the consumables picked up, which the calculation does not know. Knockback is not counted.
+- Structures are supposed to reach the enemies all the time. Their place on the map is not counted.
 - The Boomerang throws at its normal attack rate, without waiting for its return. The hits on the way back are not counted.
 
 The “Calculation” section of each build names the character effects that the calculation supposes or leaves out.
@@ -126,4 +155,4 @@ The “Calculation” section of each build names the character effects that the
 
 ## Checks
 
-`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the effect of Giant Belt and the self-damage with Tardigrade.
+`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the effect of Giant Belt, the self-damage with Tardigrade, and the items for structures.

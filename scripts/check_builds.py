@@ -51,7 +51,7 @@ def check(data, builds):
                 needed = weapons[weapon]["set"]
                 if needed not in ("base", characters[name]["set"], *build["requires"]):
                     problems.append(f"{where}: {weapon} needs {needed}")
-            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["avoidItems"]:
+            for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["avoidItems"] + [i["name"] for i in build["helpful"]]:
                 if item not in items:
                     problems.append(f"{where}: unknown item {item}")
             for stat in build["upgrades"] + build["avoidStats"]:

@@ -13704,6 +13704,17 @@
    "unlockedBy": "",
    "tags": [
     "Max HP"
+   ],
+   "helpers": [
+    {
+     "damage": 1,
+     "scaling": {
+      "Max HP": 0.5
+     },
+     "critFactor": 2.0,
+     "perSecond": 2.0,
+     "scattered": true
+    }
    ]
   },
   {
@@ -14362,6 +14373,27 @@
     "Engineering",
     "Structure",
     "Pet"
+   ],
+   "helpers": [
+    {
+     "damage": 10,
+     "scaling": {
+      "Engineering": 1.0
+     },
+     "critFactor": 1.5,
+     "pet": true,
+     "perSecond": 1.875
+    },
+    {
+     "damage": 10,
+     "scaling": {
+      "Engineering": 1.0
+     },
+     "critFactor": 1.5,
+     "pet": true,
+     "perSecond": 0.2,
+     "area": true
+    }
    ]
   },
   {

@@ -83,6 +83,8 @@ function weaponCard(name, count, size) {
 /* An item looks the same everywhere: its tier is a color and a small number. */
 const keyItem = item => '<li><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '"><span class="frame">' + icon("items", item.name, "medium") + tierBadge(item.tier) +
   '</span><span class="item-name">' + escapeHtml(item.name) + "</span></button></li>";
+/* An item outside the score: what it brings, then why this character needs it. */
+const helpfulItem = ({ name, gives, reason }) => keyItem(game.items[name]).replace("</li>", '<p>' + escapeHtml(gives) + '<br><span class="muted">' + escapeHtml(reason) + "</span></p></li>");
 /* Bonus of each class for six copies of the weapon. */
 const classBonuses = weapon => weapon.classes.filter(c => game.classes[c])
   .map(c => note("6 " + c + ": " + game.classes[c].bonuses[6])).join("");
@@ -109,6 +111,7 @@ function withTerms(text) {
 }
 const HELP = {
   tiers: "I to IV: tier of the item.",
+  helpful: "Items that offset a weakness or suit the character. They do not count in the strength or in the order of the builds.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name) {
   const weapon = game.weapons[name];
@@ -267,6 +270,8 @@ function renderBuild(entry) {
     phase.steps.map(step => step.split(/: (.*)/)).map(([action, what]) => "<div><dt>" + escapeHtml(action) + "</dt><dd>" + withTerms(what) + "</dd></div>").join("") + "</dl></li>").join("");
   $("upgrades").innerHTML = build.upgrades.map(upgradeRow).join("");
   $("good").innerHTML = [...core.slice(KEY_ITEMS), ...itemsOf(build.items.good)].map(keyItem).join("");
+  $("helpful").innerHTML = build.helpful.map(helpfulItem).join("");
+  $("helpful-box").hidden = !build.helpful.length;
   $("favored").innerHTML = itemsOf(build.items.favored).map(keyItem).join("");
   $("favored-box").hidden = !$("favored").innerHTML;
   $("avoid-stats").hidden = !build.avoidStats.length;
