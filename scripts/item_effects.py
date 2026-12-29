@@ -6,6 +6,7 @@ UNKNOWN: the main effect has no measure, so the item is never recommended.
 """
 import math
 
+import calibration as tune
 import economy
 
 EXACT, AT_LEAST, AT_MOST, UNKNOWN = "exact", "at least", "at most", "unknown"
@@ -131,8 +132,8 @@ def read(model, now):
     put("Crown", EXACT, crown=True)
     put("Piggy Bank", UNKNOWN)
     put("Coupon", EXACT, gold=lambda w: 0.05 * economy.materials(w))
-    put("Dangerous Bunny", EXACT, gold=lambda w: math.floor(0.75 * w) + max(1, math.floor(0.4 * w)))
-    put("Spyglass", EXACT, gold=lambda w: 0.25 * (math.floor(0.75 * w) + max(1, math.floor(0.4 * w))))
+    put("Dangerous Bunny", EXACT, gold=lambda w: economy.reroll_price(w, tune.REROLLS))  # the free reroll comes first and raises no price
+    put("Spyglass", EXACT, gold=lambda w: 0.25 * sum(economy.reroll_price(w, i + 1) for i in range(tune.REROLLS)))
     put("Recycling Machine", EXACT, gold=lambda w: crates(w) * 0.35 * model.price(w, 37))
     put("Titanium Excess", UNKNOWN)
     put("Goldfish", UNKNOWN)
@@ -162,7 +163,7 @@ def read(model, now):
     put("Wildfire Mutation", UNKNOWN)
     put("Anvil", UNKNOWN)
     put("Axolotl", UNKNOWN)
-    put("Bone Dice", EXACT, {"Damage": 0.5 * max(0, wave - shop), "Max HP": -0.1 * max(0, wave - shop)})
+    put("Bone Dice", EXACT, {"Damage": 0.5 * tune.REROLLS * max(0, wave - shop), "Max HP": -0.1 * tune.REROLLS * max(0, wave - shop)})
     put("Candy Bag", AT_MOST, {x: 0.5 * max(0, wave - shop) for x in model.UPGRADES})
     put("Failsafe Core", UNKNOWN)
     put("Padding", AT_LEAST)

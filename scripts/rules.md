@@ -103,7 +103,7 @@ The base values come from the [Enemies](https://brotato.wiki.spellsandguns.com/E
 1. The stats that grow and Harvesting increase.
 2. Each level gives the most useful upgrade. Its size follows the average tier at this level, with the Luck of the character.
 3. The shop offers four slots at random. A slot holds an item 65% of the time. The tier of the item follows the wave and Luck.
-4. The item with the best gain for its price is bought, as long as the gain is worth more than the price and the materials suffice. The rerolls are paid with the same materials.
+4. The item with the best gain for its price is bought, as long as the gain is worth more than the price and the materials suffice. The shop is rerolled twice.
 
 A gain counts at two waves: the next hard wave and wave 20.
 
@@ -124,7 +124,7 @@ The lists of a build come from these runs:
 
 The runs add these assumptions:
 
-- Each wave gives (wave + 2)² materials and as much experience. Half of the materials pay the items and the rerolls of the shop. The other half pays the weapons.
+- Each wave gives (wave + 2)² materials and as much experience. Half of the materials pay the items. The other half pays the weapons and two rerolls in each shop.
 - A tier II upgrade is worth an item of 74 materials.
 - All the trees are destroyed and everything is picked up. A crate is worth 25% of the price of an item of 37 materials.
 - An item is bought three times at most at tier I, twice at tier II and once at tiers III and IV.

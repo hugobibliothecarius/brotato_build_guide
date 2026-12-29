@@ -109,8 +109,8 @@ function withTerms(text) {
   }
   return html + escapeHtml(text.slice(end));
 }
+/* Help on the sections. renderCharacter and renderBuild add the texts that depend on the character. */
 const HELP = {
-  tiers: "I to IV: tier of the item.</p><p>These items add the most to the fight.",
   helpful: "Items that offset a weakness or suit the character. They do not count in the strength or in the order of the builds.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name) {
@@ -132,8 +132,7 @@ function showTooltip(button) {
   hideTooltip();
   openTerm = button;
   const tip = $("tooltip");
-  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" +
-    (button.dataset.help === "tiers" && !$("tardigrade").hidden ? "<p>Tardigrade blocks one hit per wave. It is recommended for almost every Endless build.</p>" : "") : tooltipHtml(button.dataset.term);
+  tip.innerHTML = button.dataset.help ? "<p>" + HELP[button.dataset.help] + "</p>" : tooltipHtml(button.dataset.term);
   tip.hidden = false;
   button.setAttribute("aria-describedby", "tooltip");
   /* Below the term, or above it when the space is too small. */
@@ -175,10 +174,10 @@ const card = (name, pin) => '<li><a href="' + address(name) + '">' + icon("chara
 function renderList() {
   const words = slug($("search").value).split("-").filter(Boolean);
   const found = characters().filter(c => words.every(word => slug(c.character).includes(word)));
-  /* The favorites come first, in alphabetical order. Without any favorite, the last characters opened take their place,
+  /* The characters are in alphabetical order, whatever their expansion. The favorites come first. Without any favorite, the last characters opened take their place,
      except during a search. The cards are really moved, so that the keyboard follows the order on the screen. */
-  const names = found.map(c => c.character);
-  const favorites = names.filter(name => state.favorites.includes(name)).sort((a, b) => a.localeCompare(b));
+  const names = found.map(c => c.character).sort((a, b) => a.localeCompare(b));
+  const favorites = names.filter(name => state.favorites.includes(name));
   const recent = state.favorites.length || words.length ? [] : state.recent.filter(name => names.includes(name)).slice(0, RECENT);
   const pinned = [...favorites, ...recent], pin = favorites.length ? "favorite" : "recent";
   $("characters").innerHTML = pinned.map(name => card(name, pin)).join("") + names.filter(name => !pinned.includes(name)).map(name => card(name)).join("");
@@ -192,7 +191,7 @@ function renderList() {
 
 /* Screen 2. */
 const TONES = { strength: ["Strengths", "pos", "▲"], weakness: ["Weaknesses", "neg", "▼"], rule: ["Special rules", "", "•"] };
-const STATS_SHOWN = 5, KEY_ITEMS = 8, LABEL_LENGTH = 32;
+const STATS_SHOWN = 6, KEY_ITEMS = 8, LABEL_LENGTH = 32;
 
 /* The first short effects, such as +15% Dodge, that fit on one line: strengths first, with one weakness. */
 function mainEffects(character) {
@@ -213,7 +212,7 @@ function renderCharacter(entry) {
   $("portrait").innerHTML = icon("characters", entry.character, "large");
   $("labels").innerHTML = mainEffects(character).map(([tone, e]) => '<li class="state-' + TONES[tone][1] + '">' + TONES[tone][2] + " " + escapeHtml(e) + "</li>").join("");
   $("origin").textContent = (EXPANSIONS[character.set] || "Base game") + ". " + character.unlockedBy + ".";
-  $("tags").textContent = "Item tags: " + character.tags.join(", ") + ". Each item in the shop has a 5% chance to come from them. Best value for this build among the items with these tags:";
+  HELP.favored = "Item tags: " + escapeHtml(character.tags.join(", ")) + ". Each item in the shop has a 5% chance to come from them.</p><p>These items have the best value for this build among the items with these tags.";
   $("effects").innerHTML = Object.entries(TONES).map(([tone, [title, color, sign]]) => {
     const effects = character.effects.filter((e, i) => character.tones[i] === tone);
     return effects.length ? '<div><h4 class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + title + "</h4><ul>" +
@@ -256,7 +255,7 @@ function renderBuild(entry) {
     "<li><span><b>" + (i + 1) + "</b>" + escapeHtml(stat) + '</span><span class="value muted">' + escapeHtml((build.targets[stat] || "").replace(/^(.*) \(cap\)$/, "max $1")) + "</span></li>").join("");
   const last = build.phases[build.phases.length - 1].at;
   const more = build.upgrades.length - STATS_SHOWN;
-  $("stats-hint").textContent = "Target values by wave " + last + "." + (more > 0 ? " +" + more + " more in Details." : "");
+  HELP.stats = "In order of priority, with the values to reach by wave " + last + "." + (more > 0 ? "</p><p>+" + more + " more in Details." : "");
   $("note-weight").hidden = state.mode !== "endless";
   const core = itemsOf(build.items.core);
   $("core").innerHTML = core.slice(0, KEY_ITEMS).map(keyItem).join("");
@@ -265,8 +264,10 @@ function renderBuild(entry) {
   const banned = game.characters[state.character].banned;
   const economy = (guide.meta.economy || []).filter(name => !build.items.core.includes(name) && !banned.items.includes(name)
     && !game.items[name].tags.some(tag => banned.groups.includes(tag)));
-  $("economy").hidden = !economy.length;
-  $("economy").innerHTML = '<span class="muted">Materials and experience, for any character:</span> ' + economy.map(name => term(name, name)).join(", ") + ".";
+  HELP.tiers = "These items add the most to the fight. I to IV: tier of the item." +
+    (build.tardigrade === "buy" ? "</p><p>Tardigrade blocks one hit per wave. It is recommended for almost every Endless build." : "") +
+    (economy.length ? "</p><p>For materials and experience, with any character:</p><ul><li>" + economy.map(name =>
+      "<strong>" + escapeHtml(name) + "</strong>: " + escapeHtml(game.items[name].effects.join(", "))).join("</li><li>") + "</li></ul><p>" : "");
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");
 
   $("build-name").textContent = build.name;
@@ -286,7 +287,7 @@ function renderBuild(entry) {
   $("parameters").innerHTML = [["Mode", MODES[state.mode].name], ["Waves measured", guide.meta.waves.join(", ")],
     ["Upgrade strategy", "Best gain first, " + build.upgradeCount + " tier II upgrades, items included"], ["Game version", guide.meta.gameVersion]]
     .map(([key, value]) => "<div><dt>" + key + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");
-  $("breakdown-hint").textContent = "Estimated values at wave " + last + ". “Character” includes levels, waves and converted stats.";
+  HELP.breakdown = "Estimated values at wave " + last + ". “Character” includes levels, waves and converted stats.";
   $("breakdown").innerHTML = build.stats.map(breakdownRow).join("");
   $("why").innerHTML = build.why.map(reason => "<li>" + withTerms(reason) + "</li>").join("");
 }

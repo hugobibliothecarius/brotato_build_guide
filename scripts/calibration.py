@@ -22,9 +22,9 @@ TARGET_WAVE_WEIGHTS = {5: 0.60, 9: 0.50, 14: 0.35, 20: 0.00}
 
 # Simulated shops
 UPGRADE_PRICE = 73.67              # base price of a tier II upgrade: the materials of waves 10 to 19 then pay 14 of them
-ITEM_BUDGET = 0.5                  # share of the materials spent on items and on rerolls of the shop
+ITEM_BUDGET = 0.5                  # share of the materials spent on items. The rest pays the weapons and the rerolls
 ITEM_SLOT_CHANCE = 0.65            # chance that a slot of the shop holds an item, and not a weapon
 MOST_COPIES = {1: 3, 2: 2, 3: 1, 4: 1}    # copies bought of an item, by tier
-MOST_REROLLS = 11                  # in one shop
+REROLLS = 2                        # in each shop
 RUNS = 100                         # simulated runs for one build
 KEY_ITEMS = 8

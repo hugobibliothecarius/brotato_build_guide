@@ -7,8 +7,8 @@
 <title>Brotato Build Guide</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=bbc92eed55">
-<script src="js/app.js?v=bbc92eed55" defer></script>
+<link rel="stylesheet" href="css/style.css?v=b1e72eda00">
+<script src="js/app.js?v=b1e72eda00" defer></script>
 </head>
 <body>
 <main class="app">
@@ -40,22 +40,29 @@
   </section>
 
   <section id="character-screen" aria-labelledby="name" hidden>
-    <div class="identity">
-      <a class="back" href="#" aria-label="All characters">←<span> All characters</span></a>
-      <span id="portrait" style="display: contents"></span>
-      <div><div class="name-row"><h1 id="name" tabindex="-1"></h1><button type="button" class="favorite" id="favorite" aria-label="Favorite" title="Pin to the top of the grid"></button></div><ul class="labels" id="labels" aria-label="Main effects"></ul></div>
+    <a class="back" href="#" aria-label="All characters">←<span> All characters</span></a>
+    <div class="character-head">
+      <div class="identity">
+        <span id="portrait" style="display: contents"></span>
+        <div><h1 id="name" tabindex="-1"></h1><ul class="labels" id="labels" aria-label="Main effects"></ul></div>
+      </div>
+      <div class="actions">
+        <nav class="modes" aria-label="Game mode"></nav>
+        <button type="button" class="favorite" id="favorite" aria-label="Favorite" title="Pin to the top of the grid"></button>
+      </div>
     </div>
-    <nav class="modes" aria-label="Game mode"></nav>
     <div class="tabs" id="tabs" role="tablist" aria-label="Builds"></div>
     <div id="build" role="tabpanel" aria-labelledby="tab-0">
-      <div class="block"><h3 id="weapons-title">Weapons</h3>
-        <ul class="weapons" id="weapons" aria-labelledby="weapons-title"></ul>
-        <div class="weapon-notes" id="weapon-notes"></div></div>
-      <div class="block"><h3 id="stats-title">Stats to raise</h3><p class="muted small hint" id="stats-hint"></p><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
-      <div class="block"><div class="heading"><h3 id="core-title">Key items in the shop</h3><button type="button" class="term help" data-help="tiers" aria-label="About item tiers"><span aria-hidden="true">?</span></button></div><p class="small hint" id="tardigrade"></p><ul class="key-items" id="core" aria-labelledby="core-title"></ul><p class="small economy" id="economy"></p></div>
-      <div class="block"><div class="heading"><h3 id="phases-title">Theoretical strength by wave</h3><button type="button" class="term help" data-help="strength" aria-label="About theoretical strength"><span aria-hidden="true">?</span></button></div>
-        <ul class="phases" id="phases" aria-labelledby="phases-title"></ul>
-        <p class="note" id="note"></p></div>
+      <div class="block summary-grid">
+        <div><h3 id="weapons-title">Weapons</h3>
+          <ul class="weapons" id="weapons" aria-labelledby="weapons-title"></ul>
+          <div class="weapon-notes" id="weapon-notes"></div></div>
+        <div><div class="heading"><h3 id="phases-title">Theoretical strength by wave</h3><button type="button" class="term help" data-help="strength" aria-label="About theoretical strength"><span aria-hidden="true">?</span></button></div>
+          <ul class="phases" id="phases" aria-labelledby="phases-title"></ul>
+          <p class="note" id="note"></p></div>
+      </div>
+      <div class="block"><div class="heading"><h3 id="stats-title">Stats to raise</h3><button type="button" class="term help" data-help="stats" aria-label="About the stats to raise"><span aria-hidden="true">?</span></button></div><ol class="stats" id="stats" aria-labelledby="stats-title"></ol></div>
+      <div class="block"><div class="heading"><h3 id="core-title">Key items in the shop</h3><button type="button" class="term help" data-help="tiers" aria-label="About key items"><span aria-hidden="true">?</span></button></div><p class="small hint" id="tardigrade"></p><ul class="key-items" id="core" aria-labelledby="core-title"></ul></div>
       <details id="details">
         <summary><span class="when-closed">Details</span><span class="when-open">Close details</span></summary>
         <div class="details-body">
@@ -64,10 +71,10 @@
           <div><h3 id="plan-title">Plan, by waves</h3><ol class="plan" id="plan" aria-labelledby="plan-title"></ol></div>
           <div><h3 id="upgrades-title">All upgrades, with their value by tier</h3><ol id="upgrades" aria-labelledby="upgrades-title"></ol></div>
           <div><h3 id="good-title">Other useful items</h3><ul class="key-items" id="good" aria-labelledby="good-title"></ul></div>
-          <div id="favored-box"><h3 id="favored-title">Items the shop favors</h3><p class="muted small hint" id="tags"></p><ul class="key-items" id="favored" aria-labelledby="favored-title"></ul></div>
+          <div id="favored-box"><div class="heading"><h3 id="favored-title">Items the shop favors</h3><button type="button" class="term help" data-help="favored" aria-label="About the items the shop favors"><span aria-hidden="true">?</span></button></div><ul class="key-items" id="favored" aria-labelledby="favored-title"></ul></div>
           <div><h3 id="avoid-title"><span class="neg" aria-hidden="true">✕</span> Avoid</h3><p class="avoid-stats" id="avoid-stats"></p>
             <ul class="key-items" id="avoid" aria-labelledby="avoid-title"></ul><p class="muted small" id="avoid-reason">Tardigrade: self-damage breaks its protection.</p></div>
-          <div><h3 id="breakdown-title">Full stat breakdown</h3><p class="muted small hint" id="breakdown-hint"></p>
+          <div><div class="heading"><h3 id="breakdown-title">Full stat breakdown</h3><button type="button" class="term help" data-help="breakdown" aria-label="About the stat breakdown"><span aria-hidden="true">?</span></button></div>
             <table aria-labelledby="breakdown-title"><thead><tr><th scope="col">Stat</th><th scope="col">Character</th><th scope="col">Weapons</th><th scope="col">Upgrades</th><th scope="col">Total</th></tr></thead><tbody id="breakdown"></tbody></table></div>
           <div class="meta">
           <div><h3>Character</h3><p class="muted small" id="origin"></p><div class="effects" id="effects"></div></div>

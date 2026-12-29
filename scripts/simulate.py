@@ -289,11 +289,7 @@ def play(copies, character, seed):
         unit, shop = max(1e-3, state.best_upgrade(wave)[0]), Shop(state, wave)
         available = lambda i: state.owned[i["name"]] < min(int(i["limit"] or 9), tune.MOST_COPIES[int(i["tier"])])
         cost = lambda i: economy.price(wave, model.number(i["price"]))
-        for reroll in range(tune.MOST_REROLLS + 1):
-            if reroll:
-                if purse < economy.reroll_price(wave, reroll) + economy.price(wave, 25):
-                    break
-                purse -= economy.reroll_price(wave, reroll)
+        for _ in range(tune.REROLLS + 1):  # the first offer, then the rerolls, paid outside of the purse of the items
             offer = []
             for _ in range(4):
                 if rng.random() <= tune.ITEM_SLOT_CHANCE:
