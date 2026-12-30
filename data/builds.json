@@ -1,7 +1,7 @@
 {
  "meta": {
   "gameVersion": "1.2.0.8",
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "waves": [
    5,
    14,
@@ -327,7 +327,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -622,7 +624,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -934,7 +937,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -1254,7 +1259,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Rip and Tear", "reason": "Melee Damage tag"},
       {"name": "Charcoal", "reason": "Melee Damage tag"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -50 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -50 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -1568,7 +1574,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Night Goggles", "reason": "Offsets -50 Range"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -50 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -50 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -1918,7 +1925,9 @@
       {"name": "Chameleon", "reason": "Offsets -30% Dodge. Works while you stand still"},
       {"name": "Cog", "reason": "Offsets -10 Engineering"},
       {"name": "Scope", "reason": "Offsets -10 Ranged Damage"},
-      {"name": "Feather", "reason": "Offsets -30% Dodge"}
+      {"name": "Feather", "reason": "Offsets -30% Dodge"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -2272,7 +2281,9 @@
       {"name": "Rip and Tear", "reason": "Melee Damage tag"},
       {"name": "Chameleon", "reason": "Offsets -30% Dodge. Works while you stand still"},
       {"name": "Cog", "reason": "Offsets -10 Engineering"},
-      {"name": "Feather", "reason": "Offsets -30% Dodge"}
+      {"name": "Feather", "reason": "Offsets -30% Dodge"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -2639,7 +2650,8 @@
       {"name": "Heavy Bullets", "reason": "Offsets -10 Ranged Damage"},
       {"name": "Chameleon", "reason": "Offsets -30% Dodge. Works while you stand still"},
       {"name": "Cog", "reason": "Offsets -10 Engineering"},
-      {"name": "Feather", "reason": "Offsets -30% Dodge"}
+      {"name": "Feather", "reason": "Offsets -30% Dodge"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -2969,7 +2981,8 @@
       {"name": "Fossil: Right Leg", "reason": "Range tag"},
       {"name": "Bat", "reason": "Also adds to the fight"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -3279,7 +3292,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Fossil: Right Leg", "reason": "Range tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -3617,7 +3631,8 @@
       {"name": "Baby with a Beard", "reason": "Ranged Damage tag"},
       {"name": "Reinforced Steel", "reason": "Ranged Damage tag"},
       {"name": "Honey", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -3943,7 +3958,8 @@
       {"name": "Fossil: Right Leg", "reason": "Range tag"},
       {"name": "Bat", "reason": "Also adds to the fight"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -4253,7 +4269,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Fossil: Right Leg", "reason": "Range tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -4587,7 +4604,8 @@
       {"name": "Fossil: Right Leg", "reason": "Range tag"},
       {"name": "Bandana", "reason": "Ranged Damage tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -4914,7 +4932,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -5224,7 +5244,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -5550,7 +5572,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Magma Boots", "reason": "Elemental Damage tag. Not with Tardigrade"},
       {"name": "Campfire", "reason": "Elemental Damage tag"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -5873,7 +5897,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -6183,7 +6209,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -6494,7 +6522,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Snake", "reason": "Elemental Damage tag"},
-      {"name": "Magma Boots", "reason": "Elemental Damage tag. Not with Tardigrade"}
+      {"name": "Magma Boots", "reason": "Elemental Damage tag. Not with Tardigrade"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -6787,7 +6817,9 @@
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Pearl", "reason": "Luck tag"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"}
+      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -7089,7 +7121,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bowler Hat", "reason": "Luck tag"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
-      {"name": "Kraken's Eye", "reason": "Max HP tag"}
+      {"name": "Kraken's Eye", "reason": "Max HP tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -7372,7 +7406,9 @@
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Pearl", "reason": "Luck tag"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"}
+      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -7676,7 +7712,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bowler Hat", "reason": "Luck tag"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
-      {"name": "Kraken's Eye", "reason": "Max HP tag"}
+      {"name": "Kraken's Eye", "reason": "Max HP tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -7959,7 +7997,9 @@
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Pearl", "reason": "Luck tag"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"}
+      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -8246,7 +8286,9 @@
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Pearl", "reason": "Luck tag"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"}
+      {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -8576,7 +8618,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Ugly Tooth", "reason": "Less Enemy Speed tag"},
       {"name": "Snail", "reason": "Less Enemy Speed tag"},
-      {"name": "Magma Boots", "reason": "Offsets -10% Speed. Not with Tardigrade"}
+      {"name": "Magma Boots", "reason": "Offsets -10% Speed. Not with Tardigrade"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -8909,7 +8953,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Magma Boots", "reason": "Offsets -10% Speed. Not with Tardigrade"},
       {"name": "Ugly Tooth", "reason": "Less Enemy Speed tag"},
-      {"name": "Snail", "reason": "Less Enemy Speed tag"}
+      {"name": "Snail", "reason": "Less Enemy Speed tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -9205,7 +9250,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Mouse", "reason": "Offsets -10% Enemies"},
       {"name": "Snail", "reason": "Less Enemy Speed tag"},
-      {"name": "Ugly Tooth", "reason": "Less Enemy Speed tag"}
+      {"name": "Ugly Tooth", "reason": "Less Enemy Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -9531,7 +9578,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Ugly Tooth", "reason": "Less Enemy Speed tag"},
       {"name": "Snail", "reason": "Less Enemy Speed tag"},
-      {"name": "Magma Boots", "reason": "Offsets -10% Speed. Not with Tardigrade"}
+      {"name": "Magma Boots", "reason": "Offsets -10% Speed. Not with Tardigrade"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -9831,7 +9880,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Terrified Onion", "reason": "Offsets -10% Speed"},
       {"name": "Ugly Tooth", "reason": "Less Enemy Speed tag"},
-      {"name": "Snail", "reason": "Less Enemy Speed tag"}
+      {"name": "Snail", "reason": "Less Enemy Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -12115,7 +12166,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -12411,7 +12464,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -12717,7 +12771,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -13031,7 +13087,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -13337,7 +13395,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -13677,7 +13737,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -14012,7 +14074,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Pumpkin", "reason": "Ranged Damage tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -14378,7 +14442,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -14725,7 +14791,9 @@
       {"name": "Pumpkin", "reason": "Ranged Damage tag"},
       {"name": "Bandana", "reason": "Ranged Damage tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -15066,7 +15134,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -15415,7 +15485,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Pumpkin", "reason": "Ranged Damage tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
-      {"name": "Seashell", "reason": "Ranged Damage tag"}
+      {"name": "Seashell", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -15722,7 +15794,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bowler Hat", "reason": "Offsets -3 Harvesting"},
       {"name": "Mouse", "reason": "More Enemies tag"},
-      {"name": "Community Support", "reason": "Suits +50% Enemies"}
+      {"name": "Community Support", "reason": "Suits +50% Enemies"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -16046,7 +16120,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bowler Hat", "reason": "Offsets -3 Harvesting"},
-      {"name": "Community Support", "reason": "Suits +50% Enemies"}
+      {"name": "Community Support", "reason": "Suits +50% Enemies"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -16353,7 +16429,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Mouse", "reason": "More Enemies tag"},
       {"name": "Bowler Hat", "reason": "Offsets -3 Harvesting"},
-      {"name": "Community Support", "reason": "Suits +50% Enemies"}
+      {"name": "Community Support", "reason": "Suits +50% Enemies"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -16637,7 +16715,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -16951,7 +17030,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -17233,7 +17314,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Spider", "reason": "Offsets -5% Damage"},
       {"name": "Ritual", "reason": "Offsets -5% Damage"},
-      {"name": "Injection", "reason": "Offsets -5% Damage"}
+      {"name": "Injection", "reason": "Offsets -5% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -17521,7 +17604,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -17802,7 +17887,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -18108,7 +18195,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -18392,7 +18481,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -18698,7 +18789,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -18993,7 +19086,9 @@
       {"name": "Cyclops Worm", "reason": "Offsets -100% Damage"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Fossil: Skull", "reason": "Offsets -100% Damage"},
-      {"name": "Injection", "reason": "Offsets -100% Damage"}
+      {"name": "Injection", "reason": "Offsets -100% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -19292,7 +19387,9 @@
       {"name": "Fossil: Skull", "reason": "Offsets -100% Damage"},
       {"name": "Spider", "reason": "Offsets -100% Damage"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
-      {"name": "Injection", "reason": "Offsets -100% Damage"}
+      {"name": "Injection", "reason": "Offsets -100% Damage"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -19578,7 +19675,9 @@
       {"name": "Cyclops Worm", "reason": "Offsets -100% Damage"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Ghost Outfit", "reason": "Also adds to the fight"},
-      {"name": "Injection", "reason": "Offsets -100% Damage"}
+      {"name": "Injection", "reason": "Offsets -100% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -19931,7 +20030,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Offsets -30 Luck"},
       {"name": "Rip and Tear", "reason": "Melee Damage tag"},
-      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"}
+      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -20284,7 +20385,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Offsets -30 Luck"},
       {"name": "Charcoal", "reason": "Melee Damage tag"},
-      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"}
+      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -20633,7 +20736,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Offsets -30 Luck"},
       {"name": "Rip and Tear", "reason": "Melee Damage tag"},
-      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"}
+      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -20979,7 +21084,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Offsets -30 Luck"},
-      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"}
+      {"name": "Gummy Berserker", "reason": "Offsets -40% Attack Speed"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -21294,7 +21401,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -21629,7 +21737,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -21921,7 +22030,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -22232,7 +22342,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -22524,7 +22635,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -22846,7 +22958,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -23152,7 +23265,9 @@
       {"name": "Eldritch Figurine", "reason": "Offsets 1 damage per second"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bat", "reason": "Life Steal tag"},
-      {"name": "Decomposing Flesh", "reason": "Life Steal tag"}
+      {"name": "Decomposing Flesh", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -23466,7 +23581,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Eldritch Figurine", "reason": "Offsets 1 damage per second"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -23795,7 +23912,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -24093,7 +24212,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Cauldron", "reason": "Suits the consumables"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -24409,7 +24530,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -24702,7 +24825,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Cape", "reason": "Dodge tag"},
-      {"name": "Chameleon", "reason": "Dodge tag. Works while you stand still"}
+      {"name": "Chameleon", "reason": "Dodge tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -24990,7 +25115,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "White Flag", "reason": "Also adds to the fight"},
       {"name": "Cape", "reason": "Dodge tag"},
-      {"name": "Chameleon", "reason": "Dodge tag. Works while you stand still"}
+      {"name": "Chameleon", "reason": "Dodge tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -25278,7 +25405,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "White Flag", "reason": "Also adds to the fight"},
-      {"name": "Chameleon", "reason": "Dodge tag. Works while you stand still"}
+      {"name": "Chameleon", "reason": "Dodge tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -25595,7 +25724,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Duct Tape", "reason": "Offsets -100 Armor"},
       {"name": "Helmet", "reason": "Offsets -100 Armor"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -25919,7 +26050,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -26245,7 +26378,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -26560,7 +26695,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Duct Tape", "reason": "Offsets -100 Armor"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -26877,7 +27014,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Plastic Boots", "reason": "Speed tag"},
-      {"name": "Duct Tape", "reason": "Offsets -100 Armor"}
+      {"name": "Duct Tape", "reason": "Offsets -100 Armor"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -27158,7 +27297,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -27427,7 +27568,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -27690,7 +27833,9 @@
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -27968,7 +28113,9 @@
       {"name": "Wandering Bot", "reason": "Structure tag"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -28291,7 +28438,9 @@
       {"name": "Book", "reason": "Engineering tag"},
       {"name": "Duct Tape", "reason": "Engineering tag"},
       {"name": "Reinforced Steel", "reason": "Engineering tag"},
-      {"name": "Cog", "reason": "Engineering tag"}
+      {"name": "Cog", "reason": "Engineering tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -28569,7 +28718,9 @@
       {"name": "Wandering Bot", "reason": "Structure tag"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -28843,7 +28994,9 @@
       {"name": "Wandering Bot", "reason": "Structure tag"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -29166,7 +29319,9 @@
       {"name": "Book", "reason": "Engineering tag"},
       {"name": "Duct Tape", "reason": "Engineering tag"},
       {"name": "Reinforced Steel", "reason": "Engineering tag"},
-      {"name": "Cog", "reason": "Engineering tag"}
+      {"name": "Cog", "reason": "Engineering tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -31489,7 +31644,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
-      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"}
+      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -31824,7 +31980,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Crystal", "reason": "Offsets -100% Attack Speed. Grows during the wave"},
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
-      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"}
+      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -32161,7 +32319,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Crystal", "reason": "Offsets -100% Attack Speed. Grows during the wave"},
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
-      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"}
+      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -32501,7 +32661,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
-      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"}
+      {"name": "Small Magazine", "reason": "Offsets -100% Attack Speed"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -32812,7 +32974,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Heavy Bullets", "reason": "Range tag"},
-      {"name": "Fossil: Right Leg", "reason": "Range tag"}
+      {"name": "Fossil: Right Leg", "reason": "Range tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -33138,7 +33301,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fossil: Right Leg", "reason": "Range tag"}
+      {"name": "Fossil: Right Leg", "reason": "Range tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -33472,7 +33636,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Baby Gecko", "reason": "Range tag"},
-      {"name": "Heavy Bullets", "reason": "Range tag"}
+      {"name": "Heavy Bullets", "reason": "Range tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -33776,7 +33941,9 @@
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
       {"name": "Honey", "reason": "Explosive tag"},
       {"name": "Spider", "reason": "Offsets -100% Damage"},
-      {"name": "Injection", "reason": "Offsets -100% Damage"}
+      {"name": "Injection", "reason": "Offsets -100% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -34086,7 +34253,9 @@
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
       {"name": "Ritual", "reason": "Offsets -100% Damage"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Injection", "reason": "Offsets -100% Damage"}
+      {"name": "Injection", "reason": "Offsets -100% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -34441,7 +34610,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -34779,7 +34950,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -35113,7 +35286,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Compass", "reason": "Offsets -1% Speed"},
       {"name": "Injection", "reason": "Offsets -1% Damage"},
-      {"name": "Glass Cannon", "reason": "Offsets -1% Damage"}
+      {"name": "Glass Cannon", "reason": "Offsets -1% Damage"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -35421,7 +35596,9 @@
       {"name": "Compass", "reason": "Offsets -1% Speed"},
       {"name": "Terrified Onion", "reason": "Offsets -1% Speed"},
       {"name": "Injection", "reason": "Offsets -1% Damage"},
-      {"name": "Glass Cannon", "reason": "Offsets -1% Damage"}
+      {"name": "Glass Cannon", "reason": "Offsets -1% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -35763,7 +35940,8 @@
       {"name": "Terrified Onion", "reason": "Offsets -1% Speed"},
       {"name": "Heavy Bullets", "reason": "Offsets -1% Damage"},
       {"name": "Glass Cannon", "reason": "Offsets -1% Damage"},
-      {"name": "Injection", "reason": "Offsets -1% Damage"}
+      {"name": "Injection", "reason": "Offsets -1% Damage"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -36038,7 +36216,9 @@
       {"name": "Seashell", "reason": "Ranged Damage tag"},
       {"name": "Bandana", "reason": "Ranged Damage tag"},
       {"name": "Ricochet", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -36343,7 +36523,8 @@
       {"name": "Baby with a Beard", "reason": "Ranged Damage tag"},
       {"name": "Pumpkin", "reason": "Ranged Damage tag"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -36618,7 +36799,9 @@
       {"name": "Pumpkin", "reason": "Ranged Damage tag"},
       {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
-      {"name": "Bandana", "reason": "Ranged Damage tag"}
+      {"name": "Bandana", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -36889,7 +37072,9 @@
       {"name": "Seashell", "reason": "Ranged Damage tag"},
       {"name": "Bandana", "reason": "Ranged Damage tag"},
       {"name": "Ricochet", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -37166,7 +37351,9 @@
       {"name": "Pumpkin", "reason": "Ranged Damage tag"},
       {"name": "Seashell", "reason": "Ranged Damage tag"},
       {"name": "Bandana", "reason": "Ranged Damage tag"},
-      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"}
+      {"name": "Sharp Bullet", "reason": "Ranged Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -37543,7 +37730,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -37887,7 +38075,8 @@
       {"name": "Fruit Basket", "reason": "Suits the consumables"},
       {"name": "Charcoal", "reason": "Melee Damage tag"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -38211,7 +38400,9 @@
       {"name": "Fruit Basket", "reason": "Suits the consumables"},
       {"name": "Alloy", "reason": "Melee Damage tag"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -38537,7 +38728,9 @@
       {"name": "Fruit Basket", "reason": "Suits the consumables"},
       {"name": "Alloy", "reason": "Melee Damage tag"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -38864,7 +39057,9 @@
       {"name": "Charcoal", "reason": "Melee Damage tag"},
       {"name": "Honey", "reason": "Explosive tag"},
       {"name": "Handcuffs", "reason": "Melee Damage tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -39158,7 +39353,9 @@
       {"name": "Greek Fire", "reason": "Offsets +175% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +35% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -39463,7 +39660,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"},
       {"name": "Ghost Outfit", "reason": "Also adds to the fight"},
-      {"name": "Small Fish", "reason": "Offsets +175% Enemy health"}
+      {"name": "Small Fish", "reason": "Offsets +175% Enemy health"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -39750,7 +39949,9 @@
       {"name": "Greek Fire", "reason": "Offsets +175% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +35% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -40057,7 +40258,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"},
       {"name": "Ghost Outfit", "reason": "Also adds to the fight"},
-      {"name": "Small Fish", "reason": "Offsets +175% Enemy health"}
+      {"name": "Small Fish", "reason": "Offsets +175% Enemy health"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -40341,7 +40544,9 @@
       {"name": "Greek Fire", "reason": "Offsets +175% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +35% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -40603,7 +40808,9 @@
       {"name": "Greek Fire", "reason": "Offsets +175% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +35% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +35% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -40912,7 +41119,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Mammoth", "reason": "HP Regeneration tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -41212,7 +41421,9 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Mouse", "reason": "Life Steal tag"},
       {"name": "Bat", "reason": "Life Steal tag"},
-      {"name": "Decomposing Flesh", "reason": "Life Steal tag"}
+      {"name": "Decomposing Flesh", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -41528,7 +41739,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -41843,7 +42056,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Kraken's Eye", "reason": "Offsets -2 Max HP"}
+      {"name": "Kraken's Eye", "reason": "Offsets -2 Max HP"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -42123,7 +42338,9 @@
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -42435,7 +42652,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -42715,7 +42934,9 @@
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -43031,7 +43252,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Kraken's Eye", "reason": "Offsets -2 Max HP"}
+      {"name": "Kraken's Eye", "reason": "Offsets -2 Max HP"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -43378,7 +43601,8 @@
       {"name": "Scope", "reason": "Offsets -100 Range"},
       {"name": "Glasses", "reason": "Offsets -100 Range"},
       {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -100 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -100 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -43711,7 +43935,8 @@
       {"name": "Night Goggles", "reason": "Offsets -100 Range"},
       {"name": "Fossil: Right Leg", "reason": "Offsets -100 Range"},
       {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
-      {"name": "Scope", "reason": "Offsets -100 Range"}
+      {"name": "Scope", "reason": "Offsets -100 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -44054,7 +44279,8 @@
       {"name": "Night Goggles", "reason": "Offsets -100 Range"},
       {"name": "Ghost Outfit", "reason": "Dodge tag"},
       {"name": "Fruit Basket", "reason": "Offsets the lost Life Steal"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -100 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -100 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -44376,7 +44602,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -44671,7 +44899,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -44971,7 +45201,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -45289,7 +45520,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -45589,7 +45822,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -45897,7 +46131,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -46177,7 +46413,9 @@
       {"name": "Scapegoat", "reason": "Lost health never returns"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Lost health never returns"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -46453,7 +46691,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Lost health never returns"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -46744,7 +46983,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Lost health never returns"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -47020,7 +47260,9 @@
       {"name": "Scapegoat", "reason": "Lost health never returns"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Lost health never returns"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -47296,7 +47538,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Lost health never returns"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -47575,7 +47818,9 @@
       {"name": "Scapegoat", "reason": "Lost health never returns"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Lost health never returns"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -49492,7 +49737,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Missile", "reason": "Offsets -400% Damage"},
-      {"name": "Injection", "reason": "Offsets -400% Damage"}
+      {"name": "Injection", "reason": "Offsets -400% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -49818,7 +50065,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Heavy Bullets", "reason": "Offsets -400% Damage"},
-      {"name": "Injection", "reason": "Offsets -400% Damage"}
+      {"name": "Injection", "reason": "Offsets -400% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -50135,7 +50384,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Missile", "reason": "Offsets -400% Damage"},
-      {"name": "Injection", "reason": "Offsets -400% Damage"}
+      {"name": "Injection", "reason": "Offsets -400% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -50453,7 +50704,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Injection", "reason": "Offsets -400% Damage"}
+      {"name": "Injection", "reason": "Offsets -400% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -50757,7 +51010,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -51050,7 +51304,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Power Generator", "reason": "Damage tag"}
+      {"name": "Power Generator", "reason": "Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -51343,7 +51599,9 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -51630,7 +51888,9 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -51915,7 +52175,9 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -52103,7 +52365,7 @@
       {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Medal", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
@@ -52168,8 +52430,8 @@
       {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Fossil: Jaw", "reason": "Worth its price"},
       {"name": "Compass", "reason": "Worth its price"},
-      {"name": "Sifd's Relic", "reason": "Worth its price"},
-      {"name": "Little Frog", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
       {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Adrenaline", "reason": "A gain without a drawback"},
       {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
@@ -52195,9 +52457,12 @@
       {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Garden", "reason": "A gain without a drawback"},
       {"name": "Bone Dice", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
       {"name": "Riposte", "reason": "A gain without a drawback"},
       {"name": "Regeneration Potion", "reason": "A gain without a drawback. Works below half of your health"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
@@ -52401,7 +52666,7 @@
       {"name": "Little Muscley Dude", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Defective Steroids", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
@@ -52473,7 +52738,8 @@
       {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Turret", "reason": "A gain without a drawback"},
       {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
       {"name": "Riposte", "reason": "A gain without a drawback"},
       {"name": "White Flag", "reason": "A gain without a drawback"},
       {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
@@ -52496,6 +52762,7 @@
       {"name": "Bone Dice", "reason": "A gain without a drawback"},
       {"name": "Pocket Factory", "reason": "A gain without a drawback"},
       {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
       {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
       {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
       {"name": "Laser Turret", "reason": "A gain without a drawback"},
@@ -52505,7 +52772,9 @@
       {"name": "Tyler", "reason": "A gain without a drawback"},
       {"name": "Catling Gun", "reason": "A gain without a drawback"},
       {"name": "Glasses", "reason": "A gain without a drawback"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
@@ -52724,7 +52993,7 @@
       {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
@@ -52789,8 +53058,9 @@
       {"name": "Candle", "reason": "Worth its price"},
       {"name": "Jet Pack", "reason": "Worth its price"},
       {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
       {"name": "Coffee", "reason": "Also adds to the fight"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
       {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
       {"name": "Boxing Glove", "reason": "A gain without a drawback"},
       {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
@@ -52823,7 +53093,9 @@
       {"name": "Garden", "reason": "A gain without a drawback"},
       {"name": "Explosive Turret", "reason": "A gain without a drawback"},
       {"name": "Tyler", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
@@ -52831,6 +53103,7 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"}
      ]
@@ -53044,7 +53317,7 @@
       {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
@@ -53109,8 +53382,9 @@
       {"name": "Candle", "reason": "Worth its price"},
       {"name": "Jet Pack", "reason": "Worth its price"},
       {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
       {"name": "Coffee", "reason": "Also adds to the fight"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
       {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
       {"name": "Boxing Glove", "reason": "A gain without a drawback"},
       {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
@@ -53143,7 +53417,9 @@
       {"name": "Garden", "reason": "A gain without a drawback"},
       {"name": "Explosive Turret", "reason": "A gain without a drawback"},
       {"name": "Tyler", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
@@ -53151,6 +53427,7 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"}
      ]
@@ -53369,7 +53646,7 @@
       {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tentacle", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
@@ -53438,11 +53715,12 @@
       {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
       {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
       {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
       {"name": "Improved Tools", "reason": "A gain without a drawback"},
       {"name": "Cute Monkey", "reason": "Also adds to the fight"},
       {"name": "White Flag", "reason": "A gain without a drawback"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
       {"name": "Turret", "reason": "A gain without a drawback"},
       {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
       {"name": "Jerky", "reason": "A gain without a drawback"},
@@ -53465,16 +53743,19 @@
       {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
       {"name": "Tyler", "reason": "A gain without a drawback"},
       {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
       {"name": "Garden", "reason": "A gain without a drawback"},
       {"name": "Catling Gun", "reason": "A gain without a drawback"},
       {"name": "Explosive Turret", "reason": "A gain without a drawback"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"}
@@ -53828,7 +54109,8 @@
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Fossil: Jaw", "reason": "Life Steal tag"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -54180,7 +54462,9 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -54508,7 +54792,8 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -54862,7 +55147,9 @@
       {"name": "Coral", "reason": "HP Regeneration tag. Works while you stand still"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -55196,7 +55483,8 @@
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Mammoth", "reason": "HP Regeneration tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -55546,7 +55834,9 @@
       {"name": "Heavy Bullets", "reason": "Offsets -100% Damage"},
       {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
       {"name": "Kraken's Eye", "reason": "Max HP tag"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -55832,7 +56122,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -56155,7 +56446,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -56457,7 +56749,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -56739,7 +57032,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -57045,7 +57339,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -57347,7 +57643,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"}
+      {"name": "Barricade", "reason": "Armor tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -57655,7 +57952,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -57972,7 +58271,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -58289,7 +58589,9 @@
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -58568,7 +58870,9 @@
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -58853,7 +59157,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -59169,7 +59475,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -59487,7 +59795,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bean Teacher", "reason": "Offsets +130% XP to level up"},
       {"name": "Scar", "reason": "Offsets +130% XP to level up"},
-      {"name": "Diploma", "reason": "Offsets +130% XP to level up"}
+      {"name": "Diploma", "reason": "Offsets +130% XP to level up"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -59766,7 +60075,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Bean Teacher", "reason": "Offsets +130% XP to level up"},
       {"name": "Scar", "reason": "Offsets +130% XP to level up"},
-      {"name": "Diploma", "reason": "Offsets +130% XP to level up"}
+      {"name": "Diploma", "reason": "Offsets +130% XP to level up"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -60137,7 +60448,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Chameleon", "reason": "Offsets -5% Dodge. Works while you stand still"},
-      {"name": "Gambling Token", "reason": "Offsets -5% Dodge"}
+      {"name": "Gambling Token", "reason": "Offsets -5% Dodge"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -60518,7 +60830,8 @@
       {"name": "Duct Tape", "reason": "Offsets -5 Armor"},
       {"name": "Jet Pack", "reason": "Offsets -5% Dodge"},
       {"name": "Chameleon", "reason": "Offsets -5% Dodge. Works while you stand still"},
-      {"name": "Gambling Token", "reason": "Offsets -5% Dodge"}
+      {"name": "Gambling Token", "reason": "Offsets -5% Dodge"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -60886,7 +61199,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Jet Pack", "reason": "Offsets -5% Dodge"},
       {"name": "Chameleon", "reason": "Offsets -5% Dodge. Works while you stand still"},
-      {"name": "Gambling Token", "reason": "Offsets -5% Dodge"}
+      {"name": "Gambling Token", "reason": "Offsets -5% Dodge"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -61255,7 +61569,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Jet Pack", "reason": "Offsets -5% Dodge"},
-      {"name": "Chameleon", "reason": "Offsets -5% Dodge. Works while you stand still"}
+      {"name": "Chameleon", "reason": "Offsets -5% Dodge. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -61551,7 +61867,9 @@
       {"name": "Will-o'-Wisp", "reason": "Elemental Damage tag"},
       {"name": "Pyromaniac", "reason": "Elemental Damage tag"},
       {"name": "Magma Boots", "reason": "Elemental Damage tag. Not with Tardigrade"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -61870,7 +62188,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Will-o'-Wisp", "reason": "Elemental Damage tag"},
       {"name": "Magma Boots", "reason": "Elemental Damage tag. Not with Tardigrade"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -62162,7 +62481,9 @@
       {"name": "Will-o'-Wisp", "reason": "Elemental Damage tag"},
       {"name": "Pyromaniac", "reason": "Elemental Damage tag"},
       {"name": "Magma Boots", "reason": "Elemental Damage tag. Not with Tardigrade"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -62458,7 +62779,9 @@
       {"name": "Boiling Water", "reason": "Elemental Damage tag"},
       {"name": "Will-o'-Wisp", "reason": "Elemental Damage tag"},
       {"name": "Pyromaniac", "reason": "Elemental Damage tag"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -62764,7 +63087,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Heavy Bullets", "reason": "Offsets -60% Damage"},
       {"name": "Bat", "reason": "Life Steal tag"},
-      {"name": "Decomposing Flesh", "reason": "Life Steal tag"}
+      {"name": "Decomposing Flesh", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -63069,7 +63394,9 @@
       {"name": "Missile", "reason": "Offsets -60% Damage"},
       {"name": "Injection", "reason": "Offsets -60% Damage"},
       {"name": "Heavy Bullets", "reason": "Offsets -60% Damage"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -63372,7 +63699,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Heavy Bullets", "reason": "Offsets -60% Damage"},
       {"name": "Injection", "reason": "Offsets -60% Damage"},
-      {"name": "Bat", "reason": "Life Steal tag"}
+      {"name": "Bat", "reason": "Life Steal tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -63655,7 +63983,9 @@
       {"name": "Scapegoat", "reason": "Pet tag"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Dino Egg", "reason": "Pet tag"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -63950,7 +64280,9 @@
       {"name": "Scapegoat", "reason": "Pet tag"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Dino Egg", "reason": "Pet tag"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -64232,7 +64564,10 @@
       {"name": "Jamming Backpack", "reason": "One hit kills you"},
       {"name": "Failsafe Core", "reason": "One hit kills you"},
       {"name": "Ugly Tooth", "reason": "One hit kills you"},
-      {"name": "Snail", "reason": "One hit kills you"}
+      {"name": "Snail", "reason": "One hit kills you"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Sifd's Relic", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -64487,7 +64822,10 @@
       {"name": "Jamming Backpack", "reason": "One hit kills you"},
       {"name": "Failsafe Core", "reason": "One hit kills you"},
       {"name": "Snail", "reason": "One hit kills you"},
-      {"name": "Ugly Tooth", "reason": "One hit kills you"}
+      {"name": "Ugly Tooth", "reason": "One hit kills you"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Sifd's Relic", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -64762,7 +65100,10 @@
       {"name": "Jamming Backpack", "reason": "One hit kills you"},
       {"name": "Failsafe Core", "reason": "One hit kills you"},
       {"name": "Ugly Tooth", "reason": "One hit kills you"},
-      {"name": "Snail", "reason": "One hit kills you"}
+      {"name": "Snail", "reason": "One hit kills you"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Sifd's Relic", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -65040,7 +65381,10 @@
       {"name": "Jamming Backpack", "reason": "One hit kills you"},
       {"name": "Failsafe Core", "reason": "One hit kills you"},
       {"name": "Ugly Tooth", "reason": "One hit kills you"},
-      {"name": "Snail", "reason": "One hit kills you"}
+      {"name": "Snail", "reason": "One hit kills you"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Sifd's Relic", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -65315,7 +65659,10 @@
       {"name": "Jamming Backpack", "reason": "One hit kills you"},
       {"name": "Failsafe Core", "reason": "One hit kills you"},
       {"name": "Ugly Tooth", "reason": "One hit kills you"},
-      {"name": "Snail", "reason": "One hit kills you"}
+      {"name": "Snail", "reason": "One hit kills you"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Sifd's Relic", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -65583,7 +65930,9 @@
       {"name": "Jamming Backpack", "reason": "One hit kills you"},
       {"name": "Failsafe Core", "reason": "One hit kills you"},
       {"name": "Ugly Tooth", "reason": "One hit kills you"},
-      {"name": "Snail", "reason": "One hit kills you"}
+      {"name": "Snail", "reason": "One hit kills you"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Sifd's Relic", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -65875,7 +66224,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -66172,7 +66522,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -66544,7 +66896,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Injection", "reason": "Offsets -10% Damage"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
-      {"name": "Bowler Hat", "reason": "Luck tag"}
+      {"name": "Bowler Hat", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -66887,7 +67241,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Lucky Charm", "reason": "Luck tag"}
+      {"name": "Lucky Charm", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -67255,7 +67611,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Injection", "reason": "Offsets -10% Damage"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
-      {"name": "Bowler Hat", "reason": "Luck tag"}
+      {"name": "Bowler Hat", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -67602,7 +67960,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Lucky Charm", "reason": "Luck tag"}
+      {"name": "Lucky Charm", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -69079,7 +69439,9 @@
       {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"}
+      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -69377,7 +69739,9 @@
       {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -69687,7 +70051,9 @@
       {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -69984,7 +70350,9 @@
       {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"}
+      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -70294,7 +70662,9 @@
       {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
       {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"}
+      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -70636,7 +71006,8 @@
       {"name": "Glasses", "reason": "Offsets -10 Range"},
       {"name": "Fish Hook", "reason": "Curse tag"},
       {"name": "Night Goggles", "reason": "Offsets -10 Range"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -70952,7 +71323,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scope", "reason": "Offsets -10 Range"}
+      {"name": "Scope", "reason": "Offsets -10 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -71263,7 +71635,8 @@
       {"name": "Glasses", "reason": "Offsets -10 Range"},
       {"name": "Night Goggles", "reason": "Offsets -10 Range"},
       {"name": "Heavy Bullets", "reason": "Offsets -10 Range"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -71601,7 +71974,8 @@
       {"name": "Glasses", "reason": "Offsets -10 Range"},
       {"name": "Fish Hook", "reason": "Curse tag"},
       {"name": "Night Goggles", "reason": "Offsets -10 Range"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -71912,7 +72286,8 @@
       {"name": "Glasses", "reason": "Offsets -10 Range"},
       {"name": "Night Goggles", "reason": "Offsets -10 Range"},
       {"name": "Heavy Bullets", "reason": "Offsets -10 Range"},
-      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"}
+      {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -72239,7 +72614,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Fish Hook", "reason": "Curse tag"},
       {"name": "Fossil: Right Leg", "reason": "Offsets -10 Range"},
-      {"name": "Scope", "reason": "Offsets -10 Range"}
+      {"name": "Scope", "reason": "Offsets -10 Range"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -72531,7 +72907,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Small Fish", "reason": "Offsets +100% Enemy health"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -72832,7 +73210,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -73151,7 +73531,8 @@
       {"name": "Giant Belt", "reason": "Offsets +100% Enemy health"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -73439,7 +73820,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Small Fish", "reason": "Offsets +100% Enemy health"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -73741,7 +74124,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Small Fish", "reason": "Offsets +100% Enemy health"},
       {"name": "Feather", "reason": "Also adds to the fight"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -74042,7 +74427,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Fruit Basket", "reason": "Suits the consumables"}
+      {"name": "Fruit Basket", "reason": "Suits the consumables"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -74387,7 +74774,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
       {"name": "Feather", "reason": "Also adds to the fight"},
-      {"name": "Bowler Hat", "reason": "Luck tag"}
+      {"name": "Bowler Hat", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -74709,7 +75098,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Bowler Hat", "reason": "Luck tag"}
+      {"name": "Bowler Hat", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -75052,7 +75443,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -75393,7 +75785,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
       {"name": "Feather", "reason": "Also adds to the fight"},
-      {"name": "Bowler Hat", "reason": "Luck tag"}
+      {"name": "Bowler Hat", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -75715,7 +76109,9 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Bowler Hat", "reason": "Luck tag"}
+      {"name": "Bowler Hat", "reason": "Luck tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -76031,7 +76427,9 @@
       {"name": "Eldritch Figurine", "reason": "Offsets the lost Life Steal"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Lucky Charm", "reason": "Luck tag"},
-      {"name": "Ghost Outfit", "reason": "Also adds to the fight"}
+      {"name": "Ghost Outfit", "reason": "Also adds to the fight"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -76356,7 +76754,9 @@
       {"name": "Duct Tape", "reason": "Engineering tag"},
       {"name": "Chameleon", "reason": "Offsets -20% Dodge. Works while you stand still"},
       {"name": "Gummy Berserker", "reason": "Offsets -100% Attack Speed"},
-      {"name": "Feather", "reason": "Offsets -20% Dodge"}
+      {"name": "Feather", "reason": "Offsets -20% Dodge"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -76655,7 +77055,9 @@
       {"name": "Jet Pack", "reason": "Offsets -20% Dodge"},
       {"name": "Gummy Berserker", "reason": "Offsets -100% Attack Speed"},
       {"name": "Crystal", "reason": "Offsets -100% Attack Speed. Grows during the wave"},
-      {"name": "Feather", "reason": "Offsets -20% Dodge"}
+      {"name": "Feather", "reason": "Offsets -20% Dodge"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -76980,7 +77382,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -77256,7 +77659,9 @@
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -77551,7 +77956,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -77848,7 +78255,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -78152,7 +78561,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"}
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -78490,7 +78901,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Rip and Tear", "reason": "Melee Damage tag"}
+      {"name": "Rip and Tear", "reason": "Melee Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -78825,7 +79238,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Small Fish", "reason": "Offsets +200% Enemy health"}
+      {"name": "Small Fish", "reason": "Offsets +200% Enemy health"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -79120,7 +79535,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -79449,7 +79866,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Plastic Boots", "reason": "Speed tag"},
-      {"name": "Power Generator", "reason": "Speed tag"}
+      {"name": "Power Generator", "reason": "Speed tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -79787,7 +80205,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Terrified Onion", "reason": "Speed tag"},
       {"name": "Plastic Boots", "reason": "Speed tag"},
-      {"name": "Power Generator", "reason": "Speed tag"}
+      {"name": "Power Generator", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -80118,7 +80538,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Plastic Boots", "reason": "Speed tag"},
-      {"name": "Power Generator", "reason": "Speed tag"}
+      {"name": "Power Generator", "reason": "Speed tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -80435,7 +80856,8 @@
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Plastic Boots", "reason": "Speed tag"},
-      {"name": "Power Generator", "reason": "Speed tag"}
+      {"name": "Power Generator", "reason": "Speed tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -80756,7 +81178,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Terrified Onion", "reason": "Speed tag"},
       {"name": "Plastic Boots", "reason": "Speed tag"},
-      {"name": "Power Generator", "reason": "Speed tag"}
+      {"name": "Power Generator", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -82997,7 +83421,9 @@
       {"name": "Alloy", "reason": "Melee Damage tag"},
       {"name": "Esty's Couch", "reason": "Max HP tag"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -83330,7 +83756,8 @@
       {"name": "Handcuffs", "reason": "Melee Damage tag"},
       {"name": "Honey", "reason": "Explosive tag"},
       {"name": "Charcoal", "reason": "Melee Damage tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -83681,7 +84108,8 @@
       {"name": "Magma Boots", "reason": "Offsets -10% Speed. Not with Tardigrade"},
       {"name": "Esty's Couch", "reason": "Max HP tag"},
       {"name": "Honey", "reason": "Explosive tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -84001,7 +84429,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"}
+      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -84296,7 +84726,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Helmet", "reason": "Offsets -1 Armor"}
+      {"name": "Helmet", "reason": "Offsets -1 Armor"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -84624,7 +85056,8 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"}
+      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ],
@@ -84940,7 +85373,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"}
+      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -85248,7 +85683,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"}
+      {"name": "Corrupted Shard", "reason": "Offsets -3% Damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -85549,7 +85986,9 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Injection", "reason": "Offsets -3% Damage"},
       {"name": "Heavy Bullets", "reason": "Offsets -3% Damage"},
-      {"name": "Duct Tape", "reason": "Offsets -1 Armor"}
+      {"name": "Duct Tape", "reason": "Offsets -1 Armor"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -85864,7 +86303,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Cute Monkey", "reason": "Health stays low between waves"}
+      {"name": "Cute Monkey", "reason": "Health stays low between waves"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -86185,7 +86626,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Cute Monkey", "reason": "Health stays low between waves"}
+      {"name": "Cute Monkey", "reason": "Health stays low between waves"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -86474,7 +86917,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Weird Food", "reason": "Health stays low between waves"}
+      {"name": "Weird Food", "reason": "Health stays low between waves"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -86771,7 +87216,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -87080,7 +87527,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -87402,7 +87851,8 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -87647,7 +88097,8 @@
       {"name": "Piggy Bank", "reason": "Materials are your health. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Offsets +6% Enemy damage"},
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
-      {"name": "Scapegoat", "reason": "Offsets +6% Enemy damage"}
+      {"name": "Scapegoat", "reason": "Offsets +6% Enemy damage"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -87899,7 +88350,9 @@
       {"name": "Piggy Bank", "reason": "Materials are your health. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Offsets +6% Enemy damage"},
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
-      {"name": "Scapegoat", "reason": "Offsets +6% Enemy damage"}
+      {"name": "Scapegoat", "reason": "Offsets +6% Enemy damage"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -88208,7 +88661,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Power Generator", "reason": "Speed tag"},
       {"name": "Terrified Onion", "reason": "Speed tag"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -88510,7 +88965,9 @@
       {"name": "Fossil: Left Leg", "reason": "Speed tag"},
       {"name": "Power Generator", "reason": "Speed tag"},
       {"name": "Terrified Onion", "reason": "Speed tag"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -88834,7 +89291,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Plastic Boots", "reason": "Speed tag"}
+      {"name": "Plastic Boots", "reason": "Speed tag"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -89174,7 +89632,8 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -89442,7 +89901,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -89756,7 +90217,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -90049,7 +90512,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Greek Fire", "reason": "Offsets the fog"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -90353,7 +90818,9 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Greek Fire", "reason": "Offsets the fog"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -90660,7 +91127,8 @@
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Greek Fire", "reason": "Offsets the fog"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -90986,7 +91454,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
       {"name": "Snake", "reason": "Elemental Damage tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -91314,7 +91784,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
       {"name": "Snake", "reason": "Elemental Damage tag"},
-      {"name": "Explosive Shells", "reason": "Explosive tag"}
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -91650,7 +92122,9 @@
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
       {"name": "Explosive Shells", "reason": "Explosive tag"},
       {"name": "Kraken's Eye", "reason": "Explosive tag"},
-      {"name": "Snake", "reason": "Elemental Damage tag"}
+      {"name": "Snake", "reason": "Elemental Damage tag"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -91971,7 +92445,8 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -92239,7 +92714,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Suits the structures of the build"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -92563,7 +93040,8 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -92854,7 +93332,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -93153,7 +93633,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]
@@ -93461,7 +93943,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -93746,7 +94230,8 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     },
     {
@@ -94025,7 +94510,9 @@
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"}
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Baby Gecko", "reason": "Makes the materials easier to collect"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"}
      ]
     }
    ]

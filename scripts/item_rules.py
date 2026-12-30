@@ -22,6 +22,7 @@ TREES = r"\btrees?\b"
 CRATES = r"extra item in a crate|dig up a crate"
 GATHERING = r"^\+\d+% pickup range|attract a material|collects materials"
 TOUGH_ENEMIES = r"take \d+% more damage|damage against (bosses|targets above)|enemy's current health|current enemy HP"
+GATHERED = "Makes the materials easier to collect"
 EARLY = "Brings materials or experience: the earlier, the better"
 
 # (effect of the character, reason shown, effect of the item). \1 is the number of the effect of the character.
@@ -44,6 +45,7 @@ NEEDS = [
     (r"permanent obscuring fog", "Offsets the fog", r"^Fog visibility"),
     (r"(\+\d+%) Enemies$", r"Suits \1 Enemies", r"every current living enemy|slows down nearby enemies"),
     (r"(\+\d+%) Map Size", r"Suits \1 Map Size", GATHERING),
+    (r"can't attack while moving", "Less walking to gather, so more attacks", GATHERING),
     (r"[Pp]ick(ing)? up a material", "Suits the picked up materials", GATHERING),
     (r"More trees spawn", "Suits the extra trees", TREES),
     (r"picking up a consumable|[Cc]onsumables .*explode", "Suits the consumables", CONSUMABLES),
@@ -145,4 +147,6 @@ def cause(item, character, measured, raised, endless):
             return "Protects every build, without a measure"
         if common := [s for s in raised if s in item["tags"]]:
             return f"Suits the {common[0]} of the build"
+        if said(GATHERING, item["effects"]):
+            return GATHERED
     return None

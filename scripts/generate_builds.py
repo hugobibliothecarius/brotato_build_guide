@@ -1245,7 +1245,8 @@ def stat_table(build, profile):
 
 
 def shop_targets(page, character, spawns):
-    """What to buy: [{name, reason, key}]. The key items first, then the others by their gain for their price.
+    """What to buy: [{name, reason, key}]. The key items first, then the others by their gain for their price,
+    and last the items that only make the materials easier to collect.
 
     spawns tells whether the weapons place structures. An item is there when the lists of the build hold it, or when a rule of item_rules.py gives a reason to buy it.
     """
@@ -1273,7 +1274,7 @@ def shop_targets(page, character, spawns):
         listed["Tardigrade"] += f". Not with {join(harmful)}"
         for name in harmful:
             listed[name] += ". Not with Tardigrade"
-    order = sorted(listed, key=lambda n: (keys.index(n) if n in keys else len(keys), -worth(n)))
+    order = sorted(listed, key=lambda n: (keys.index(n) if n in keys else len(keys), listed[n] == item_rules.GATHERED, -worth(n)))
     return [{"name": name, "reason": listed[name], **({"key": True} if name in keys else {})} for name in order]
 
 

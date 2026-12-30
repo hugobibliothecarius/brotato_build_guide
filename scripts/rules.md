@@ -164,8 +164,9 @@ The key items, up to eight, are always there, and so are the items that the list
 6. Materials and experience: the item brings some without a drawback, even when the calculation cannot measure how much. Examples: Coupon and Piggy Bank. The tooltip says that an early purchase brings more.
 7. Protection: the item blocks shots, draws the enemies away or slows them, without a drawback. Example: Jellyshield. The calculation does not measure this benefit.
 8. Stat of the build: the benefit of the item is not measured, the item has no drawback, and one of its tags is a stat that the build raises.
+9. Gathering: the item makes the materials easier to collect, without a drawback. Examples: Alien Tongue and Baby Gecko. The calculation gives no value to this benefit. These items come last in their tier, so they never take the place of one of the first 12.
 
-Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules 1, 3, 6, 7 and 8 accept a benefit without a measure when the measured drawbacks cost less than two tier II upgrades.
+Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules 1, 3, 6, 7, 8 and 9 accept a benefit without a measure when the measured drawbacks cost less than two tier II upgrades.
 
 These rules leave an item out:
 
