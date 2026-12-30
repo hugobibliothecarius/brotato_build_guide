@@ -78,13 +78,14 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return '<li><span class="weapon">' + icon("weapons", name, size) + '<span class="count">' + count + "×</span></span><strong>" + term(name, name) + "</strong></li>";
 }
-/* An item of the shop. A key item has a white frame with the word KEY, and a dot means that the shop favors it for this character.
+/* An item of the shop. The background has the color of the tier. A key item has a star, and a dot means that the shop favors it for this character.
    The first letter of an expansion marks its items, as on the characters.
    The tooltip gives the reason. */
+const KEY_STAR = '<span class="star" aria-hidden="true">★</span>';
 function shopItem(item, { reason, key, folded }, favored, badge = "") {
-  return '<li' + (folded ? ' class="folded"' : "") + '><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame' + (key ? " key" : "") + '">' + icon("items", item.name, "medium") + (key ? '<span class="key-tag">KEY</span>' : "") +
+  return '<li' + (folded ? ' class="folded"' : "") + '><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame">' + icon("items", item.name, "medium") + (key ? KEY_STAR : "") +
     (favored ? '<span class="favored" aria-hidden="true"></span>' : "") + setBadge(item.set) + badge + '</span><span class="item-name">' + escapeHtml(item.name) + "</span>" +
-    (favored ? '<span class="visually-hidden">, favored by the shop</span>' : "") + "</button></li>";
+    (key ? '<span class="visually-hidden">, key item</span>' : "") + (favored ? '<span class="visually-hidden">, favored by the shop</span>' : "") + "</button></li>";
 }
 /* The items to buy, by tier: one grid, the key items first, then the others, both in alphabetical order.
    The order of the list, by priority, chooses the items that show first. */
@@ -126,7 +127,7 @@ function verdict(item) {
 }
 function resultRow(item) {
   const [kind, reason] = verdict(item), [color, sign, word] = VERDICTS[kind];
-  return '<li><span class="frame t' + item.tier + '">' + icon("items", item.name, "medium") + setBadge(item.set) + tierBadge(item.tier) + "</span><div><strong>" + escapeHtml(item.name) + '</strong><p class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + word + "</p>" +
+  return '<li><span class="frame t' + item.tier + '">' + icon("items", item.name, "medium") + (shownBuild.shop.some(entry => entry.key && entry.name === item.name) ? KEY_STAR : "") + setBadge(item.set) + tierBadge(item.tier) + "</span><div><strong>" + escapeHtml(item.name) + '</strong><p class="' + color + '"><span aria-hidden="true">' + sign + "</span> " + word + "</p>" +
     "<p>" + escapeHtml(reason) + ".</p>" + '<p class="muted">' + escapeHtml([...item.effects, EXPANSIONS[item.set]].filter(Boolean).join(" · ")) + "</p></div></li>";
 }
 /* The names that start with the search come first. */
@@ -173,7 +174,7 @@ function withTerms(text) {
 }
 /* Help on the sections. renderCharacter and renderBuild add the texts that depend on the character. */
 const HELP = {
-  shop: "By tier, from the first items that the shop offers to the last ones. The wave is the first shop where the tier can appear. In each tier, the KEY items come first, then the others, in alphabetical order. The items that show first are the best for this build.</p><p>KEY: the items that add the most to the fight, eight at most for the build.</p><p>● The shop offers it more often to this character.",
+  shop: "By tier, from the first items that the shop offers to the last ones. The wave is the first shop where the tier can appear. In each tier, the key items come first, then the others, in alphabetical order. The items that show first are the best for this build.</p><p>★ Key items: those that add the most to the fight, eight at most for the build.</p><p>● The shop offers it more often to this character.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name, reason) {
   const weapon = game.weapons[name];
