@@ -78,26 +78,27 @@ const weaponSpecial = weapon => /^-?$/.test(weapon.special) ? "" : "<p>" + escap
 function weaponCard(name, count, size) {
   return '<li><span class="weapon">' + icon("weapons", name, size) + '<span class="count">' + count + "×</span></span><strong>" + term(name, name) + "</strong></li>";
 }
-/* An item of the shop. The background has the color of the tier. A key item has a star, and a dot means that the shop favors it for this character.
+/* An item of the shop. The background has the color of the tier. A key item has a star.
    The first letter of an expansion marks its items, as on the characters.
    The tooltip gives the reason. */
 const KEY_STAR = '<span class="star" aria-hidden="true">★</span>';
-function shopItem(item, { reason, key, folded }, favored, badge = "") {
-  return '<li' + (folded ? ' class="folded"' : "") + '><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame">' + icon("items", item.name, "medium") + (key ? KEY_STAR : "") +
-    (favored ? '<span class="favored" aria-hidden="true"></span>' : "") + setBadge(item.set) + badge + '</span><span class="item-name">' + escapeHtml(item.name) + "</span>" +
-    (key ? '<span class="visually-hidden">, key item</span>' : "") + (favored ? '<span class="visually-hidden">, favored by the shop</span>' : "") + "</button></li>";
+function shopItem(item, { reason, key, folded }, badge = "") {
+  return '<li' + (folded ? ' class="folded"' : "") + '><button type="button" class="term t' + item.tier + '" data-term="' + escapeHtml(item.name) + '" data-reason="' + escapeHtml(reason) + '"><span class="frame">' + icon("items", item.name, "medium") + (key ? KEY_STAR : "") + setBadge(item.set) + badge + '</span><span class="item-name">' + escapeHtml(item.name) + "</span>" +
+    (key ? '<span class="visually-hidden">, key item</span>' : "") + "</button></li>";
 }
+/* Why to buy an item. The shop offers an item more often when it shares a tag with the character. */
+const fullReason = ({ name, reason }) => reason + (game.items[name].tags.some(tag => game.characters[state.character].tags.includes(tag)) ? ". The shop offers it more often to this character" : "");
 /* The items to buy, by tier: one grid, the key items first, then the others, both in alphabetical order.
    The order of the list, by priority, chooses the items that show first. */
-function shopTiers(shop, favored) {
-  const entries = Object.fromEntries(shop.map(entry => [entry.name, { ...entry }]));
+function shopTiers(shop) {
+  const entries = Object.fromEntries(shop.map(entry => [entry.name, { ...entry, reason: fullReason(entry) }]));
   const items = itemsOf(Object.keys(entries));
   return guide.meta.tierWaves.map((wave, i) => {
     const shown = items.filter(item => Number(item.tier) === i + 1);
     shown.slice(TIER_FIRST).forEach(item => { entries[item.name].folded = true; });
     shown.sort((a, b) => !!entries[b.name].key - !!entries[a.name].key || a.name.localeCompare(b.name));
     return shown.length ? '<section><h4 id="tier-' + (i + 1) + '"><span class="tier t' + (i + 1) + '">Tier ' + ROMAN[i + 1] + '</span> <span class="muted">from wave ' + wave + '</span></h4><ul class="shop" id="shop-' + (i + 1) + '" aria-labelledby="tier-' + (i + 1) + '">' +
-      shown.map(item => shopItem(item, entries[item.name], favored(item))).join("") + "</ul>" +
+      shown.map(item => shopItem(item, entries[item.name])).join("") + "</ul>" +
       (shown.length > TIER_FIRST ? '<button type="button" class="more" data-tier="' + (i + 1) + '" aria-controls="shop-' + (i + 1) + '"></button>' : "") + "</section>" : "";
   }).join("");
 }
@@ -120,7 +121,7 @@ const VERDICTS = { buy: ["pos", "✓", "Recommended"], avoid: ["neg", "✕", "Av
 function verdict(item) {
   const target = shownBuild.shop.find(entry => entry.name === item.name), banned = game.characters[state.character].banned;
   if (!owned(item.set)) return ["no", "Needs the expansion " + EXPANSIONS[item.set] + ", left out by your filters"];
-  if (target) return ["buy", target.reason];
+  if (target) return ["buy", fullReason(target)];
   if (banned.items.includes(item.name) || item.tags.some(tag => banned.groups.includes(tag))) return ["no", "The shop does not offer it to this character"];
   if (avoidedBy(shownBuild).includes(item.name)) return ["avoid", avoidReason(item.name)[0].toUpperCase() + avoidReason(item.name).slice(1)];
   return ["no", "No rule of this guide calls for it"];
@@ -174,7 +175,7 @@ function withTerms(text) {
 }
 /* Help on the sections. renderCharacter and renderBuild add the texts that depend on the character. */
 const HELP = {
-  shop: "By tier, from the first items that the shop offers to the last ones. The wave is the first shop where the tier can appear. In each tier, the key items come first, then the others, in alphabetical order. The items that show first are the best for this build.</p><p>★ Key items: those that add the most to the fight, eight at most for the build.</p><p>● The shop offers it more often to this character.",
+  shop: "By tier, from the first items that the shop offers to the last ones. The wave is the first shop where the tier can appear. In each tier, the key items come first, then the others, in alphabetical order. The items that show first are the best for this build.</p><p>★ Key items: those that add the most to the fight, eight at most for the build.",
   strength: "Compared to this character’s best build at each wave. Not tested in game.</p><p>▲ Strong from 90%, = Average from 75%, ▼ Weak below." };
 function tooltipHtml(name, reason) {
   const weapon = game.weapons[name];
@@ -338,14 +339,11 @@ function renderBuild(entry) {
   HELP.stats = "In order of priority, with the value to reach by wave " + last + ", then what an upgrade gives at tiers I to IV." +
     (build.avoidStats.length ? "</p><p>✕ Avoid: " + escapeHtml(build.avoidStats.join(", ")) + "." : "");
   $("note-weight").hidden = state.mode !== "endless";
-  const tags = game.characters[state.character].tags;
-  const favored = item => item.tags.some(tag => tags.includes(tag));
-  $("shop").innerHTML = shopTiers(build.shop, favored);
+  $("shop").innerHTML = shopTiers(build.shop);
   $("shop").querySelectorAll(".more").forEach(foldTier);
-  $("legend-favored").hidden = !$("shop").querySelector(".favored");
   for (const id of Object.keys(EXPANSIONS)) $("legend-" + id).hidden = !$("shop").querySelector(".badge." + id);
   $("avoid").innerHTML = itemsOf(avoidedBy(build)).slice(0, AVOID_ITEMS).map(item =>
-    shopItem(item, { reason: "Avoid: " + avoidReason(item.name) }, false, tierBadge(item.tier))).join("");
+    shopItem(item, { reason: "Avoid: " + avoidReason(item.name) }, tierBadge(item.tier))).join("");
   shownBuild = build;
   renderItemSearch();
   $("phases").innerHTML = build.phases.map(phaseBadge).join("");

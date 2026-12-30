@@ -145,19 +145,18 @@ button { font: inherit; color: inherit; }
 .shop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 4px; }
 .shop button, .avoid button { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 44px; color: var(--text-muted); font-size: 13px; line-height: 1.2; text-decoration: none; cursor: help; }
 .shop button { flex-direction: column; width: 100%; height: 100%; text-align: center; }
-/* The marks of an item: a star for a key item, the letter of its expansion, and a dot when the shop favors it. Each has its corner. */
+/* The marks of an item: a star for a key item and the letter of its expansion. Each has its corner. */
 .shop button { gap: 5px; }
 .star { position: absolute; top: 0; left: 0; padding: 3px; color: var(--accent); font-size: 12px; line-height: 1; }
 .frame .badge { top: 0; right: 0; padding: 3px 4px; }
 .frame .star, .frame .badge, .frame .tier { text-shadow: 0 0 2px var(--bg), 1px 1px 0 var(--bg), -1px 1px 0 var(--bg), 1px -1px 0 var(--bg), -1px -1px 0 var(--bg); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; color: var(--text-muted); font-size: 13px; }
 .legend li { display: flex; align-items: center; gap: 8px; }
-.legend .star, .legend .favored, .legend .badge { position: static; padding: 0; }
+.legend .star, .legend .badge { position: static; padding: 0; }
 .shop [hidden] { display: none; }
 .more { display: block; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
 .more:hover { background: var(--surface-alt); color: var(--text); }
 .shop button:hover, .avoid button:hover { color: var(--text); }
-.favored { position: absolute; bottom: 3px; left: 3px; width: 8px; height: 8px; border: 1px solid var(--bg); border-radius: 50%; background: var(--value); }
 /* Search of an item: the answer for the build replaces the tiers, in plain view, without a tooltip.
    The block keeps the height of the screen, so that the field stays in place above the keyboard of a phone. */
 .block.searching { min-height: 100vh; min-height: 100svh; }
@@ -175,7 +174,6 @@ button { font: inherit; color: inherit; }
 .avoid li { align-self: start; }
 .avoid button { flex-direction: column; width: 100%; text-align: center; }
 .avoid .frame { width: 40px; height: 40px; }
-.avoid .favored { display: none; }
 .frame { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius); background: color-mix(in srgb, var(--tier) 32%, var(--bg)); }
 .frame .tier { position: absolute; right: 0; bottom: 0; padding: 2px 4px; color: var(--value); font-size: 13px; font-weight: 600; line-height: 1; }
 .t1 { --tier: var(--t1); } .t2 { --tier: var(--t2); } .t3 { --tier: var(--t3); } .t4 { --tier: var(--t4); }
