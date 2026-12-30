@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+import make_icons
 from generate_builds import CHARACTERS, MODES, slot_count, use
 
 DATA_FOLDER = Path(__file__).resolve().parent.parent / "data"
@@ -99,4 +100,7 @@ if __name__ == "__main__":
         found = check(game, json.loads((DATA_FOLDER / mode.file).read_text(encoding="utf-8")))
         failed = failed or bool(found)
         print("\n".join(found) or f"{mode.file} is valid")
-    sys.exit(failed)
+    icons = json.loads((DATA_FOLDER.parent / "assets" / "icons" / "icons.json").read_text(encoding="utf-8"))
+    missing = [name for part, name in make_icons.shown() if name not in icons[part]]
+    print(f"No icon, run make_icons.py: {', '.join(missing)}" if missing else "Every icon is there")
+    sys.exit(failed or bool(missing))

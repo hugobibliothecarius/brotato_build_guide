@@ -2,8 +2,9 @@
 
 Usage: python3 scripts/make_icons.py path/to/press_kit
 
-The input folder is a copy of the Blobfish Games press kit, with the same subfolders. Only the icons of
-the characters, weapons and items named by the two files of builds are kept, reduced to the size of the page.
+The input folder is a copy of the Blobfish Games press kit, with the same subfolders. Its
+subfolder "wiki" holds the images of the Brotato Wiki for the items that the press kit does not have. Only the icons of
+the characters, of the items that the shop sells and of what the two files of builds name are kept, reduced to the size of the page.
 The original images stay out of the repository. The page also works without the icons folder.
 This script needs Pillow. Run it after generate_builds.py.
 """
@@ -18,7 +19,7 @@ COLUMNS = 16
 FOLDERS = {
     "characters": ("character_appearances", "dlc_1/character_appearances", "dlc_2/character_appearances"),
     "weapons": ("weapons", "dlc_1/weapons", "dlc_2/weapons"),
-    "items": ("items", "dlc_1/items", "dlc_2/items", "dlc_2/neutrals_and_structures")}
+    "items": ("items", "dlc_1/items", "dlc_2/items", "dlc_2/neutrals_and_structures", "wiki")}
 # Files whose name differs from the name shown in the game.
 FILES = {
     "Quarterstaff": "fighting_stick", "Flaming Brass Knuckles": "flaming_knuckles", "Thief Dagger": "dagger",
@@ -31,7 +32,9 @@ FILES = {
     "Lootworm": "egg_material_catcher", "Medical Turret": "healing_turret", "Ratzilla": "ratzilla_pet",
     "Scapegoat": "aggro_balofhay", "Builder's Turret": "builder_turret_0",
     "Alien Worm": "living_booger", "Eyes Surgery": "eye_surgery", "Hungry Hungry Dinosaur": "hungry_hungry_dino",
-    "Predator's Claw": "predators_fang", "Shackles": "schackles"}
+    "Predator's Claw": "predators_fang", "Shackles": "schackles",
+    "Fossil: Skull": "fossil_right_skull", "Fossil: Spine": "fossil_right_spine", "Fossil: Tail": "fossil_right_tail",
+    "Fossil: Tooth": "fossil_right_tooth", "Dino Egg": "dino_egg_0"}
 
 
 def key(name):
@@ -39,13 +42,13 @@ def key(name):
 
 
 def shown():
-    """Names that the page shows: every character, and what the builds and the character effects name."""
+    """Names that the page shows: every character, every item that the search can find, and what the builds and the character effects name."""
     data = json.loads((ROOT / "data" / "game.json").read_text(encoding="utf-8"))
     builds = [json.loads((ROOT / "data" / file).read_text(encoding="utf-8")) for file in ("builds.json", "builds_endless.json")]
     texts = json.dumps(builds, ensure_ascii=False) + json.dumps([c["effects"] for c in data["characters"]], ensure_ascii=False)
     for part in FOLDERS:
         for entry in data[part]:
-            if part == "characters" or re.search(r"(?<![\w-])" + re.escape(entry["name"]), texts):
+            if part == "characters" or part == "items" and float(entry["price"] or 0) > 1 or re.search(r"(?<![\w-])" + re.escape(entry["name"]), texts):
                 yield part, entry["name"]
 
 

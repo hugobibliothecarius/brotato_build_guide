@@ -49,7 +49,7 @@ The scripts need Python 3.11 or later. Only the icons need another package, list
 
 The addresses in `index.html` contain a version, so that browsers never mix a new page with old files. After a change to `css`, `js`, `data` or `assets` without `update.py`, run `python3 scripts/set_version.py`.
 
-When both sources differ, the game statistics replace the wiki. To update the icons, put the Blobfish Games press kit in `raw_game_files/press_kit` before step 2.
+When both sources differ, the game statistics replace the wiki. To update the icons, put the Blobfish Games press kit in `raw_game_files/press_kit` before step 2. Images from the wiki go in its `wiki` subfolder.
 
 ## Local preview
 
@@ -59,7 +59,7 @@ The page loads its data files, so it needs a web server. In the project folder, 
 
 `data/game.json` adapts content from the Brotato Wiki. Like the wiki, it is released under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). The Lilita One font is released under the SIL Open Font License 1.1. The rest of the project is released under the [MIT License](LICENSE).
 
-Brotato is a game developed by Blobfish Games. Its name, characters and images belong to their respective owners. The licenses above do not cover the icons in `assets/icons/`. The icons come from the Blobfish Games press kit, reduced to the size of the page. They only identify the characters, weapons and items. The original images are not in this repository. The page also works without the icons.
+Brotato is a game developed by Blobfish Games. Its name, characters and images belong to their respective owners. The licenses above do not cover the icons in `assets/icons/`. The icons come from the Blobfish Games press kit, reduced to the size of the page. The icons of Chimera Cells and Evolved Leap are not in the press kit and come from the Brotato Wiki. All the icons only identify the characters, weapons and items. The original images are not in this repository. The page also works without the icons.
 
 This guide is free and has no advertising. It is not affiliated with Blobfish Games.
 
@@ -68,4 +68,4 @@ This guide is free and has no advertising. It is not affiliated with Blobfish Ga
 - [mojimoon, “brotato”](https://github.com/mojimoon/brotato): statistics extracted from the game
 - [mojimoon, “Detailed Explanation of Brotato’s Weapon Cooldown Mechanics”](https://github.com/mojimoon/brotato/blob/main/docs/Brotato-weapon-cooldown-en.md): time between two attacks
 - [Blobfish Games, “Brotato” press kit](https://blobfishgames.notion.site/Brotato-cb88a14520ba4703ae9aed4ab438427c): icons
-- [Brotato Wiki](https://brotato.wiki.spellsandguns.com/): unlock conditions, attack types, item tags and stat rules
+- [Brotato Wiki](https://brotato.wiki.spellsandguns.com/): unlock conditions, attack types, item tags, stat rules and two icons
