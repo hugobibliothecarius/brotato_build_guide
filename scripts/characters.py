@@ -22,6 +22,7 @@ The effects come from data/game.json. Keys of a profile:
   items            items held at the start
   pets             True when the pets of the shop deal the damage
   crowd            share of the score given to groups of enemies, 0.5 by default
+  enemy_health     more health of the enemies in percent: at the start, then gained with each wave
   health           "one hit", "no healing", "materials", "peaceful", or health lost per second as a number
   still            True when the character cannot attack while moving
   useless          stats that do not help this character, although the shop offers them
@@ -102,8 +103,8 @@ CHARACTERS = {
                 "spawns": [{"damage": 10, "scaling": {"Melee Damage": 5}, "perSecond": 0.1, "area": True}],
                 "tip": "Pick up consumables at full health: each one explodes and raises Explosion Damage.",
                 "limit": "The figures suppose one consumable every ten seconds."},
-    "Jack": {"crowd": 0.25, "tip": "Prepare for single targets: enemies are fewer but have 175% more health.",
-             "limit": "Single enemies count more, because 70% fewer enemies appear. The 125% more damage against bosses and elites, the 175% more enemy health and the 35% more enemy damage are not counted."},
+    "Jack": {"enemy_health": (175, 0), "crowd": 0.25, "tip": "Prepare for single targets: enemies are fewer but have 175% more health.",
+             "limit": "Single enemies count more, because 70% fewer enemies appear. The 175% more enemy health only counts in the damage lost on dying enemies. The 125% more damage against bosses and elites and the 35% more enemy damage are not counted."},
     "Lich": {"stats": {"HP Regeneration": 10, "Life Steal": 10}, "gains": {"All Damage": -50}, "heal_damage": True,
              "limit": "The figures suppose that you are always hurt enough to heal."},
     "Apprentice": {"level": {"Melee Damage": 2, "Ranged Damage": 1, "Elemental Damage": 1, "Engineering": 1, "Max HP": -2}},
@@ -162,19 +163,19 @@ CHARACTERS = {
     "Sailor": {"stats": {"Curse": 25, "Damage": -25}, "gains": {"Harvesting": -100}, "caps": {"Dodge": 20}, "tiers": (2, 4),
                "class_bonus": {"Naval": {"Times": 2}},
                "limit": "The figures suppose that half of the enemies are cursed."},
-    "Curious": {"loadout": "different", "weapon_stats": {"duplicate": {"Damage": -10}},
+    "Curious": {"enemy_health": (25, 0), "loadout": "different", "weapon_stats": {"duplicate": {"Damage": -10}},
                 "tip": "Buy different items: each duplicate item or weapon costs 10% Damage. Kill the loot aliens.",
                 "limit": "The experience gained from different items is not counted."},
     "Builder": {"stats": {"Harvesting": 20}, "gains": {"Engineering": 50, "All Damage": -75}, "wave": {"Structure Speed": 7},
                 "builder_turret": True,
                 "tip": "Leave some materials on the ground: they make the turret faster and give it more range.",
                 "limit": "The figures suppose 35 materials left on the ground per wave, and a turret that adds 80% of Engineering to the damage of your weapon."},
-    "Captain": {"xp": 1 / 3, "level_gain": 2,
+    "Captain": {"enemy_health": (0, 2), "xp": 1 / 3, "level_gain": 2,
                 "tip": "Fill the last weapon slots late: each free slot gives 60% XP Gain.",
                 "limit": "The experience from free weapon slots is not counted."},
     "Creature": {"xp_wave": -5, "level": {"Curse": 1}, "wave": {"Range": -10}, "curse_scaling": 0.35,
                  "tip": "Take Range upgrades before the weapon falls short: Range drops by 10 after each wave."},
-    "Chef": {"stats": {"Luck": 35}, "gains": {"Elemental Damage": -75}, "items": ["Scared Sausage"], "burning_bonus": 3,
+    "Chef": {"enemy_health": (100, 0), "stats": {"Luck": 35}, "gains": {"Elemental Damage": -75}, "items": ["Scared Sausage"], "burning_bonus": 3,
              "limit": "The figures suppose that every enemy burns, and leave out exploding consumables."},
     "Druid": {"stats": {"Max HP": 5, "Luck": 15, "HP Regeneration": -100, "Life Steal": -100}, "gains": {"Engineering": -50},
               "tip": "Pick up fruits while your health is high: a third of them are poisoned, and a third give 1 Luck."},
@@ -184,7 +185,7 @@ CHARACTERS = {
               "rule": "The -100% Attack Speed of the start is worth -50%, because the reduction of 50% also applies to it.",
               "limit": "The figures suppose 1 Engineering gained per wave from kills."},
     "Gangster": {"price": 1.2, "tip": "Steal one expensive item per shop, but not right before an elite wave: an elite can appear."},
-    "Diver": {"stats": {"Ranged Damage": -100}, "gains": {"Crit Chance": 25}, "class_bonus": {"Precise": {"Crit Damage": 200}},
+    "Diver": {"enemy_health": (200, 0), "stats": {"Ranged Damage": -100}, "gains": {"Crit Chance": 25}, "class_bonus": {"Precise": {"Crit Damage": 200}},
               "per": [("HP Regeneration", 1, "Melee Damage", 2)], "companion": "Harpoon Gun",
               "tip": "Keep the free Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds.",
               "limit": "The figures leave out the 300% more damage that the Harpoon Gun allows."},

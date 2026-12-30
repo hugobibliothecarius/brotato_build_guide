@@ -9,7 +9,7 @@ C, A, N = STATUSES = ("counted", "assumed", "not counted")
 
 MATERIALS = (C, "In the income of the simulated runs, which only judge the items")
 START = (C, "The weapon choice follows the list of starting weapons")
-SAME_FOR_ALL = "It multiplies the result of every build equally. The lost damage and the healing are left out"
+SAME_FOR_ALL = "It multiplies the result of every build equally. The healing is left out"
 
 # (pattern, status, reason) for effects that several characters share
 SHARED_EFFECTS = [
@@ -18,7 +18,6 @@ SHARED_EFFECTS = [
     (r"[+-]\d+% pickup range", N, "Collecting materials is not simulated"),
     (r"[+-]\d+% Map Size", N, "The size of the map is not simulated"),
     (r"[+-]\d+% Enemy Speed", N, "The speed of the enemies is not simulated"),
-    (r"\+\d+% Enemy health", N, SAME_FOR_ALL),
     (r"More trees spawn", C, "In the income and the consumables of the simulated runs"),
     (r"You can only equip tier II weapons or above", C, "tiers in characters.py"),
     (r"You can't equip weapons", C, "No weapon slot in characters.py"),
@@ -127,7 +126,6 @@ CHARACTER_EFFECTS = {
                 "You can't have structures": (C, "Items that place structures are left out")},
     "Captain": {"+60% XP Gain for every free weapon slot you have": (N, "Six weapons are supposed from the start"),
                 "+100% stats gained from level upgrades": (C, "level_gain in characters.py"),
-                "+2% Enemy health at the end of a wave": (N, SAME_FOR_ALL),
                 "+2% Enemy damage at the end of a wave": (N, SAME_FOR_ALL)},
     "Creature": {"Weapon and pet damage additionally scales with 35% Curse": (C, "curse_scaling in characters.py"),
                  "You start with 1 cursed Fish Hook": (N, "Its benefit is not measured"),
@@ -274,13 +272,13 @@ WEAPON_EFFECTS = {
 # Effects of the modes. Sources: pages "Danger Levels" and "Endless Mode" of the Brotato Wiki.
 MODES = {
     "Danger 5": {
-        "Enemies deal 40% more damage and have 40% more HP": (A, "In the tests of Giant Belt and Tardigrade, and in the strong hits. It changes no order of builds"),
-        "New enemies appear": (N, "The kinds of enemies are not simulated"),
+        "Enemies deal 40% more damage and have 40% more HP": (A, "In the lost damage, in the tests of Giant Belt and Tardigrade, and in the strong hits"),
+        "New enemies appear": (A, "In the lost damage, with the enemies of Crash Zone"),
         "An elite or a horde appears for 3 waves between 11 and 18": (N, "The plan of each build mentions it"),
         "Two bosses appear on wave 20, with 25% less HP": (N, "The plan of each build mentions it")},
     "Endless": {
         "Enemy damage: × (1 + factor)": (C, "In the strong hits"),
-        "Enemy health: × (1 + 2.25 × factor)": (C, "In the tests of Giant Belt and Tardigrade, and in the weight of damage"),
+        "Enemy health: × (1 + 2.25 × factor)": (C, "In the lost damage, in the tests of Giant Belt and Tardigrade, and in the weight of damage"),
         "Enemy speed: up to × 2.75": (N, "The speed of the enemies is not simulated"),
         "Prices: × (1 + factor ÷ 5)": (C, "In the value of the items bought"),
         "Price of the rerolls": (N, "The value of the items only follows the prices of the items"),

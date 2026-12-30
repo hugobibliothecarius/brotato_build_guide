@@ -4,9 +4,11 @@ enemies, Giant Belt, Tardigrade, items for structures.
 Usage: python3 scripts/check_model.py
 """
 import json
+import math
 import re
 import sys
 
+import enemies
 import generate_builds as model
 import item_rules
 
@@ -93,6 +95,25 @@ def check_enemies():
     return problems
 
 
+def check_lost_damage():
+    """Lost damage worked out by hand, and the numbers of enemies that an independent list gives.
+
+    Source of the numbers: the Wave Info mod, read at https://note.com/mmgrr/n/nbf105fb386f9
+    """
+    cases = {(1, 0, 1): 1, (2, 0, 1): 1 / 2, (0.6, 0, 1): 1 / 1.2, (0.5, 0.5, 2): 1 / 1.125}
+    problems = []
+    for (hit, chance, factor), expected in cases.items():
+        found = enemies.share_used(50 * math.log(hit), chance, factor)
+        if abs(found - expected) > 0.001:
+            problems.append(f"Hit of {hit} times the health: {found:.3f} of the damage used instead of {expected:.3f}")
+    for (wave, name), expected in {(12, "Chaser"): 110, (12, "Pursuer"): 11, (16, "Buffer"): 30, (20, "Helmet Alien"): 114, (20, "Horned Bruiser"): 24}.items():
+        if (found := enemies.numbers(wave)[name]) != expected:
+            problems.append(f"Wave {wave}: {found} {name} instead of {expected}")
+    if enemies.numbers(30) != enemies.numbers(20) or enemies.numbers(22) != enemies.numbers(12):
+        problems.append("Endless does not repeat the waves 11 to 20")
+    return problems
+
+
 def check_tardigrade():
     """Tardigrade is never bought by a build that loses health every second, and only the common note names it in Endless."""
     harmful = [e["name"] for e in model.DATA["items"] + model.DATA["weapons"] + model.DATA["characters"]
@@ -115,7 +136,7 @@ def check_structures():
     """Values of the wiki for the items that strengthen structures, and the texts read by the rules of the items."""
     turret, stats = model.ITEMS["Turret"]["spawn"], {"Engineering": 50, "Attack Speed": 100, "Crit Chance": 50}
     rate = lambda name: model.spawn_damage(turret, model.add(stats, model.item_stats(model.ITEMS[name], {}).stats
-                                                             if name else {}), True)[0]
+                                                             if name else {}), True, {})[0]
     # Improved Tools gives +10% Attack Speed, and half of the 110% to the structures. Pile of Books: 55% critical hits, ×2, +3 Engineering.
     hit = lambda engineering: turret["damage"] + turret["scaling"]["Engineering"] * engineering
     expected = {"Improved Tools": 1.55, "Clockwork Wasp": 1.1, "Pile of Books": 1.55 * hit(53) / hit(50)}
@@ -151,9 +172,9 @@ def check_dodge(mode):
 
 if __name__ == "__main__":
     armor, (targets, alone), endless = check_armor(), check_targets(), check_endless()
-    enemies, tardigrade, structures = check_enemies(), check_tardigrade(), check_structures()
+    foes, tardigrade, structures = check_enemies() + check_lost_damage(), check_tardigrade(), check_structures()
     dodge = [problem for mode in model.MODES.values() for problem in check_dodge(mode)]
     print(f"Weapons that hit one enemy at a time: {', '.join(alone)}")
-    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies and Giant Belt", enemies), ("Tardigrade and self-damage", tardigrade), ("Structures and item rules", structures)):
+    for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies, lost damage and Giant Belt", foes), ("Tardigrade and self-damage", tardigrade), ("Structures and item rules", structures)):
         print(f"{title}: {'; '.join(found) or 'correct'}")
-    sys.exit(bool(armor or targets or dodge or endless or enemies or tardigrade or structures))
+    sys.exit(bool(armor or targets or dodge or endless or foes or tardigrade or structures))

@@ -68,4 +68,5 @@ This guide is free and has no advertising. It is not affiliated with Blobfish Ga
 - [mojimoon, “brotato”](https://github.com/mojimoon/brotato): statistics extracted from the game
 - [mojimoon, “Detailed Explanation of Brotato’s Weapon Cooldown Mechanics”](https://github.com/mojimoon/brotato/blob/main/docs/Brotato-weapon-cooldown-en.md): time between two attacks
 - [Blobfish Games, “Brotato” press kit](https://blobfishgames.notion.site/Brotato-cb88a14520ba4703ae9aed4ab438427c): icons
-- [Brotato Wiki](https://brotato.wiki.spellsandguns.com/): unlock conditions, attack types, item tags, stat rules and two icons
+- [Brotato Wiki](https://brotato.wiki.spellsandguns.com/): unlock conditions, attack types, item tags, stat rules, health of the enemies and two icons
+- [teemo.dev, “Brotato waves”](https://teemo.dev/game-design/brotato/wiki/waves/): enemies of each wave

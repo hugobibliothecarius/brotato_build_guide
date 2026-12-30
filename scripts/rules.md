@@ -56,6 +56,19 @@ On Danger 5, p is the weight of damage: 70% until wave 5, 55% until wave 14 and 
 
 The [Armor](https://brotato.wiki.spellsandguns.com/Armor) page of the Brotato Wiki gives the damage taken. The seconds between two attacks follow the explanation of mojimoon, listed in the sources of the README. Attack Speed shortens the cooldown, down to 2 frames, and the animation separately. A negative Attack Speed multiplies the cooldown by 1 + its absolute value.
 
+## Lost damage
+
+A hit that exceeds the health left of an enemy loses the difference. The damage per second of a weapon is multiplied by the share that is not lost. This share is the health of the enemies ÷ the damage needed to kill them, critical hits included.
+
+- The enemies are those of each wave of Crash Zone on Danger 5, with their numbers. `enemies.py` lists them with their sources. An enemy counts by its health.
+- The share covers the measured wave, the two waves before it and the two after it. On Danger 5, it stops at wave 20.
+- Endless repeats the waves 11 to 20: wave 21 has the enemies of wave 11, and wave 30 those of wave 20. Their health follows the Endless factor.
+- The additional enemy health of Jack, Curious, Captain, Chef and Diver is included.
+
+With six copies held by Well Rounded, the Hammer loses 72% of its damage around wave 5 and 35% around wave 20. A fast weapon with weak hits, such as SMG, loses less.
+
+Each weapon is supposed to finish its enemies alone, and burns lose nothing. The bosses, the elites, the hordes, the healing of Healer and the health given by Buffer are not counted. Neither is the limit of 100 enemies on the screen.
+
 ## Caps
 
 Dodge stops at 60%. The cap is 90% for Ghost, 70% for Cryptid and 20% for Sailor. Life Steal heals 10 HP per second at most. No upgrade is spent above a cap. The damage of the Railgun grows with Dodge: the calculation supposes that it stops at the cap too.
@@ -74,7 +87,7 @@ The formulas come from the [Endless Mode](https://brotato.wiki.spellsandguns.com
 | Prices | × (1 + factor ÷ 5) | × 1.22 | × 2.26 |
 | Chance of a material per enemy | 100% − 1.5% per wave, 50% at least | 55% | 50% |
 
-Enemy damage and health multiply the result of every build equally. They do not change the order of the builds, except through healing and the weights below.
+Enemy damage and health multiply the result of every build equally. They change the order of the builds through the lost damage, the healing and the weights below.
 
 ### Weight of damage and survival
 
@@ -237,4 +250,4 @@ The “Calculation” section of each build names the character effects that the
 
 `check_coverage.py` stops the update when an effect of the game has no status. It covers the effects of the characters, the traits of the weapons, Danger 5 and Endless. Each one is counted, assumed or not counted, with a reason written in `coverage.py`. `python3 scripts/check_coverage.py --list` prints them all. With `--wiki`, the script also tells whether the sections of the wiki pages on the modes changed.
 
-`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the effect of Giant Belt, the self-damage with Tardigrade, and the items for structures.
+`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the lost damage, the numbers of some enemies, the effect of Giant Belt, the self-damage with Tardigrade, and the items for structures.

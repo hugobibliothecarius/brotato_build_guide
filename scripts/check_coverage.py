@@ -35,6 +35,8 @@ def verified(effect, profile):
         share = 1 + float(m[1]) / 100
         return (close(profile.get("price"), share) if m[2] == "Items Price" else close(profile.get("xp"), share) if m[2] == "XP Gain"
                 else abs(profile.get("xp", 0) * share - 1) < 0.03)
+    if m := re.fullmatch(r"\+(\d+)% Enemy health( at the end of a wave)?", effect):
+        return close(profile.get("enemy_health", (0, 0))[bool(m[2])], float(m[1]))
     if m := re.fullmatch(r"(.+) modifications are (increased|reduced) by (\d+)%", effect):
         return close(get("gains", "All Damage" if m[1] == "Damage" and get("gains", "Damage") is None else m[1]), float(m[3]) * (1 if m[2] == "increased" else -1))
     if m := re.fullmatch(r"([+-][\d.]+)%? ([A-Z][A-Za-z ]+?) with (\w+) weapons", effect):

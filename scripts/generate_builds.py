@@ -24,6 +24,7 @@ from types import SimpleNamespace
 
 import calibration as tune
 import economy
+import enemies
 import item_rules
 from item_effects import AT_LEAST, EXACT, UNKNOWN
 from characters import ALL_DAMAGE, CHARACTERS
@@ -43,6 +44,7 @@ MIX_STARTS = 10       # starting weapons for which mixes are tried, best ones fi
 STRONG, AVERAGE = 90, 75   # strength at one wave, in percent of the best build, for these two words on the page
 WEAK_THIRD = 75       # strength, in percent of the best build, under which the third may share a weapon.
                       # If it stays under this strength, it is left out
+WAVES_AROUND = 2      # waves before and after a measured wave whose enemies count in the lost damage
 CROWD = 3             # enemies close enough to be hit together
 THRUST_TARGETS = 2    # enemies hit by a thrust in a crowd
 SCATTER = 1 / 3       # share of the projectiles that hit when they leave in all directions
@@ -339,6 +341,17 @@ def scaled(source, stats):
     return source["damage"] + sum(share * max(0, stats.get(stat, 0)) for stat, share in source["scaling"].items())
 
 
+def damage_kept(hit, chance, factor, stats, profile):
+    """Share of the damage that is not lost on dying enemies, over the waves around the measured one."""
+    if not (wave := int(stats.get("Wave", 0))):
+        return 1
+    last = wave + WAVES_AROUND if mode.endless else LAST_NORMAL
+    base, per_wave = profile.get("enemy_health", (0, 0))
+    waves = tuple((w, DANGER_5 * (1 + 2.25 * endless_factor(w)) * (1 + (base + per_wave * (w - 1) + stats.get("Enemy Health", 0)) / 100))
+                  for w in range(max(1, wave - WAVES_AROUND), min(last, wave + WAVES_AROUND) + 1))
+    return enemies.share_kept(round(50 * math.log(hit)), round(chance * 50) / 50, round(factor * 20) / 20, waves)
+
+
 def weapon_damage(weapon, copies, stats, profile, held):
     """Damage per second of the copies of one weapon, on one enemy and on a crowd."""
     stats = own_stats(weapon, stats, profile)
@@ -357,6 +370,7 @@ def weapon_damage(weapon, copies, stats, profile, held):
     times = max(1, get("Times"))
     if "Elemental Damage" not in weapon["scaling"]:
         times *= profile.get("burning_bonus", 1)
+    kept = damage_kept(max(1, hit * percent) * times, chance, critical_factor, stats, profile)
     projectiles = weapon["projectiles"]
     if weapon["kind"] == "ranged":  # a short reach leaves less time to shoot
         projectiles += profile.get("extra", {}).get("projectiles", 0)
@@ -366,10 +380,11 @@ def weapon_damage(weapon, copies, stats, profile, held):
     share = chance * critical_factor / critical  # of the damage, from critical hits
     targets = (1 - share) * enemies_hit(weapon, stats, profile) + share * enemies_hit(weapon, stats, profile, True)
     hits = copies * projectiles * (1 / attack_seconds(weapon, stats, held) + profile.get("extra_attacks", 0))
-    one = max(1, hit * percent) * critical * hits * times
+    one = max(1, hit * percent) * critical * hits * times * kept
     crowd = one * (explode * max(CROWD, targets) + (1 - explode) * targets)
     if shot := weapon.get("onHit"):
-        extra = max(1, scaled(shot, stats) * percent) * hits * shot["count"] * (1 if shot["aimed"] else SCATTER)
+        small = max(1, scaled(shot, stats) * percent)
+        extra = small * hits * shot["count"] * (1 if shot["aimed"] else SCATTER) * damage_kept(small, 0, 1, stats, profile)
         one += extra
         crowd += extra * targets * min(CROWD, 1 + shot["bounce"])
     burn = max(1, scaled(weapon["burn"], stats)) * percent if "burn" in weapon else 0
@@ -384,7 +399,7 @@ def structure_speed(stats):
     return max(0.1, 1 + (stats.get("Structure Speed", 0) + share) / 100)
 
 
-def spawn_damage(source, stats, structure):
+def spawn_damage(source, stats, structure, profile):
     """Damage per second of a turret, a mine, a pet or an effect of the character."""
     get = lambda stat: stats.get(stat, 0)
     bonus = get("Explosion Damage") if source.get("area") else 0
@@ -398,6 +413,7 @@ def spawn_damage(source, stats, structure):
         bonus += get("Damage")
         crit += (source.get("critFactor", 1.5) - 1) * chance
     hit = max(1, scaled(source, stats) * max(0.05, 1 + bonus / 100)) * crit
+    hit *= damage_kept(hit, 0, 1, stats, profile)
     if source.get("scattered"):
         rate *= SCATTER
     targets = CROWD if source.get("area") else pierced(source.get("pierce") or (0, 0))
@@ -441,11 +457,11 @@ def damage(loadout, stats, profile, placed=()):
     if profile.get("builder_turret"):
         sources.append((builder_turret(loadout, stats), 1))
     for source, copies in sources:
-        single, group = spawn_damage(source, stats, True)
+        single, group = spawn_damage(source, stats, True, profile)
         one, crowd = one + single * copies, crowd + group * copies
     pets = [pet_source(ITEMS[name]) for name in stats if "pet" in ITEMS.get(name, {})]
     for source in [*profile.get("spawns", ()), *pets, *(s for s in placed if "critFactor" in s)]:
-        single, group = spawn_damage(source, stats, False)
+        single, group = spawn_damage(source, stats, False, profile)
         one, crowd = one + single, crowd + group
     if profile.get("heal_damage"):
         hurt = healing(loadout, stats, parts) * (1 + max(0, stats.get("Max HP", 0))) * max(0.05, 1 + stats.get("Damage", 0) / 100)
