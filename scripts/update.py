@@ -18,7 +18,7 @@ def main():
     statistics, press_kit = RAW / "brotato_data.en.json", RAW / "press_kit"
     if not statistics.exists():
         raise SystemExit("raw_game_files/brotato_data.en.json is missing")
-    steps = [("extract_data.py",), ("apply_game_data.py", statistics), ("generate_builds.py",)]
+    steps = [("extract_data.py",), ("apply_game_data.py", statistics), ("check_coverage.py", statistics), ("generate_builds.py",)]
     if press_kit.exists():
         steps.append(("make_icons.py", press_kit))
     steps += [("check_builds.py",), ("check_model.py",), ("set_version.py",)]

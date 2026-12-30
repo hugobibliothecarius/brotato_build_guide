@@ -235,4 +235,6 @@ The “Calculation” section of each build names the character effects that the
 
 ## Checks
 
+`check_coverage.py` stops the update when an effect of the game has no status. It covers the effects of the characters, the traits of the weapons, Danger 5 and Endless. Each one is counted, assumed or not counted, with a reason written in `coverage.py`. `python3 scripts/check_coverage.py --list` prints them all. With `--wiki`, the script also tells whether the sections of the wiki pages on the modes changed.
+
 `check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the effect of Giant Belt, the self-damage with Tardigrade, and the items for structures.
