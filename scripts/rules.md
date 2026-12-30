@@ -165,12 +165,13 @@ The key items, up to eight, are always there, and so are the items that the list
 7. Protection: the item blocks shots, draws the enemies away or slows them, without a drawback. Example: Jellyshield. The calculation does not measure this benefit.
 8. Stat of the build: the benefit of the item is not measured, the item has no drawback, and one of its tags is a stat that the build raises.
 9. Gathering: the item makes the materials easier to collect, without a drawback. Examples: Alien Tongue and Baby Gecko. The calculation gives no value to this benefit. These items come last in their tier, so they never take the place of one of the first 12.
+10. Benefit without a measure: the item has no drawback, and its benefit does not depend on a stat, on a kind of weapon or on evolved enemies. Examples: Lumberjack Shirt, Whistle and Anvil. The tooltip says that the benefit is not measured. These items come after all the others in their tier. An item that replaces something is left out, because the exchange can also be a loss. Example: Axolotl.
 
-Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules 1, 3, 6, 7, 8 and 9 accept a benefit without a measure when the measured drawbacks cost less than two tier II upgrades.
+Rules 1, 2 and 3 accept a measured loss of half a tier II upgrade at most. Rules 1, 3 and 6 to 10 accept a benefit without a measure when the measured drawbacks cost less than two tier II upgrades.
 
 These rules leave an item out:
 
-- The character cannot buy the item, or the item is under “Avoid”.
+- The character cannot buy the item, starts with the only copy allowed, or the item is under “Avoid”.
 - An effect of the character makes the item useless. Examples: healing items for Golem, and Piggy Bank for Entrepreneur, who loses all materials at the start of waves. The table `USELESS` links the texts.
 - The calculation measures a larger loss, or a loss for an item without a link to the character.
 - In Endless, the item stops working at wave 20 or only raises Harvesting. Items that hurt the character every second are also left out.

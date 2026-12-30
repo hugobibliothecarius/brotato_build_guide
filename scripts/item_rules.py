@@ -23,6 +23,7 @@ CRATES = r"extra item in a crate|dig up a crate"
 GATHERING = r"^\+\d+% pickup range|attract a material|collects materials"
 TOUGH_ENEMIES = r"take \d+% more damage|damage against (bosses|targets above)|enemy's current health|current enemy HP"
 GATHERED = "Makes the materials easier to collect"
+NOT_MEASURED = "No drawback, but its benefit is not measured"
 EARLY = "Brings materials or experience: the earlier, the better"
 
 # (effect of the character, reason shown, effect of the item). \1 is the number of the effect of the character.
@@ -63,6 +64,11 @@ USELESS_IN_ENDLESS = r"stops working at wave 20|^Harvesting increases"   # Harve
 HIDDEN = rf"{GATHERING}|^\+\d+ Knockback$|for every current living enemy"
 NO_UPGRADES = r"when you level up instead of a stat upgrade"   # experience is measured in upgrades
 # Benefits that depend on the way to play, and the words that the reason adds: (effect of the item, condition).
+# Tags of benefits that no build is needed for. Any other tag names a stat or a system, such as Explosive or Evolution.
+FOR_EVERY_BUILD = {"Exploration", "Economy", "Pickup", "Consumable", "Pet"}
+# Benefits that replace something else, so that they can also be a loss, or that need evolved enemies and items.
+NO_ATTACK = r"can't equip weapons$|every living enemy at the end of a wave"   # Bull, Beast Master and Pacifist
+TRADES = r"are swapped|is replaced by|instead of|-\d+% Enemies|Evol|mutat"
 CONDITIONS = [
     (r"of your materials at the start of waves", "Works on the materials that you keep"),
     (r"for every \d+ Materials you have", "Works on the materials that you keep"),
@@ -123,7 +129,7 @@ def cause(item, character, measured, raised, endless):
     measured holds the gain of the item and its price, both in tier II upgrades, and says what the measure leaves out.
     raised lists the stats that the build raises, with "Structure" when it relies on structures.
     """
-    if useless(item, character, endless):
+    if useless(item, character, endless) or str(item["limit"]) == "1" and f"You start with 1 {item['name']}" in character["effects"]:
         return None
     gain, price, kind = measured.gain, measured.price, measured.kind
     hidden = kind in (AT_LEAST, UNKNOWN) or said(HIDDEN, item["effects"]) \
@@ -149,4 +155,7 @@ def cause(item, character, measured, raised, endless):
             return f"Suits the {common[0]} of the build"
         if said(GATHERING, item["effects"]):
             return GATHERED
+        if set(item["tags"]) <= FOR_EVERY_BUILD and float(item["price"] or 0) > 1 and not said(TRADES, item["effects"]) \
+                and not (said(NO_ATTACK, character["effects"]) and said(r"^Attacks have", item["effects"])):
+            return NOT_MEASURED
     return None
