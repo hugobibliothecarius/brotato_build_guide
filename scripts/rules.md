@@ -245,9 +245,12 @@ The “Calculation” section of each build names the character effects that the
 - Pacifist is ranked by survival only.
 - Jack gives 75% of the score to single enemies, because 70% fewer enemies appear.
 - Arms Dealer is ranked by upgrades, because every shop destroys the weapons.
+- An enemy hit by a Harpoon Gun held by Diver takes four times the damage for 3 seconds. The first mark is supposed to come after half of the pause between two hits. The lost damage is calculated again with the stronger hits. Builds with one to four Harpoon Guns are compared, because each copy costs 1 material.
+- An enemy hit by Ogre for twice its health explodes. One hit is supposed to deal all of this damage, and the explosion is supposed to reach the two other enemies of the group. % Damage and Explosion Damage are supposed to raise the explosion.
+- Captain holds five weapons until wave 20, then six in Endless. The free slot gives 60% XP Gain. This plan is stronger than six weapons from the start in both modes. The materials saved on the sixth weapon are not counted.
 
 ## Checks
 
 `check_coverage.py` stops the update when an effect of the game has no status. It covers the effects of the characters, the traits of the weapons, Danger 5 and Endless. Each one is counted, assumed or not counted, with a reason written in `coverage.py`. `python3 scripts/check_coverage.py --list` prints them all. With `--wiki`, the script also tells whether the sections of the wiki pages on the modes changed.
 
-`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the lost damage, the numbers of some enemies, the effect of Giant Belt, the self-damage with Tardigrade, and the items for structures.
+`check_builds.py` checks the names, the number of weapons and the order of the builds. `check_model.py` checks negative Armor, the enemies hit by each weapon, the Dodge cap, the Endless factor, the values of the three enemies, the lost damage, the numbers of some enemies, the special effects of Diver, Ogre and Captain, the effect of Giant Belt, the self-damage with Tardigrade, and the items for structures.

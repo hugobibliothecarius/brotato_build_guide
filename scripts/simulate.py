@@ -125,6 +125,8 @@ class State:
             gold += more + (effect["gold"](wave) if "gold" in effect else 0)
             both += more + (effect["xp"](wave) if "xp" in effect else 0)
         faster = 1 + (self.raw.get("XP Gain", 0) + self.profile.get("xp_gain", 0)) / 100
+        if share := self.profile.get("free_slot_xp"):
+            faster += share / 100 * model.free_slots(self.profile, wave)
         return gold, both * faster * self.profile.get("xp", 1)
 
     def next_harvesting(self, harvesting):

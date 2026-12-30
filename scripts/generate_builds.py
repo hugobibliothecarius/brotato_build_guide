@@ -300,6 +300,12 @@ def weapon_count_stats(loadout, profile):
     return add({}, *({s: v * counts.get(rule, 0) for s, v in gives.items()} for rule, gives in rules.items()))
 
 
+def free_slots(profile, wave):
+    """Weapon slots that the character leaves empty during a wave."""
+    slots = profile["weapons"]
+    return max(slots) - slots[sum(point["wave"] < wave for point in mode.points)]
+
+
 def level(wave, profile):
     """Level reached at a wave. Usually one level per wave until wave 20. Level n+1 needs (n+3)² experience.
 
@@ -309,6 +315,8 @@ def level(wave, profile):
               (LAST_NORMAL + 2) ** 2 * material_chance(n + 1) / material_chance(LAST_NORMAL) for n in range(wave)]
     if mode.endless and (change := profile.get("xp_wave")):
         earned = [e * max(0, 1 + change * n / 100) for n, e in enumerate(earned)]
+    if share := profile.get("free_slot_xp"):  # each weapon slot left empty until a measured wave gives experience
+        earned = [e * (1 + share / 100 * free_slots(profile, n + 1)) for n, e in enumerate(earned)]
     left = profile.get("xp", 1) * sum(earned)
     reached = 0
     while left >= (reached + 3) ** 2:
@@ -341,15 +349,20 @@ def scaled(source, stats):
     return source["damage"] + sum(share * max(0, stats.get(stat, 0)) for stat, share in source["scaling"].items())
 
 
-def damage_kept(hit, chance, factor, stats, profile):
-    """Share of the damage that is not lost on dying enemies, over the waves around the measured one."""
+def waves_around(stats, profile):
+    """The waves around the measured one, each with the factor on the health of its enemies. Empty without a wave."""
     if not (wave := int(stats.get("Wave", 0))):
-        return 1
+        return ()
     last = wave + WAVES_AROUND if mode.endless else LAST_NORMAL
     base, per_wave = profile.get("enemy_health", (0, 0))
-    waves = tuple((w, DANGER_5 * (1 + 2.25 * endless_factor(w)) * (1 + (base + per_wave * (w - 1) + stats.get("Enemy Health", 0)) / 100))
-                  for w in range(max(1, wave - WAVES_AROUND), min(last, wave + WAVES_AROUND) + 1))
-    return enemies.share_kept(round(50 * math.log(hit)), round(chance * 50) / 50, round(factor * 20) / 20, waves)
+    return tuple((w, DANGER_5 * (1 + 2.25 * endless_factor(w)) * (1 + (base + per_wave * (w - 1) + stats.get("Enemy Health", 0)) / 100))
+                 for w in range(max(1, wave - WAVES_AROUND), min(last, wave + WAVES_AROUND) + 1))
+
+
+def damage_kept(hit, chance, factor, stats, profile, share=enemies.share_kept):
+    """Share of the damage that is not lost on dying enemies, over the waves around the measured one."""
+    waves = waves_around(stats, profile)
+    return share(round(50 * math.log(hit)), round(chance * 50) / 50, round(factor * 20) / 20, waves) if waves else 1
 
 
 def weapon_damage(weapon, copies, stats, profile, held):
@@ -370,7 +383,8 @@ def weapon_damage(weapon, copies, stats, profile, held):
     times = max(1, get("Times"))
     if "Elemental Damage" not in weapon["scaling"]:
         times *= profile.get("burning_bonus", 1)
-    kept = damage_kept(max(1, hit * percent) * times, chance, critical_factor, stats, profile)
+    strong_hit = max(1, hit * percent) * times
+    kept = damage_kept(strong_hit, chance, critical_factor, stats, profile)
     projectiles = weapon["projectiles"]
     if weapon["kind"] == "ranged":  # a short reach leaves less time to shoot
         projectiles += profile.get("extra", {}).get("projectiles", 0)
@@ -390,7 +404,13 @@ def weapon_damage(weapon, copies, stats, profile, held):
     burn = max(1, scaled(weapon["burn"], stats)) * percent if "burn" in weapon else 0
     if explode and (puddle := profile.get("explosion_burn")):
         burn = max(burn, scaled(puddle, stats) * percent)
-    return SimpleNamespace(one=one, crowd=crowd, burn=burn, hits=hits, chance=chance)
+    if (burst := profile.get("burst")) and get("Wave"):  # an enemy that takes twice its health explodes on the others of the group
+        blast = burst["damage"] + sum(part * get(stat) for stat, part in burst["scaling"].items())
+        blast = max(1, blast * max(0.05, 1 + (get("Damage") + get("Explosion Damage")) / 100))
+        doubled = damage_kept(strong_hit, chance, critical_factor, stats, profile, enemies.share_doubled)
+        crowd += hits * max(explode * CROWD, targets) * doubled * (CROWD - 1) * blast * damage_kept(blast, 0, 1, stats, profile)
+    marks = hits * ("Ranged Damage" in weapon["scaling"])
+    return SimpleNamespace(one=one, crowd=crowd, burn=burn, hits=hits, chance=chance, marks=marks, marks_group=marks * targets)
 
 
 def structure_speed(stats):
@@ -466,6 +486,11 @@ def damage(loadout, stats, profile, placed=()):
     if profile.get("heal_damage"):
         hurt = healing(loadout, stats, parts) * (1 + max(0, stats.get("Max HP", 0))) * max(0.05, 1 + stats.get("Damage", 0) / 100)
         one, crowd = one + hurt, crowd + hurt
+    if (mark := profile.get("mark")) and (marks := sum(p.marks for p in parts)) and (waves := waves_around(stats, profile)):
+        more, seconds = mark
+        strong = damage(loadout, {**stats, "Times": max(1, stats.get("Times", 0)) * (1 + more / 100)}, {**profile, "mark": None}, placed)
+        one *= enemies.marked_gain(one, strong[0], 1 / marks, seconds, waves)
+        crowd *= enemies.marked_gain(crowd / CROWD, strong[1] / CROWD, CROWD / sum(p.marks_group for p in parts), seconds, waves)
     return one, crowd, parts
 
 
@@ -587,6 +612,13 @@ def change_weapon(first, late, slots, character):
     return Change([(first, slots)], late, held) if held else None
 
 
+def share_out(copies, slots, total):
+    """Fewer copies of each weapon, in the same proportions."""
+    out = [(w, max(1, round(n * slots / total))) for w, n in copies]
+    missing = slots - sum(n for _, n in out)
+    return [(w, n + missing * (i == 0)) for i, (w, n) in enumerate(out)] if out[0][1] + missing > 0 else out
+
+
 def loadout_at(copies, profile, point):
     """The weapons held at a checkpoint, with the tier that the character allows."""
     low, high = profile.get("tiers", (1, 4))
@@ -597,7 +629,7 @@ def loadout_at(copies, profile, point):
     slots, total = profile.get("weapons", 6), sum(n for _, n in copies)
     if isinstance(slots, tuple):
         slots = slots[mode.points.index(point)]
-        copies = [(w, max(1, round(n * slots / total))) for w, n in copies]
+        copies = share_out(copies, slots, total)
     return [(read_weapon(weapon, tier), n) for weapon, n in copies]
 
 
@@ -673,8 +705,8 @@ def same_weapons(character):
     profile, entry = CHARACTERS[character], ENTRIES[character]
     slots = slot_count(profile)
     starts = [WEAPONS[n] for n in entry["startingWeapons"]]
-    if mate := profile.get("companion"):
-        return [evaluate([(w, slots - 1), (WEAPONS[mate], 1)] if w["name"] != mate else [(w, slots)], character) for w in starts]
+    if mate := profile.get("companion"):  # its other copies are almost free for this character
+        return [evaluate([(w, slots - n), (WEAPONS[mate], n)], character) for w in starts for n in range(1, slots - 1)]
     alone = {w["name"]: evaluate([(w, slots)], character) for w in starts}
     out = list(alone.values())
     if slots == 1:
@@ -1186,7 +1218,7 @@ def join(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
-COUNTS = {1: "One", 6: "Six", 8: "Eight", 12: "Twelve", 16: "Sixteen", 24: "Twenty-four"}
+COUNTS = {1: "One", 5: "Five", 6: "Six", 8: "Eight", 12: "Twelve", 16: "Sixteen", 24: "Twenty-four"}
 
 
 def build_name(build, profile):
@@ -1211,7 +1243,7 @@ def late_weapon(build, character):
     if late := late_of(build):
         return [late[0]["name"]]
     profile, entry, late = CHARACTERS[character], ENTRIES[character], build["runs"][-1]
-    if profile.get("loadout") or profile.get("companion") or not build["copies"] or isinstance(profile.get("weapons"), tuple):
+    if profile.get("loadout") or profile.get("companion") or not build["copies"] or isinstance(profile.get("weapons"), tuple) and "free_slot_xp" not in profile:
         return []
     held, slots = {w["name"] for w, _ in build["copies"]}, sum(n for _, n in build["copies"])
     high, found = profile.get("tiers", (1, 4))[1], []
@@ -1248,10 +1280,10 @@ def steps(build, character, later, phase):
         first = [("Start", main), ("Buy", "6 different weapons first")]
     elif character == "Survivor":
         first = [("Start", main), ("Find", "weapons in crates, the shop sells none")]
-    elif isinstance(slots, tuple):
+    elif isinstance(slots, tuple) and "free_slot_xp" not in profile:
         first = [("Start", main), ("Buy", "a weapon for each new slot")]
     else:
-        first = [("Start", main), ("Buy", f"{sum(n for _, n in weapons)} weapons first")]
+        first = [("Start", main), ("Buy", f"{slots[0] if isinstance(slots, tuple) else sum(n for _, n in weapons)} weapons first")]
     if profile.get("level_gain") == 0:
         first.append(("Items", "with " + join(phase[0][:2] + ["Harvesting"] * harvest)))
     else:
@@ -1263,7 +1295,7 @@ def steps(build, character, later, phase):
     if weapons and choice != "shop" and slots != 1:
         middle.append(("Merge", "copies into tier II, the highest tier here, with every slot filled") if high == 2
                       else ("Replace", "a weapon only with a higher tier or a better different one") if choice == "different"
-                      else ("Merge", "copies into higher tiers, with every slot filled"))
+                      else ("Merge", f"copies into higher tiers, with {'one slot free' if 'free_slot_xp' in profile else 'every slot filled'}"))
     middle.append(("Prepare", "elites or hordes in 3 waves between 11 and 18"))
     replace = [("Replace", f"{'the weapon' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])}")] if later else []
     changes = [[], [], []]   # copies of the late weapon of the build, at each phase
@@ -1278,7 +1310,8 @@ def steps(build, character, later, phase):
     if mode.endless:
         first += middle + replace + changes[0] + [("Stop", "Harvesting before wave 20, it then falls by 20% per wave")] * harvest
         first.append(("Buy", "the items that grow with each wave, as early as possible"))
-        second = add_stats[1] + changes[1] + [("Buy", "key items first, prices rise faster than materials"), ("Prepare", "two bosses on wave 30")] + tip
+        sixth = [("Buy", "one more weapon in the last slot")] * ("free_slot_xp" in profile)
+        second = add_stats[1] + changes[1] + sixth + [("Buy", "key items first, prices rise faster than materials"), ("Prepare", "two bosses on wave 30")] + tip
         third = add_stats[2] + changes[2] + [("Avoid", "contact, the pause between two hits gets shorter from wave 30"),
                                 ("Prepare", "faster growth of the enemies from wave 36, two bosses on wave 40")]
         return first, second, third
@@ -1415,6 +1448,7 @@ def describe(build, character, builds):
             "weapons": [{"name": w["name"], "count": n} for w, n in weapons],
             "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
             "lateWeapons": later, **({"change": [{"wave": wave, "count": n} for wave, n in weapons.held.items()]} if late_of(build) else {}),
+            **({"hold": {"count": profile["weapons"][0], "wave": LAST_NORMAL, "xp": share}} if (share := profile.get("free_slot_xp")) else {}),
             "upgrades": order, "targets": targets, "items": items,
             "avoidStats": unused, "avoidItems": avoid, **({"tardigrade": advice} if (advice := tardigrade_advice(build, character)) else {}),
             "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": [f"{action}: {what}" for action, what in todo]}

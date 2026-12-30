@@ -64760,286 +64760,12 @@
   },
   {
    "character": "Captain",
-   "note": "Fill the last weapon slots late: each free slot gives 60% XP Gain.",
+   "note": "",
    "builds": [
-    {
-     "name": "Knives and Claws",
-     "mode": "endless",
-     "strength": 100,
-     "requires": [],
-     "summary": "Knives and Claws with Damage, Attack Speed and Melee Damage, protected by Max HP and Armor.",
-     "start": "Knife",
-     "weapons": [
-      {
-       "name": "Knife",
-       "count": 3
-      },
-      {
-       "name": "Claw",
-       "count": 3
-      }
-     ],
-     "classes": [
-      {
-       "name": "Precise",
-       "count": 6,
-       "bonus": "+15% Crit Chance"
-      },
-      {
-       "name": "Unarmed",
-       "count": 3,
-       "bonus": "+6% Dodge Chance"
-      }
-     ],
-     "lateWeapons": [],
-     "upgrades": [
-      "Max HP",
-      "Damage",
-      "Armor",
-      "Attack Speed",
-      "Melee Damage",
-      "Dodge",
-      "Crit Chance"
-     ],
-     "targets": {
-      "Max HP": "120",
-      "Damage": "104%",
-      "Armor": "24",
-      "Attack Speed": "110%",
-      "Melee Damage": "44",
-      "Dodge": "60% (cap)",
-      "Crit Chance": "45%"
-     },
-     "items": {
-      "core": [
-       "Robot Arm",
-       "Anvil",
-       "Ghost Outfit",
-       "Vigilante Ring",
-       "Scar",
-       "Knot",
-       "Scarf"
-      ],
-      "good": [
-       "Grind's Magical Leaf",
-       "Bean Teacher",
-       "Diploma",
-       "Mammoth",
-       "Saltwater",
-       "Spyglass"
-      ],
-      "favored": [
-       "Black Belt",
-       "Peacock"
-      ]
-     },
-     "avoidStats": [
-      "Ranged Damage",
-      "Elemental Damage",
-      "Engineering"
-     ],
-     "avoidItems": [
-      "Ball and Chain",
-      "Ricochet",
-      "Alloy"
-     ],
-     "tardigrade": "buy",
-     "phases": [
-      {
-       "waves": "1 to 20",
-       "goal": "Preparation",
-       "at": 20,
-       "strength": 80,
-       "steps": [
-        "Start: Knife",
-        "Buy: 6 weapons first",
-        "Stats: Harvesting early, Max HP, Armor",
-        "Merge: copies into higher tiers, with every slot filled",
-        "Prepare: elites or hordes in 3 waves between 11 and 18",
-        "Stop: Harvesting before wave 20, it then falls by 20% per wave",
-        "Buy: the items that grow with each wave, as early as possible"
-       ]
-      },
-      {
-       "waves": "21 to 30",
-       "goal": "Growth",
-       "at": 30,
-       "strength": 100,
-       "steps": [
-        "Stats: Melee Damage, Crit Chance, Damage, Attack Speed",
-        "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30",
-        "Note: Fill the last weapon slots late: each free slot gives 60% XP Gain."
-       ]
-      },
-      {
-       "waves": "31 to 40",
-       "goal": "Survival",
-       "at": 40,
-       "strength": 100,
-       "steps": [
-        "Stats: Damage, Melee Damage",
-        "Avoid: contact, the pause between two hits gets shorter from wave 30",
-        "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
-       ]
-      }
-     ],
-     "stats": [
-      {
-       "stat": "Max HP",
-       "character": 30,
-       "weapons": 0,
-       "upgrades": 90,
-       "total": 120,
-       "percent": false
-      },
-      {
-       "stat": "Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 104,
-       "total": 104,
-       "percent": true
-      },
-      {
-       "stat": "Melee Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 44,
-       "total": 44,
-       "percent": false
-      },
-      {
-       "stat": "Attack Speed",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 110,
-       "total": 110,
-       "percent": true
-      },
-      {
-       "stat": "Crit Chance",
-       "character": 0,
-       "weapons": 15,
-       "upgrades": 30,
-       "total": 45,
-       "percent": true
-      },
-      {
-       "stat": "Armor",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 24,
-       "total": 24,
-       "percent": false
-      },
-      {
-       "stat": "Dodge",
-       "character": 0,
-       "weapons": 6,
-       "upgrades": 54,
-       "total": 60,
-       "percent": true
-      }
-     ],
-     "upgradeCount": 77,
-     "why": [
-      "Six tier IV weapons reach about 6,050 damage per second on one enemy and 14,830 on a group of 3.",
-      "Weapon reach at wave 40: 150.",
-      "The experience from free weapon slots is not counted."
-     ],
-     "shop": [
-      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Scar", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Giant Belt", "reason": "Also adds to the fight"},
-      {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
-      {"name": "Bean Teacher", "reason": "Offsets +200% XP to level up"},
-      {"name": "Black Belt", "reason": "Offsets +200% XP to level up"},
-      {"name": "Peacock", "reason": "Offsets +200% XP to level up"},
-      {"name": "Diploma", "reason": "Offsets +200% XP to level up"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "Worth its price"},
-      {"name": "Claw Tree", "reason": "Worth its price"},
-      {"name": "Insanity", "reason": "Worth its price"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Raptor Eye", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
-      {"name": "Defective Steroids", "reason": "Worth its price"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Exoskeleton", "reason": "Worth its price"},
-      {"name": "Mastery", "reason": "Worth its price"},
-      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
-      {"name": "Poisonous Tonic", "reason": "Also adds to the fight"},
-      {"name": "Big Arms", "reason": "Also adds to the fight"},
-      {"name": "Potato", "reason": "A gain without a drawback"},
-      {"name": "Focus", "reason": "Also adds to the fight"},
-      {"name": "Fin", "reason": "Also adds to the fight"},
-      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
-      {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Gnome", "reason": "Also adds to the fight"},
-      {"name": "Night Goggles", "reason": "Also adds to the fight"},
-      {"name": "Tentacle", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Lucky Coin", "reason": "Also adds to the fight"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Jelly", "reason": "A gain without a drawback"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Wings", "reason": "Also adds to the fight"},
-      {"name": "Panda", "reason": "Also adds to the fight"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Saltwater", "reason": "Also adds to the fight"},
-      {"name": "Spyglass", "reason": "A gain without a drawback"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
-      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
-      {"name": "Mosquitor", "reason": "Offsets +2% Enemy health"},
-      {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
-      {"name": "Celery Tea", "reason": "Offsets +200% XP to level up"},
-      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Extra Stomach", "reason": "Suits the Max HP of the build. Works at full health"},
-      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
-      {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Ice Cube", "reason": "Offsets +2% Enemy health"},
-      {"name": "Jellyshield", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Silver Bullet", "reason": "Offsets +2% Enemy health"},
-      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
-      {"name": "Barnacle", "reason": "XP Gain tag"},
-      {"name": "Bone Dice", "reason": "Suits the Damage of the build"},
-      {"name": "Lantern", "reason": "Suits the Damage of the build"},
-      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Smelly Rafflesia", "reason": "Offsets +2% Enemy health"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
-      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
-      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Whistle", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"}
-     ]
-    },
     {
      "name": "Six Hatchets",
      "mode": "endless",
-     "strength": 99,
+     "strength": 100,
      "requires": [],
      "summary": "Hatchets with Damage, Crit Chance and Melee Damage, protected by Max HP and Armor.",
      "start": "Hatchet",
@@ -65057,6 +64783,11 @@
       }
      ],
      "lateWeapons": [],
+     "hold": {
+      "count": 5,
+      "wave": 20,
+      "xp": 60
+     },
      "upgrades": [
       "Max HP",
       "Armor",
@@ -65064,24 +64795,26 @@
       "Dodge",
       "Crit Chance",
       "Melee Damage",
-      "Attack Speed"
+      "Attack Speed",
+      "Speed"
      ],
      "targets": {
-      "Max HP": "129",
-      "Armor": "28",
+      "Max HP": "137",
+      "Armor": "30",
       "Damage": "96%",
       "Dodge": "60% (cap)",
       "Crit Chance": "50%",
       "Melee Damage": "36",
-      "Attack Speed": "80%"
+      "Attack Speed": "80%",
+      "Speed": "6%"
      },
      "items": {
       "core": [
        "Robot Arm",
        "Ghost Outfit",
        "Vigilante Ring",
-       "Anvil",
        "Bean Teacher",
+       "Anvil",
        "Knot",
        "Scarf"
       ],
@@ -65116,9 +64849,9 @@
        "strength": 100,
        "steps": [
         "Start: Hatchet",
-        "Buy: 6 weapons first",
+        "Buy: 5 weapons first",
         "Stats: Harvesting early, Max HP, Armor",
-        "Merge: copies into higher tiers, with every slot filled",
+        "Merge: copies into higher tiers, with one slot free",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
         "Stop: Harvesting before wave 20, it then falls by 20% per wave",
         "Buy: the items that grow with each wave, as early as possible"
@@ -65128,19 +64861,19 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 91,
+       "strength": 94,
        "steps": [
-        "Stats: Crit Chance, Armor, Damage, Melee Damage",
+        "Stats: Crit Chance, Armor, Max HP, Damage",
+        "Buy: one more weapon in the last slot",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30",
-        "Note: Fill the last weapon slots late: each free slot gives 60% XP Gain."
+        "Prepare: two bosses on wave 30"
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 87,
+       "strength": 86,
        "steps": [
         "Stats: Melee Damage, Damage",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
@@ -65151,10 +64884,10 @@
      "stats": [
       {
        "stat": "Max HP",
-       "character": 30,
+       "character": 32,
        "weapons": 15,
-       "upgrades": 84,
-       "total": 129,
+       "upgrades": 90,
+       "total": 137,
        "percent": false
       },
       {
@@ -65193,8 +64926,8 @@
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 28,
-       "total": 28,
+       "upgrades": 30,
+       "total": 30,
        "percent": false
       },
       {
@@ -65204,20 +64937,28 @@
        "upgrades": 60,
        "total": 60,
        "percent": true
+      },
+      {
+       "stat": "Speed",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 6,
+       "total": 6,
+       "percent": true
       }
      ],
-     "upgradeCount": 77,
+     "upgradeCount": 80,
      "why": [
       "Six tier IV weapons reach about 4,000 damage per second on one enemy and 14,260 on a group of 3.",
       "Weapon reach at wave 40: 125.",
-      "The experience from free weapon slots is not counted."
+      "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted."
      ],
      "shop": [
       {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
@@ -65245,20 +64986,20 @@
       {"name": "Bonk Dog", "reason": "A gain without a drawback"},
       {"name": "Night Goggles", "reason": "Also adds to the fight"},
       {"name": "Saltwater", "reason": "Also adds to the fight"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
       {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
       {"name": "Focus", "reason": "Also adds to the fight"},
       {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
       {"name": "Wheat", "reason": "Also adds to the fight"},
-      {"name": "Panda", "reason": "Also adds to the fight"},
       {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
       {"name": "Riposte", "reason": "A gain without a drawback"},
+      {"name": "Panda", "reason": "Also adds to the fight"},
       {"name": "Boxing Glove", "reason": "A gain without a drawback"},
       {"name": "Alien Eyes", "reason": "A gain without a drawback"},
       {"name": "Coil", "reason": "A gain without a drawback"},
       {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
+      {"name": "Spicy Sauce", "reason": "Suits the Max HP of the build"},
       {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
       {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
       {"name": "Crystal", "reason": "Also adds to the fight"},
@@ -65297,13 +65038,284 @@
      ]
     },
     {
+     "name": "Six Knives",
+     "mode": "endless",
+     "strength": 97,
+     "requires": [],
+     "summary": "Knives with Melee Damage, Damage and Attack Speed, protected by Max HP and Armor.",
+     "start": "Knife",
+     "weapons": [
+      {
+       "name": "Knife",
+       "count": 6
+      }
+     ],
+     "classes": [
+      {
+       "name": "Precise",
+       "count": 6,
+       "bonus": "+15% Crit Chance"
+      }
+     ],
+     "lateWeapons": [],
+     "hold": {
+      "count": 5,
+      "wave": 20,
+      "xp": 60
+     },
+     "upgrades": [
+      "Max HP",
+      "Melee Damage",
+      "Armor",
+      "Dodge",
+      "Damage",
+      "Attack Speed",
+      "Crit Chance",
+      "Range"
+     ],
+     "targets": {
+      "Max HP": "128",
+      "Melee Damage": "60",
+      "Armor": "26",
+      "Dodge": "60% (cap)",
+      "Damage": "80%",
+      "Attack Speed": "80%",
+      "Crit Chance": "50%"
+     },
+     "items": {
+      "core": [
+       "Robot Arm",
+       "Scar",
+       "Retromation's Hoodie",
+       "Bean Teacher",
+       "Vigilante Ring",
+       "Knot",
+       "Scarf"
+      ],
+      "good": [
+       "Anvil",
+       "Grind's Magical Leaf",
+       "Ghost Outfit",
+       "Diploma",
+       "Saltwater",
+       "Penguin"
+      ],
+      "favored": [
+       "Black Belt",
+       "Peacock"
+      ]
+     },
+     "avoidStats": [
+      "Ranged Damage",
+      "Elemental Damage",
+      "Engineering"
+     ],
+     "avoidItems": [
+      "Ball and Chain",
+      "Ricochet",
+      "Alloy"
+     ],
+     "tardigrade": "buy",
+     "phases": [
+      {
+       "waves": "1 to 20",
+       "goal": "Preparation",
+       "at": 20,
+       "strength": 74,
+       "steps": [
+        "Start: Knife",
+        "Buy: 5 weapons first",
+        "Stats: Harvesting early, Max HP, Armor",
+        "Merge: copies into higher tiers, with one slot free",
+        "Prepare: elites or hordes in 3 waves between 11 and 18",
+        "Stop: Harvesting before wave 20, it then falls by 20% per wave",
+        "Buy: the items that grow with each wave, as early as possible"
+       ]
+      },
+      {
+       "waves": "21 to 30",
+       "goal": "Growth",
+       "at": 30,
+       "strength": 100,
+       "steps": [
+        "Stats: Crit Chance, Melee Damage, Damage, Attack Speed",
+        "Buy: one more weapon in the last slot",
+        "Buy: key items first, prices rise faster than materials",
+        "Prepare: two bosses on wave 30"
+       ]
+      },
+      {
+       "waves": "31 to 40",
+       "goal": "Survival",
+       "at": 40,
+       "strength": 100,
+       "steps": [
+        "Stats: Melee Damage, Damage, Range",
+        "Avoid: contact, the pause between two hits gets shorter from wave 30",
+        "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
+       ]
+      }
+     ],
+     "stats": [
+      {
+       "stat": "Max HP",
+       "character": 32,
+       "weapons": 0,
+       "upgrades": 96,
+       "total": 128,
+       "percent": false
+      },
+      {
+       "stat": "Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 80,
+       "total": 80,
+       "percent": true
+      },
+      {
+       "stat": "Melee Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 60,
+       "total": 60,
+       "percent": false
+      },
+      {
+       "stat": "Attack Speed",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 80,
+       "total": 80,
+       "percent": true
+      },
+      {
+       "stat": "Crit Chance",
+       "character": 0,
+       "weapons": 15,
+       "upgrades": 35,
+       "total": 50,
+       "percent": true
+      },
+      {
+       "stat": "Range",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 30,
+       "total": 30,
+       "percent": false
+      },
+      {
+       "stat": "Armor",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 26,
+       "total": 26,
+       "percent": false
+      },
+      {
+       "stat": "Dodge",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 60,
+       "total": 60,
+       "percent": true
+      }
+     ],
+     "upgradeCount": 80,
+     "why": [
+      "Six tier IV weapons reach about 6,060 damage per second on one enemy and 15,120 on a group of 3.",
+      "Weapon reach at wave 40: 165.",
+      "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted."
+     ],
+     "shop": [
+      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Scar", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Retromation's Hoodie", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
+      {"name": "Black Belt", "reason": "Offsets +200% XP to level up"},
+      {"name": "Ghost Outfit", "reason": "Worth its price"},
+      {"name": "Diploma", "reason": "Offsets +200% XP to level up"},
+      {"name": "Peacock", "reason": "Offsets +200% XP to level up"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Injection", "reason": "Worth its price"},
+      {"name": "Torture", "reason": "Also adds to the fight"},
+      {"name": "Mammoth", "reason": "Also adds to the fight"},
+      {"name": "Mastery", "reason": "Also adds to the fight"},
+      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
+      {"name": "Cyclops Worm", "reason": "Also adds to the fight"},
+      {"name": "Lucky Coin", "reason": "Also adds to the fight"},
+      {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Potato", "reason": "A gain without a drawback"},
+      {"name": "Wisdom", "reason": "Also adds to the fight"},
+      {"name": "Gnome", "reason": "Also adds to the fight"},
+      {"name": "Stone Skin", "reason": "Also adds to the fight"},
+      {"name": "Exoskeleton", "reason": "Also adds to the fight"},
+      {"name": "Big Arms", "reason": "Also adds to the fight"},
+      {"name": "Wings", "reason": "Also adds to the fight"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
+      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
+      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
+      {"name": "Panda", "reason": "Also adds to the fight"},
+      {"name": "Riposte", "reason": "A gain without a drawback"},
+      {"name": "Saltwater", "reason": "Also adds to the fight"},
+      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
+      {"name": "Spicy Sauce", "reason": "Suits the Max HP of the build"},
+      {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
+      {"name": "Penguin", "reason": "Also adds to the fight"},
+      {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
+      {"name": "Mosquitor", "reason": "Offsets +2% Enemy health"},
+      {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
+      {"name": "Celery Tea", "reason": "Offsets +200% XP to level up"},
+      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Extra Stomach", "reason": "Suits the Max HP of the build. Works at full health"},
+      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
+      {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
+      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Ice Cube", "reason": "Offsets +2% Enemy health"},
+      {"name": "Jellyshield", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Silver Bullet", "reason": "Offsets +2% Enemy health"},
+      {"name": "Tentacle", "reason": "Suits the Crit Chance of the build"},
+      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
+      {"name": "Barnacle", "reason": "XP Gain tag"},
+      {"name": "Bone Dice", "reason": "Suits the Damage of the build"},
+      {"name": "Lantern", "reason": "Suits the Damage of the build"},
+      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Smelly Rafflesia", "reason": "Offsets +2% Enemy health"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Baby Gecko", "reason": "Suits the Range of the build"},
+      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Whistle", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"}
+     ]
+    },
+    {
      "name": "Six Boomerangs",
      "mode": "endless",
      "strength": 95,
      "requires": [
       "primal-dread"
      ],
-     "summary": "Boomerangs with Speed, Damage and Crit Chance, protected by Max HP and Armor.",
+     "summary": "Boomerangs with Speed, Crit Chance and Damage, protected by Max HP and Armor.",
      "start": "Boomerang",
      "weapons": [
       {
@@ -65319,22 +65331,27 @@
       }
      ],
      "lateWeapons": [],
+     "hold": {
+      "count": 5,
+      "wave": 20,
+      "xp": 60
+     },
      "upgrades": [
       "Speed",
       "Max HP",
       "Armor",
       "Dodge",
-      "Damage",
       "Crit Chance",
+      "Damage",
       "Attack Speed"
      ],
      "targets": {
       "Speed": "102%",
-      "Max HP": "135",
-      "Armor": "30",
+      "Max HP": "143",
+      "Armor": "32",
       "Dodge": "60% (cap)",
+      "Crit Chance": "45%",
       "Damage": "59%",
-      "Crit Chance": "40%",
       "Attack Speed": "10%"
      },
      "items": {
@@ -65353,8 +65370,8 @@
        "Grind's Magical Leaf",
        "Ghost Outfit",
        "Diploma",
-       "Saltwater",
-       "Spyglass"
+       "Ashes",
+       "Saltwater"
       ],
       "favored": [
        "Black Belt",
@@ -65377,13 +65394,13 @@
        "waves": "1 to 20",
        "goal": "Preparation",
        "at": 20,
-       "strength": 86,
+       "strength": 85,
        "steps": [
         "Start: Boomerang",
-        "Buy: 6 weapons first",
+        "Buy: 5 weapons first",
         "Stats: Harvesting early, Max HP, Armor",
         "Buy: Sharp Bullet",
-        "Merge: copies into higher tiers, with every slot filled",
+        "Merge: copies into higher tiers, with one slot free",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
         "Stop: Harvesting before wave 20, it then falls by 20% per wave",
         "Buy: the items that grow with each wave, as early as possible"
@@ -65393,19 +65410,19 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 86,
+       "strength": 90,
        "steps": [
-        "Stats: Crit Chance, Speed, Armor, Damage",
+        "Stats: Crit Chance, Speed, Damage, Armor",
+        "Buy: one more weapon in the last slot",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30",
-        "Note: Fill the last weapon slots late: each free slot gives 60% XP Gain."
+        "Prepare: two bosses on wave 30"
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 91,
+       "strength": 90,
        "steps": [
         "Stats: Speed, Damage",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
@@ -65416,10 +65433,10 @@
      "stats": [
       {
        "stat": "Max HP",
-       "character": 30,
+       "character": 32,
        "weapons": 15,
-       "upgrades": 90,
-       "total": 135,
+       "upgrades": 96,
+       "total": 143,
        "percent": false
       },
       {
@@ -65442,16 +65459,16 @@
        "stat": "Crit Chance",
        "character": 0,
        "weapons": 0,
-       "upgrades": 40,
-       "total": 40,
+       "upgrades": 45,
+       "total": 45,
        "percent": true
       },
       {
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 30,
-       "total": 30,
+       "upgrades": 32,
+       "total": 32,
        "percent": false
       },
       {
@@ -65471,11 +65488,11 @@
        "percent": true
       }
      ],
-     "upgradeCount": 77,
+     "upgradeCount": 80,
      "why": [
-      "Six tier IV weapons reach about 4,520 damage per second on one enemy and 8,140 on a group of 3.",
+      "Six tier IV weapons reach about 4,670 damage per second on one enemy and 8,410 on a group of 3.",
       "Weapon reach at wave 40: 375.",
-      "The experience from free weapon slots is not counted.",
+      "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted.",
       "The Boomerang throws at its normal attack rate and hits one enemy per throw. Piercing makes it stronger against groups. The hits on the way back are not counted."
      ],
      "shop": [
@@ -65503,6 +65520,7 @@
       {"name": "Glass Cannon", "reason": "Worth its price"},
       {"name": "Cyclops Worm", "reason": "Worth its price"},
       {"name": "Beanie", "reason": "Worth its price"},
+      {"name": "Raptor Eye", "reason": "Worth its price"},
       {"name": "Fin", "reason": "Also adds to the fight"},
       {"name": "Bandana", "reason": "Also adds to the fight"},
       {"name": "Wings", "reason": "Also adds to the fight"},
@@ -65518,13 +65536,13 @@
       {"name": "Lucky Coin", "reason": "Also adds to the fight"},
       {"name": "Glasses", "reason": "A gain without a drawback"},
       {"name": "Tentacle", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
       {"name": "Ricochet", "reason": "Also adds to the fight"},
+      {"name": "Pile of Books", "reason": "A gain without a drawback"},
       {"name": "Ratzilla", "reason": "A gain without a drawback"},
       {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
       {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "Suits the Armor of the build"},
       {"name": "Spicy Sauce", "reason": "Suits the Max HP of the build"},
       {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
       {"name": "Riposte", "reason": "Suits the Dodge of the build"},
@@ -65532,6 +65550,7 @@
       {"name": "Coil", "reason": "Suits the Damage of the build"},
       {"name": "Saltwater", "reason": "Also adds to the fight"},
       {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
+      {"name": "Ashes", "reason": "Also adds to the fight"},
       {"name": "Mosquitor", "reason": "Offsets +2% Enemy health"},
       {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
       {"name": "Celery Tea", "reason": "Offsets +200% XP to level up"},
@@ -65566,283 +65585,9 @@
    ],
    "withoutExpansions": [
     {
-     "name": "Knives and Claws",
-     "mode": "endless",
-     "strength": 100,
-     "requires": [],
-     "summary": "Knives and Claws with Damage, Attack Speed and Melee Damage, protected by Max HP and Armor.",
-     "start": "Knife",
-     "weapons": [
-      {
-       "name": "Knife",
-       "count": 3
-      },
-      {
-       "name": "Claw",
-       "count": 3
-      }
-     ],
-     "classes": [
-      {
-       "name": "Precise",
-       "count": 6,
-       "bonus": "+15% Crit Chance"
-      },
-      {
-       "name": "Unarmed",
-       "count": 3,
-       "bonus": "+6% Dodge Chance"
-      }
-     ],
-     "lateWeapons": [],
-     "upgrades": [
-      "Max HP",
-      "Damage",
-      "Armor",
-      "Attack Speed",
-      "Melee Damage",
-      "Dodge",
-      "Crit Chance"
-     ],
-     "targets": {
-      "Max HP": "120",
-      "Damage": "104%",
-      "Armor": "24",
-      "Attack Speed": "110%",
-      "Melee Damage": "44",
-      "Dodge": "60% (cap)",
-      "Crit Chance": "45%"
-     },
-     "items": {
-      "core": [
-       "Robot Arm",
-       "Anvil",
-       "Ghost Outfit",
-       "Vigilante Ring",
-       "Scar",
-       "Knot",
-       "Scarf"
-      ],
-      "good": [
-       "Grind's Magical Leaf",
-       "Bean Teacher",
-       "Diploma",
-       "Mammoth",
-       "Saltwater",
-       "Spyglass"
-      ],
-      "favored": [
-       "Black Belt",
-       "Peacock"
-      ]
-     },
-     "avoidStats": [
-      "Ranged Damage",
-      "Elemental Damage",
-      "Engineering"
-     ],
-     "avoidItems": [
-      "Ball and Chain",
-      "Ricochet",
-      "Alloy"
-     ],
-     "tardigrade": "buy",
-     "phases": [
-      {
-       "waves": "1 to 20",
-       "goal": "Preparation",
-       "at": 20,
-       "strength": 80,
-       "steps": [
-        "Start: Knife",
-        "Buy: 6 weapons first",
-        "Stats: Harvesting early, Max HP, Armor",
-        "Merge: copies into higher tiers, with every slot filled",
-        "Prepare: elites or hordes in 3 waves between 11 and 18",
-        "Stop: Harvesting before wave 20, it then falls by 20% per wave",
-        "Buy: the items that grow with each wave, as early as possible"
-       ]
-      },
-      {
-       "waves": "21 to 30",
-       "goal": "Growth",
-       "at": 30,
-       "strength": 100,
-       "steps": [
-        "Stats: Melee Damage, Crit Chance, Damage, Attack Speed",
-        "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30",
-        "Note: Fill the last weapon slots late: each free slot gives 60% XP Gain."
-       ]
-      },
-      {
-       "waves": "31 to 40",
-       "goal": "Survival",
-       "at": 40,
-       "strength": 100,
-       "steps": [
-        "Stats: Damage, Melee Damage",
-        "Avoid: contact, the pause between two hits gets shorter from wave 30",
-        "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
-       ]
-      }
-     ],
-     "stats": [
-      {
-       "stat": "Max HP",
-       "character": 30,
-       "weapons": 0,
-       "upgrades": 90,
-       "total": 120,
-       "percent": false
-      },
-      {
-       "stat": "Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 104,
-       "total": 104,
-       "percent": true
-      },
-      {
-       "stat": "Melee Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 44,
-       "total": 44,
-       "percent": false
-      },
-      {
-       "stat": "Attack Speed",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 110,
-       "total": 110,
-       "percent": true
-      },
-      {
-       "stat": "Crit Chance",
-       "character": 0,
-       "weapons": 15,
-       "upgrades": 30,
-       "total": 45,
-       "percent": true
-      },
-      {
-       "stat": "Armor",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 24,
-       "total": 24,
-       "percent": false
-      },
-      {
-       "stat": "Dodge",
-       "character": 0,
-       "weapons": 6,
-       "upgrades": 54,
-       "total": 60,
-       "percent": true
-      }
-     ],
-     "upgradeCount": 77,
-     "why": [
-      "Six tier IV weapons reach about 6,050 damage per second on one enemy and 14,830 on a group of 3.",
-      "Weapon reach at wave 40: 150.",
-      "The experience from free weapon slots is not counted."
-     ],
-     "shop": [
-      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Scar", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Giant Belt", "reason": "Also adds to the fight"},
-      {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
-      {"name": "Bean Teacher", "reason": "Offsets +200% XP to level up"},
-      {"name": "Black Belt", "reason": "Offsets +200% XP to level up"},
-      {"name": "Peacock", "reason": "Offsets +200% XP to level up"},
-      {"name": "Diploma", "reason": "Offsets +200% XP to level up"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "Worth its price"},
-      {"name": "Claw Tree", "reason": "Worth its price"},
-      {"name": "Insanity", "reason": "Worth its price"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Raptor Eye", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
-      {"name": "Defective Steroids", "reason": "Worth its price"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Exoskeleton", "reason": "Worth its price"},
-      {"name": "Mastery", "reason": "Worth its price"},
-      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
-      {"name": "Poisonous Tonic", "reason": "Also adds to the fight"},
-      {"name": "Big Arms", "reason": "Also adds to the fight"},
-      {"name": "Potato", "reason": "A gain without a drawback"},
-      {"name": "Focus", "reason": "Also adds to the fight"},
-      {"name": "Fin", "reason": "Also adds to the fight"},
-      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
-      {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Gnome", "reason": "Also adds to the fight"},
-      {"name": "Night Goggles", "reason": "Also adds to the fight"},
-      {"name": "Tentacle", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Lucky Coin", "reason": "Also adds to the fight"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Jelly", "reason": "A gain without a drawback"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Wings", "reason": "Also adds to the fight"},
-      {"name": "Panda", "reason": "Also adds to the fight"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Saltwater", "reason": "Also adds to the fight"},
-      {"name": "Spyglass", "reason": "A gain without a drawback"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
-      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
-      {"name": "Mosquitor", "reason": "Offsets +2% Enemy health"},
-      {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
-      {"name": "Celery Tea", "reason": "Offsets +200% XP to level up"},
-      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Extra Stomach", "reason": "Suits the Max HP of the build. Works at full health"},
-      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
-      {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Ice Cube", "reason": "Offsets +2% Enemy health"},
-      {"name": "Jellyshield", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Silver Bullet", "reason": "Offsets +2% Enemy health"},
-      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
-      {"name": "Barnacle", "reason": "XP Gain tag"},
-      {"name": "Bone Dice", "reason": "Suits the Damage of the build"},
-      {"name": "Lantern", "reason": "Suits the Damage of the build"},
-      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
-      {"name": "Smelly Rafflesia", "reason": "Offsets +2% Enemy health"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
-      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
-      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Whistle", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"}
-     ]
-    },
-    {
      "name": "Six Hatchets",
      "mode": "endless",
-     "strength": 99,
+     "strength": 100,
      "requires": [],
      "summary": "Hatchets with Damage, Crit Chance and Melee Damage, protected by Max HP and Armor.",
      "start": "Hatchet",
@@ -65860,6 +65605,11 @@
       }
      ],
      "lateWeapons": [],
+     "hold": {
+      "count": 5,
+      "wave": 20,
+      "xp": 60
+     },
      "upgrades": [
       "Max HP",
       "Armor",
@@ -65867,24 +65617,26 @@
       "Dodge",
       "Crit Chance",
       "Melee Damage",
-      "Attack Speed"
+      "Attack Speed",
+      "Speed"
      ],
      "targets": {
-      "Max HP": "129",
-      "Armor": "28",
+      "Max HP": "137",
+      "Armor": "30",
       "Damage": "96%",
       "Dodge": "60% (cap)",
       "Crit Chance": "50%",
       "Melee Damage": "36",
-      "Attack Speed": "80%"
+      "Attack Speed": "80%",
+      "Speed": "6%"
      },
      "items": {
       "core": [
        "Robot Arm",
        "Ghost Outfit",
        "Vigilante Ring",
-       "Anvil",
        "Bean Teacher",
+       "Anvil",
        "Knot",
        "Scarf"
       ],
@@ -65919,9 +65671,9 @@
        "strength": 100,
        "steps": [
         "Start: Hatchet",
-        "Buy: 6 weapons first",
+        "Buy: 5 weapons first",
         "Stats: Harvesting early, Max HP, Armor",
-        "Merge: copies into higher tiers, with every slot filled",
+        "Merge: copies into higher tiers, with one slot free",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
         "Stop: Harvesting before wave 20, it then falls by 20% per wave",
         "Buy: the items that grow with each wave, as early as possible"
@@ -65931,19 +65683,19 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 91,
+       "strength": 94,
        "steps": [
-        "Stats: Crit Chance, Armor, Damage, Melee Damage",
+        "Stats: Crit Chance, Armor, Max HP, Damage",
+        "Buy: one more weapon in the last slot",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30",
-        "Note: Fill the last weapon slots late: each free slot gives 60% XP Gain."
+        "Prepare: two bosses on wave 30"
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 87,
+       "strength": 86,
        "steps": [
         "Stats: Melee Damage, Damage",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
@@ -65954,10 +65706,10 @@
      "stats": [
       {
        "stat": "Max HP",
-       "character": 30,
+       "character": 32,
        "weapons": 15,
-       "upgrades": 84,
-       "total": 129,
+       "upgrades": 90,
+       "total": 137,
        "percent": false
       },
       {
@@ -65996,8 +65748,8 @@
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 28,
-       "total": 28,
+       "upgrades": 30,
+       "total": 30,
        "percent": false
       },
       {
@@ -66007,20 +65759,28 @@
        "upgrades": 60,
        "total": 60,
        "percent": true
+      },
+      {
+       "stat": "Speed",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 6,
+       "total": 6,
+       "percent": true
       }
      ],
-     "upgradeCount": 77,
+     "upgradeCount": 80,
      "why": [
       "Six tier IV weapons reach about 4,000 damage per second on one enemy and 14,260 on a group of 3.",
       "Weapon reach at wave 40: 125.",
-      "The experience from free weapon slots is not counted."
+      "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted."
      ],
      "shop": [
       {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
@@ -66048,20 +65808,20 @@
       {"name": "Bonk Dog", "reason": "A gain without a drawback"},
       {"name": "Night Goggles", "reason": "Also adds to the fight"},
       {"name": "Saltwater", "reason": "Also adds to the fight"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
       {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
       {"name": "Focus", "reason": "Also adds to the fight"},
       {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
       {"name": "Wheat", "reason": "Also adds to the fight"},
-      {"name": "Panda", "reason": "Also adds to the fight"},
       {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
       {"name": "Riposte", "reason": "A gain without a drawback"},
+      {"name": "Panda", "reason": "Also adds to the fight"},
       {"name": "Boxing Glove", "reason": "A gain without a drawback"},
       {"name": "Alien Eyes", "reason": "A gain without a drawback"},
       {"name": "Coil", "reason": "A gain without a drawback"},
       {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
+      {"name": "Spicy Sauce", "reason": "Suits the Max HP of the build"},
       {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
       {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
       {"name": "Crystal", "reason": "Also adds to the fight"},
@@ -66100,77 +65860,67 @@
      ]
     },
     {
-     "name": "Six Fists, then Flaming Brass Knuckles",
+     "name": "Six Knives",
      "mode": "endless",
-     "strength": 86,
+     "strength": 97,
      "requires": [],
-     "summary": "Fists with Damage, Melee Damage and Attack Speed, protected by Max HP and Armor.",
-     "start": "Fist",
+     "summary": "Knives with Melee Damage, Damage and Attack Speed, protected by Max HP and Armor.",
+     "start": "Knife",
      "weapons": [
       {
-       "name": "Fist",
+       "name": "Knife",
        "count": 6
       }
      ],
      "classes": [
       {
-       "name": "Unarmed",
+       "name": "Precise",
        "count": 6,
-       "bonus": "+15% Dodge Chance"
+       "bonus": "+15% Crit Chance"
       }
      ],
-     "lateWeapons": [
-      "Flaming Brass Knuckles"
-     ],
-     "change": [
-      {
-       "wave": 20,
-       "count": 1
-      },
-      {
-       "wave": 30,
-       "count": 1
-      },
-      {
-       "wave": 40,
-       "count": 2
-      }
-     ],
+     "lateWeapons": [],
+     "hold": {
+      "count": 5,
+      "wave": 20,
+      "xp": 60
+     },
      "upgrades": [
       "Max HP",
-      "Armor",
-      "Damage",
       "Melee Damage",
+      "Armor",
       "Dodge",
+      "Damage",
       "Attack Speed",
-      "Speed"
+      "Crit Chance",
+      "Range"
      ],
      "targets": {
-      "Max HP": "144",
-      "Armor": "32",
-      "Damage": "120%",
-      "Melee Damage": "36",
+      "Max HP": "128",
+      "Melee Damage": "60",
+      "Armor": "26",
       "Dodge": "60% (cap)",
-      "Attack Speed": "70%",
-      "Speed": "18%"
+      "Damage": "80%",
+      "Attack Speed": "80%",
+      "Crit Chance": "50%"
      },
      "items": {
       "core": [
        "Robot Arm",
-       "Ghost Outfit",
-       "Vigilante Ring",
-       "Anvil",
        "Scar",
+       "Retromation's Hoodie",
+       "Bean Teacher",
+       "Vigilante Ring",
        "Knot",
        "Scarf"
       ],
       "good": [
+       "Anvil",
        "Grind's Magical Leaf",
-       "Bean Teacher",
+       "Ghost Outfit",
        "Diploma",
-       "Mammoth",
        "Saltwater",
-       "Spyglass"
+       "Penguin"
       ],
       "favored": [
        "Black Belt",
@@ -66179,11 +65929,284 @@
      },
      "avoidStats": [
       "Ranged Damage",
+      "Elemental Damage",
       "Engineering"
      ],
      "avoidItems": [
       "Ball and Chain",
       "Ricochet",
+      "Alloy"
+     ],
+     "tardigrade": "buy",
+     "phases": [
+      {
+       "waves": "1 to 20",
+       "goal": "Preparation",
+       "at": 20,
+       "strength": 74,
+       "steps": [
+        "Start: Knife",
+        "Buy: 5 weapons first",
+        "Stats: Harvesting early, Max HP, Armor",
+        "Merge: copies into higher tiers, with one slot free",
+        "Prepare: elites or hordes in 3 waves between 11 and 18",
+        "Stop: Harvesting before wave 20, it then falls by 20% per wave",
+        "Buy: the items that grow with each wave, as early as possible"
+       ]
+      },
+      {
+       "waves": "21 to 30",
+       "goal": "Growth",
+       "at": 30,
+       "strength": 100,
+       "steps": [
+        "Stats: Crit Chance, Melee Damage, Damage, Attack Speed",
+        "Buy: one more weapon in the last slot",
+        "Buy: key items first, prices rise faster than materials",
+        "Prepare: two bosses on wave 30"
+       ]
+      },
+      {
+       "waves": "31 to 40",
+       "goal": "Survival",
+       "at": 40,
+       "strength": 100,
+       "steps": [
+        "Stats: Melee Damage, Damage, Range",
+        "Avoid: contact, the pause between two hits gets shorter from wave 30",
+        "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
+       ]
+      }
+     ],
+     "stats": [
+      {
+       "stat": "Max HP",
+       "character": 32,
+       "weapons": 0,
+       "upgrades": 96,
+       "total": 128,
+       "percent": false
+      },
+      {
+       "stat": "Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 80,
+       "total": 80,
+       "percent": true
+      },
+      {
+       "stat": "Melee Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 60,
+       "total": 60,
+       "percent": false
+      },
+      {
+       "stat": "Attack Speed",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 80,
+       "total": 80,
+       "percent": true
+      },
+      {
+       "stat": "Crit Chance",
+       "character": 0,
+       "weapons": 15,
+       "upgrades": 35,
+       "total": 50,
+       "percent": true
+      },
+      {
+       "stat": "Range",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 30,
+       "total": 30,
+       "percent": false
+      },
+      {
+       "stat": "Armor",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 26,
+       "total": 26,
+       "percent": false
+      },
+      {
+       "stat": "Dodge",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 60,
+       "total": 60,
+       "percent": true
+      }
+     ],
+     "upgradeCount": 80,
+     "why": [
+      "Six tier IV weapons reach about 6,060 damage per second on one enemy and 15,120 on a group of 3.",
+      "Weapon reach at wave 40: 165.",
+      "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted."
+     ],
+     "shop": [
+      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Scar", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Retromation's Hoodie", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
+      {"name": "Black Belt", "reason": "Offsets +200% XP to level up"},
+      {"name": "Ghost Outfit", "reason": "Worth its price"},
+      {"name": "Diploma", "reason": "Offsets +200% XP to level up"},
+      {"name": "Peacock", "reason": "Offsets +200% XP to level up"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Injection", "reason": "Worth its price"},
+      {"name": "Torture", "reason": "Also adds to the fight"},
+      {"name": "Mammoth", "reason": "Also adds to the fight"},
+      {"name": "Mastery", "reason": "Also adds to the fight"},
+      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
+      {"name": "Cyclops Worm", "reason": "Also adds to the fight"},
+      {"name": "Lucky Coin", "reason": "Also adds to the fight"},
+      {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Potato", "reason": "A gain without a drawback"},
+      {"name": "Wisdom", "reason": "Also adds to the fight"},
+      {"name": "Gnome", "reason": "Also adds to the fight"},
+      {"name": "Stone Skin", "reason": "Also adds to the fight"},
+      {"name": "Exoskeleton", "reason": "Also adds to the fight"},
+      {"name": "Big Arms", "reason": "Also adds to the fight"},
+      {"name": "Wings", "reason": "Also adds to the fight"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
+      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
+      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
+      {"name": "Panda", "reason": "Also adds to the fight"},
+      {"name": "Riposte", "reason": "A gain without a drawback"},
+      {"name": "Saltwater", "reason": "Also adds to the fight"},
+      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
+      {"name": "Spicy Sauce", "reason": "Suits the Max HP of the build"},
+      {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
+      {"name": "Penguin", "reason": "Also adds to the fight"},
+      {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
+      {"name": "Mosquitor", "reason": "Offsets +2% Enemy health"},
+      {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
+      {"name": "Celery Tea", "reason": "Offsets +200% XP to level up"},
+      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Extra Stomach", "reason": "Suits the Max HP of the build. Works at full health"},
+      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
+      {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
+      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Ice Cube", "reason": "Offsets +2% Enemy health"},
+      {"name": "Jellyshield", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Lootworm", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Scapegoat", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Silver Bullet", "reason": "Offsets +2% Enemy health"},
+      {"name": "Tentacle", "reason": "Suits the Crit Chance of the build"},
+      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
+      {"name": "Barnacle", "reason": "XP Gain tag"},
+      {"name": "Bone Dice", "reason": "Suits the Damage of the build"},
+      {"name": "Lantern", "reason": "Suits the Damage of the build"},
+      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
+      {"name": "Smelly Rafflesia", "reason": "Offsets +2% Enemy health"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Baby Gecko", "reason": "Suits the Range of the build"},
+      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
+      {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Whistle", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"}
+     ]
+    },
+    {
+     "name": "Six Choppers",
+     "mode": "endless",
+     "strength": 87,
+     "requires": [],
+     "summary": "Choppers with Damage, Crit Chance and Attack Speed, protected by Max HP and Armor.",
+     "start": "Chopper",
+     "weapons": [
+      {
+       "name": "Chopper",
+       "count": 6
+      }
+     ],
+     "classes": [
+      {
+       "name": "Blade",
+       "count": 6,
+       "bonus": "+5 Melee Damage 5% Life Steal"
+      }
+     ],
+     "lateWeapons": [
+      "Excalibur"
+     ],
+     "hold": {
+      "count": 5,
+      "wave": 20,
+      "xp": 60
+     },
+     "upgrades": [
+      "Max HP",
+      "Damage",
+      "Armor",
+      "Dodge",
+      "Crit Chance",
+      "Attack Speed",
+      "Range"
+     ],
+     "targets": {
+      "Max HP": "206",
+      "Damage": "128%",
+      "Armor": "30",
+      "Dodge": "60% (cap)",
+      "Crit Chance": "25%",
+      "Attack Speed": "40%"
+     },
+     "items": {
+      "core": [
+       "Retromation's Hoodie",
+       "Grind's Magical Leaf",
+       "Ghost Outfit",
+       "Anvil",
+       "Vigilante Ring",
+       "Knot",
+       "Scarf"
+      ],
+      "good": [
+       "Robot Arm",
+       "Bean Teacher",
+       "Diploma",
+       "Torture",
+       "Saltwater",
+       "Penguin"
+      ],
+      "favored": [
+       "Scar",
+       "Black Belt",
+       "Peacock"
+      ]
+     },
+     "avoidStats": [
+      "Ranged Damage",
+      "Elemental Damage",
+      "Engineering"
+     ],
+     "avoidItems": [
+      "Ricochet",
+      "Alloy",
       "Toolbox"
      ],
      "tardigrade": "buy",
@@ -66194,12 +66217,12 @@
        "at": 20,
        "strength": 91,
        "steps": [
-        "Start: Fist",
-        "Buy: 6 weapons first",
+        "Start: Chopper",
+        "Buy: 5 weapons first",
         "Stats: Harvesting early, Max HP, Armor",
-        "Merge: copies into higher tiers, with every slot filled",
+        "Merge: copies into higher tiers, with one slot free",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
-        "Replace: a copy with Flaming Brass Knuckles by wave 20, if the shop offers it",
+        "Replace: copies with Excaliburs",
         "Stop: Harvesting before wave 20, it then falls by 20% per wave",
         "Buy: the items that grow with each wave, as early as possible"
        ]
@@ -66208,22 +66231,21 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 80,
+       "strength": 84,
        "steps": [
-        "Stats: Damage, Attack Speed, Max HP, Armor",
+        "Stats: Max HP, Crit Chance, Damage, Armor",
+        "Buy: one more weapon in the last slot",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30",
-        "Note: Fill the last weapon slots late: each free slot gives 60% XP Gain."
+        "Prepare: two bosses on wave 30"
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 71,
+       "strength": 70,
        "steps": [
-        "Stats: Melee Damage, Damage",
-        "Replace: 2 copies with Flaming Brass Knuckles by wave 40, if the shop offers them",
+        "Stats: Damage, Max HP",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
         "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
        ]
@@ -66232,136 +66254,148 @@
      "stats": [
       {
        "stat": "Max HP",
-       "character": 30,
+       "character": 32,
        "weapons": 0,
-       "upgrades": 114,
-       "total": 144,
+       "upgrades": 174,
+       "total": 206,
        "percent": false
+      },
+      {
+       "stat": "Life Steal",
+       "character": 0,
+       "weapons": 5,
+       "upgrades": 0,
+       "total": 5,
+       "percent": true
       },
       {
        "stat": "Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 120,
-       "total": 120,
+       "upgrades": 128,
+       "total": 128,
        "percent": true
       },
       {
        "stat": "Melee Damage",
        "character": 0,
-       "weapons": 0,
-       "upgrades": 36,
-       "total": 36,
-       "percent": false
-      },
-      {
-       "stat": "Elemental Damage",
-       "character": 0,
-       "weapons": 1,
+       "weapons": 5,
        "upgrades": 0,
-       "total": 1,
+       "total": 5,
        "percent": false
       },
       {
        "stat": "Attack Speed",
        "character": 0,
        "weapons": 0,
-       "upgrades": 70,
-       "total": 70,
+       "upgrades": 40,
+       "total": 40,
        "percent": true
+      },
+      {
+       "stat": "Crit Chance",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 25,
+       "total": 25,
+       "percent": true
+      },
+      {
+       "stat": "Range",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 30,
+       "total": 30,
+       "percent": false
       },
       {
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 32,
-       "total": 32,
+       "upgrades": 30,
+       "total": 30,
        "percent": false
       },
       {
        "stat": "Dodge",
        "character": 0,
-       "weapons": 15,
-       "upgrades": 48,
-       "total": 60,
-       "percent": true
-      },
-      {
-       "stat": "Speed",
-       "character": 0,
        "weapons": 0,
-       "upgrades": 18,
-       "total": 18,
+       "upgrades": 60,
+       "total": 60,
        "percent": true
       }
      ],
-     "upgradeCount": 77,
+     "upgradeCount": 80,
      "why": [
-      "Six tier IV weapons reach about 3,270 damage per second on one enemy and 8,030 on a group of 3.",
-      "Weapon reach at wave 40: 150.",
-      "The experience from free weapon slots is not counted."
+      "Six tier IV weapons reach about 2,540 damage per second on one enemy and 9,830 on a group of 3.",
+      "Weapon reach at wave 40: 195.",
+      "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted."
      ],
      "shop": [
-      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Retromation's Hoodie", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Scar", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
+      {"name": "Scar", "reason": "Offsets +200% XP to level up"},
       {"name": "Bean Teacher", "reason": "Offsets +200% XP to level up"},
+      {"name": "Predator's Claw", "reason": "Worth its price"},
       {"name": "Black Belt", "reason": "Offsets +200% XP to level up"},
       {"name": "Peacock", "reason": "Offsets +200% XP to level up"},
       {"name": "Diploma", "reason": "Offsets +200% XP to level up"},
       {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "Worth its price"},
-      {"name": "Defective Steroids", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
+      {"name": "Raptor Eye", "reason": "Worth its price"},
+      {"name": "Weird Ghost", "reason": "Worth its price"},
       {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Mastery", "reason": "Worth its price"},
-      {"name": "Claw Tree", "reason": "Worth its price"},
-      {"name": "Glass Cannon", "reason": "Worth its price"},
-      {"name": "Power Generator", "reason": "Also adds to the fight"},
+      {"name": "Alien Worm", "reason": "Worth its price"},
+      {"name": "Insanity", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "Worth its price"},
+      {"name": "Ratzilla", "reason": "Worth its price"},
+      {"name": "Stone Skin", "reason": "Worth its price"},
+      {"name": "Broken Mouth", "reason": "Worth its price"},
+      {"name": "Sunglasses", "reason": "Worth its price"},
+      {"name": "Terrified Onion", "reason": "Worth its price"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "Worth its price"},
       {"name": "Exoskeleton", "reason": "Also adds to the fight"},
-      {"name": "Big Arms", "reason": "Also adds to the fight"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Medal", "reason": "Also adds to the fight"},
-      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
-      {"name": "Potato", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Fin", "reason": "Also adds to the fight"},
-      {"name": "Gnome", "reason": "Also adds to the fight"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Poisonous Tonic", "reason": "Also adds to the fight"},
-      {"name": "Wings", "reason": "Also adds to the fight"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Focus", "reason": "Also adds to the fight"},
-      {"name": "Jelly", "reason": "A gain without a drawback"},
-      {"name": "Octopus", "reason": "Also adds to the fight"},
       {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Spyglass", "reason": "A gain without a drawback"},
-      {"name": "Spider", "reason": "Also adds to the fight"},
+      {"name": "Poisonous Tonic", "reason": "Also adds to the fight"},
+      {"name": "Night Goggles", "reason": "Also adds to the fight"},
+      {"name": "Banner", "reason": "Also adds to the fight"},
+      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
+      {"name": "Ball and Chain", "reason": "Also adds to the fight"},
+      {"name": "Potato", "reason": "A gain without a drawback"},
+      {"name": "Fin", "reason": "Also adds to the fight"},
+      {"name": "Panda", "reason": "Also adds to the fight"},
+      {"name": "Wisdom", "reason": "Also adds to the fight"},
       {"name": "Tentacle", "reason": "A gain without a drawback"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
+      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
       {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Saltwater", "reason": "Also adds to the fight"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Wings", "reason": "Also adds to the fight"},
+      {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
+      {"name": "Mammoth", "reason": "Also adds to the fight"},
       {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
+      {"name": "Turret", "reason": "A gain without a drawback"},
+      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Improved Tools", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Jelly", "reason": "A gain without a drawback"},
+      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Riposte", "reason": "Suits the Dodge of the build"},
       {"name": "Bleeding Turret", "reason": "Offsets +2% Enemy health"},
+      {"name": "Saltwater", "reason": "Also adds to the fight"},
       {"name": "Mosquitor", "reason": "Offsets +2% Enemy health"},
+      {"name": "Penguin", "reason": "Also adds to the fight"},
       {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
       {"name": "Celery Tea", "reason": "Offsets +200% XP to level up"},
       {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Extra Stomach", "reason": "Suits the Max HP of the build. Works at full health"},
+      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
       {"name": "Greek Fire", "reason": "Offsets +2% Enemy health"},
       {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Ice Cube", "reason": "Offsets +2% Enemy health"},
@@ -66374,11 +66408,13 @@
       {"name": "Barnacle", "reason": "XP Gain tag"},
       {"name": "Bone Dice", "reason": "Suits the Damage of the build"},
       {"name": "Lantern", "reason": "Suits the Damage of the build"},
-      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
       {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Failsafe Core", "reason": "Offsets +2% Enemy damage"},
       {"name": "Smelly Rafflesia", "reason": "Offsets +2% Enemy health"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Baby Gecko", "reason": "Suits the Range of the build"},
+      {"name": "Small Fish", "reason": "Offsets +2% Enemy health"},
       {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
       {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
       {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
@@ -72525,14 +72561,14 @@
   },
   {
    "character": "Diver",
-   "note": "Keep the free Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds.",
+   "note": "Keep a Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds.",
    "builds": [
     {
      "name": "Claws and Harpoon Gun",
      "mode": "endless",
      "strength": 100,
      "requires": [],
-     "summary": "Claws and Harpoon Gun with Attack Speed, Damage and Crit Chance, protected by Max HP and Armor.",
+     "summary": "Claws and Harpoon Gun with Attack Speed, Crit Chance and Damage, protected by Max HP and Armor.",
      "start": "Claw",
      "weapons": [
       {
@@ -72558,38 +72594,40 @@
      ],
      "lateWeapons": [],
      "upgrades": [
-      "Attack Speed",
-      "Damage",
       "Max HP",
       "Armor",
+      "Attack Speed",
       "Crit Chance",
       "Dodge",
-      "Melee Damage"
+      "Damage",
+      "Melee Damage",
+      "Speed"
      ],
      "targets": {
-      "Attack Speed": "150%",
-      "Damage": "96%",
-      "Max HP": "106",
-      "Armor": "20",
+      "Max HP": "130",
+      "Armor": "26",
+      "Attack Speed": "130%",
       "Crit Chance": "71%",
       "Dodge": "60% (cap)",
-      "Melee Damage": "8"
+      "Damage": "56%",
+      "Melee Damage": "4",
+      "Speed": "6%"
      },
      "items": {
       "core": [
+       "Scar",
+       "Bean Teacher",
        "Anvil",
-       "Vigilante Ring",
        "Ghost Outfit",
-       "Robot Arm",
-       "Grind's Magical Leaf",
+       "Vigilante Ring",
        "Knot",
        "Scarf"
       ],
       "good": [
-       "Bean Teacher",
-       "Torture",
-       "Diploma",
+       "Grind's Magical Leaf",
        "Lucky Coin",
+       "Diploma",
+       "Robot Arm",
        "Saltwater",
        "Crystal"
       ],
@@ -72606,8 +72644,8 @@
      ],
      "avoidItems": [
       "Ball and Chain",
-      "Bowler Hat",
-      "Toolbox"
+      "Toolbox",
+      "Little Frog"
      ],
      "tardigrade": "buy",
      "phases": [
@@ -72632,10 +72670,10 @@
        "at": 30,
        "strength": 100,
        "steps": [
-        "Stats: Damage, Attack Speed, Crit Chance, Armor",
+        "Stats: Attack Speed, Crit Chance, Max HP, Armor",
         "Buy: key items first, prices rise faster than materials",
         "Prepare: two bosses on wave 30",
-        "Note: Keep the free Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds."
+        "Note: Keep a Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds."
        ]
       },
       {
@@ -72644,7 +72682,7 @@
        "at": 40,
        "strength": 100,
        "steps": [
-        "Stats: Damage, Attack Speed",
+        "Stats: Damage, Crit Chance, Speed",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
         "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
        ]
@@ -72655,32 +72693,32 @@
        "stat": "Max HP",
        "character": 40,
        "weapons": 0,
-       "upgrades": 66,
-       "total": 106,
+       "upgrades": 90,
+       "total": 130,
        "percent": false
       },
       {
        "stat": "HP Regeneration",
-       "character": 4,
+       "character": 2,
        "weapons": 0,
        "upgrades": 0,
-       "total": 4,
+       "total": 2,
        "percent": false
       },
       {
        "stat": "Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 96,
-       "total": 96,
+       "upgrades": 56,
+       "total": 56,
        "percent": true
       },
       {
        "stat": "Melee Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 8,
-       "total": 8,
+       "upgrades": 4,
+       "total": 4,
        "percent": false
       },
       {
@@ -72695,8 +72733,8 @@
        "stat": "Attack Speed",
        "character": 0,
        "weapons": 0,
-       "upgrades": 150,
-       "total": 150,
+       "upgrades": 130,
+       "total": 130,
        "percent": true
       },
       {
@@ -72711,8 +72749,8 @@
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 20,
-       "total": 20,
+       "upgrades": 26,
+       "total": 26,
        "percent": false
       },
       {
@@ -72722,77 +72760,82 @@
        "upgrades": 48,
        "total": 60,
        "percent": true
+      },
+      {
+       "stat": "Speed",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 6,
+       "total": 6,
+       "percent": true
       }
      ],
      "upgradeCount": 67,
      "why": [
-      "Six tier IV weapons reach about 9,450 damage per second on one enemy and 23,160 on a group of 3.",
+      "Six tier IV weapons reach about 18,950 damage per second on one enemy and 45,800 on a group of 3.",
       "Weapon reach at wave 40: 150.",
-      "The figures leave out the 300% more damage that the Harpoon Gun allows."
+      "The figures suppose that a Harpoon Gun first hits each enemy after half of its pause, then as soon as it can."
      ],
      "shop": [
+      {"name": "Scar", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
-      {"name": "Scar", "reason": "Worth its price"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Black Belt", "reason": "Melee Damage tag"},
-      {"name": "Claw Tree", "reason": "Crit Chance and Melee Damage tag"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "Worth its price"},
-      {"name": "Coffee", "reason": "Worth its price"},
-      {"name": "Peacock", "reason": "Worth its price"},
       {"name": "Diploma", "reason": "Worth its price"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
-      {"name": "Weird Ghost", "reason": "Worth its price"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Banner", "reason": "Worth its price"},
+      {"name": "Peacock", "reason": "Worth its price"},
+      {"name": "Black Belt", "reason": "Melee Damage tag"},
       {"name": "Lucky Coin", "reason": "Crit Chance tag"},
+      {"name": "Robot Arm", "reason": "Melee Damage tag"},
+      {"name": "Predator's Claw", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "A gain without a drawback"},
+      {"name": "Claw Tree", "reason": "Crit Chance and Melee Damage tag"},
+      {"name": "Torture", "reason": "Also adds to the fight"},
       {"name": "Exoskeleton", "reason": "Crit Chance tag"},
-      {"name": "Poisonous Tonic", "reason": "Crit Chance tag"},
+      {"name": "Bait", "reason": "A gain without a drawback"},
+      {"name": "Banner", "reason": "Also adds to the fight"},
       {"name": "Potato", "reason": "A gain without a drawback"},
-      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
-      {"name": "Cyclops Worm", "reason": "Also adds to the fight"},
+      {"name": "Poisonous Tonic", "reason": "Crit Chance tag"},
       {"name": "Tentacle", "reason": "Crit Chance tag"},
-      {"name": "Mammoth", "reason": "Melee Damage tag"},
-      {"name": "Insanity", "reason": "Crit Chance tag"},
       {"name": "Fin", "reason": "Also adds to the fight"},
-      {"name": "Mastery", "reason": "Melee Damage tag"},
-      {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Charcoal", "reason": "Melee Damage tag"},
-      {"name": "Jelly", "reason": "A gain without a drawback"},
-      {"name": "Focus", "reason": "Also adds to the fight"},
-      {"name": "Ritual", "reason": "Also adds to the fight"},
+      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
+      {"name": "Shady Potion", "reason": "Also adds to the fight"},
       {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
+      {"name": "Mastery", "reason": "Melee Damage tag"},
+      {"name": "Jelly", "reason": "A gain without a drawback"},
+      {"name": "Clover", "reason": "Also adds to the fight"},
+      {"name": "Defective Steroids", "reason": "Melee Damage tag"},
+      {"name": "Wings", "reason": "Also adds to the fight"},
       {"name": "Energy Bracelet", "reason": "Crit Chance tag"},
+      {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Mammoth", "reason": "Melee Damage tag"},
       {"name": "Panda", "reason": "Also adds to the fight"},
-      {"name": "Improved Tools", "reason": "A gain without a drawback"},
-      {"name": "Little Muscley Dude", "reason": "Melee Damage tag"},
-      {"name": "Saltwater", "reason": "Melee Damage tag"},
+      {"name": "Wisdom", "reason": "Also adds to the fight"},
       {"name": "Pile of Books", "reason": "Crit Chance tag"},
+      {"name": "Jet Pack", "reason": "Also adds to the fight"},
       {"name": "Warrior Helmet", "reason": "Also adds to the fight"},
-      {"name": "Gnome", "reason": "Melee Damage tag"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Wolf Helmet", "reason": "Also adds to the fight"},
+      {"name": "Sifd's Relic", "reason": "Suits the Armor of the build"},
       {"name": "Boxing Glove", "reason": "Melee Damage tag"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Riposte", "reason": "Melee Damage tag"},
-      {"name": "Spider", "reason": "Also adds to the fight"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Saltwater", "reason": "Melee Damage tag"},
+      {"name": "Spicy Sauce", "reason": "Suits the Max HP of the build"},
+      {"name": "Little Muscley Dude", "reason": "Melee Damage tag"},
+      {"name": "Charcoal", "reason": "Melee Damage tag"},
+      {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
       {"name": "Sunglasses", "reason": "Crit Chance tag"},
-      {"name": "Crystal", "reason": "Also adds to the fight"},
+      {"name": "Coil", "reason": "Suits the Damage of the build"},
       {"name": "Blindfold", "reason": "Crit Chance tag"},
+      {"name": "Night Goggles", "reason": "Crit Chance tag"},
+      {"name": "Gnome", "reason": "Melee Damage tag"},
+      {"name": "Crystal", "reason": "Also adds to the fight"},
+      {"name": "Riposte", "reason": "Melee Damage tag"},
       {"name": "Bonk Dog", "reason": "Melee Damage tag"},
       {"name": "Bleeding Turret", "reason": "Offsets +200% Enemy health"},
       {"name": "Mosquitor", "reason": "Offsets +200% Enemy health"},
-      {"name": "Goat Skull", "reason": "Melee Damage tag"},
       {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
       {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
@@ -72814,6 +72857,8 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Smelly Rafflesia", "reason": "Offsets +200% Enemy health"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Goat Skull", "reason": "Melee Damage tag"},
+      {"name": "Insanity", "reason": "Crit Chance tag"},
       {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Small Fish", "reason": "Offsets +200% Enemy health"},
       {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
@@ -72830,7 +72875,7 @@
      "mode": "endless",
      "strength": 81,
      "requires": [],
-     "summary": "Knives and Harpoon Gun with Melee Damage, Damage and Attack Speed, protected by Max HP and Dodge.",
+     "summary": "Knives and Harpoon Gun with Attack Speed, Melee Damage and Crit Chance, protected by Max HP and Armor.",
      "start": "Knife",
      "weapons": [
       {
@@ -72851,46 +72896,46 @@
      ],
      "lateWeapons": [],
      "upgrades": [
-      "Melee Damage",
       "Max HP",
-      "Dodge",
-      "Damage",
       "Armor",
       "Attack Speed",
-      "Crit Chance"
+      "Dodge",
+      "Melee Damage",
+      "Crit Chance",
+      "Damage"
      ],
      "targets": {
-      "Melee Damage": "64",
-      "Max HP": "100",
+      "Max HP": "124",
+      "Armor": "26",
+      "Attack Speed": "110%",
       "Dodge": "60% (cap)",
-      "Damage": "80%",
-      "Armor": "18",
-      "Attack Speed": "70%",
-      "Crit Chance": "46%"
+      "Melee Damage": "40",
+      "Crit Chance": "46%",
+      "Damage": "32%"
      },
      "items": {
       "core": [
        "Robot Arm",
-       "Anvil",
        "Vigilante Ring",
+       "Anvil",
        "Ghost Outfit",
        "Grind's Magical Leaf",
        "Knot",
-       "Saltwater"
+       "Scarf"
       ],
       "good": [
-       "Mammoth",
        "Bean Teacher",
+       "Mammoth",
        "Diploma",
-       "Potato",
-       "Scarf",
-       "Crystal"
+       "Focus",
+       "Saltwater",
+       "Baby Squid"
       ],
       "favored": [
        "Black Belt",
-       "Claw Tree",
        "Defective Steroids",
-       "Mastery"
+       "Claw Tree",
+       "Charcoal"
       ]
      },
      "avoidStats": [
@@ -72900,7 +72945,7 @@
      "avoidItems": [
       "Ball and Chain",
       "Little Frog",
-      "Toolbox"
+      "Toxic Sludge"
      ],
      "tardigrade": "buy",
      "phases": [
@@ -72908,11 +72953,11 @@
        "waves": "1 to 20",
        "goal": "Preparation",
        "at": 20,
-       "strength": 84,
+       "strength": 82,
        "steps": [
         "Start: Knife",
         "Buy: 6 weapons first",
-        "Stats: Harvesting early, Max HP, Dodge",
+        "Stats: Harvesting early, Max HP, Armor",
         "Merge: copies into higher tiers, with every slot filled",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
         "Stop: Harvesting before wave 20, it then falls by 20% per wave",
@@ -72923,21 +72968,21 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 82,
+       "strength": 81,
        "steps": [
-        "Stats: Melee Damage, Damage, Attack Speed, Crit Chance",
+        "Stats: Attack Speed, Crit Chance, Max HP, Melee Damage",
         "Buy: key items first, prices rise faster than materials",
         "Prepare: two bosses on wave 30",
-        "Note: Keep the free Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds."
+        "Note: Keep a Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds."
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 77,
+       "strength": 81,
        "steps": [
-        "Stats: Damage, Melee Damage",
+        "Stats: Melee Damage, Damage",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
         "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
        ]
@@ -72948,32 +72993,32 @@
        "stat": "Max HP",
        "character": 40,
        "weapons": 0,
-       "upgrades": 60,
-       "total": 100,
+       "upgrades": 84,
+       "total": 124,
        "percent": false
       },
       {
        "stat": "HP Regeneration",
-       "character": 32,
+       "character": 20,
        "weapons": 0,
        "upgrades": 0,
-       "total": 32,
+       "total": 20,
        "percent": false
       },
       {
        "stat": "Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 80,
-       "total": 80,
+       "upgrades": 32,
+       "total": 32,
        "percent": true
       },
       {
        "stat": "Melee Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 64,
-       "total": 64,
+       "upgrades": 40,
+       "total": 40,
        "percent": false
       },
       {
@@ -72988,8 +73033,8 @@
        "stat": "Attack Speed",
        "character": 0,
        "weapons": 0,
-       "upgrades": 70,
-       "total": 70,
+       "upgrades": 110,
+       "total": 110,
        "percent": true
       },
       {
@@ -73004,8 +73049,8 @@
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 18,
-       "total": 18,
+       "upgrades": 26,
+       "total": 26,
        "percent": false
       },
       {
@@ -73019,72 +73064,71 @@
      ],
      "upgradeCount": 67,
      "why": [
-      "Six tier IV weapons reach about 7,430 damage per second on one enemy and 18,210 on a group of 3.",
+      "Six tier IV weapons reach about 15,730 damage per second on one enemy and 38,080 on a group of 3.",
       "Weapon reach at wave 40: 150.",
-      "The figures leave out the 300% more damage that the Harpoon Gun allows."
+      "The figures suppose that a Harpoon Gun first hits each enemy after half of its pause, then as soon as it can."
      ],
      "shop": [
       {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Saltwater", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Mammoth", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Bean Teacher", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
-      {"name": "Scar", "reason": "Worth its price"},
-      {"name": "Bean Teacher", "reason": "Worth its price"},
       {"name": "Black Belt", "reason": "Melee Damage tag"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Claw Tree", "reason": "Crit Chance and Melee Damage tag"},
+      {"name": "Scar", "reason": "Worth its price"},
       {"name": "Bait", "reason": "Worth its price"},
       {"name": "Defective Steroids", "reason": "Melee Damage tag"},
+      {"name": "Claw Tree", "reason": "Crit Chance and Melee Damage tag"},
+      {"name": "Injection", "reason": "Worth its price"},
       {"name": "Peacock", "reason": "Worth its price"},
       {"name": "Diploma", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
-      {"name": "Weird Ghost", "reason": "Worth its price"},
-      {"name": "Potato", "reason": "Worth its price"},
-      {"name": "Mastery", "reason": "Melee Damage tag"},
-      {"name": "Exoskeleton", "reason": "Crit Chance tag"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
       {"name": "Charcoal", "reason": "Melee Damage tag"},
-      {"name": "Cyclops Worm", "reason": "Also adds to the fight"},
-      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
-      {"name": "Banner", "reason": "Also adds to the fight"},
-      {"name": "Poisonous Tonic", "reason": "Crit Chance tag"},
-      {"name": "Torture", "reason": "Also adds to the fight"},
-      {"name": "Tentacle", "reason": "Crit Chance tag"},
-      {"name": "Scarf", "reason": "Melee Damage tag"},
-      {"name": "Gnome", "reason": "Melee Damage tag"},
-      {"name": "Insanity", "reason": "Crit Chance tag"},
+      {"name": "Missile", "reason": "Worth its price"},
+      {"name": "Mammoth", "reason": "Melee Damage tag"},
+      {"name": "Glass Cannon", "reason": "Worth its price"},
+      {"name": "Mastery", "reason": "Melee Damage tag"},
+      {"name": "Cyclops Worm", "reason": "Worth its price"},
       {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Potato", "reason": "A gain without a drawback"},
+      {"name": "Torture", "reason": "Also adds to the fight"},
+      {"name": "Exoskeleton", "reason": "Crit Chance tag"},
+      {"name": "Goat Skull", "reason": "Melee Damage tag"},
+      {"name": "Gnome", "reason": "Melee Damage tag"},
       {"name": "Little Muscley Dude", "reason": "Melee Damage tag"},
       {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Fin", "reason": "Also adds to the fight"},
-      {"name": "Lucky Coin", "reason": "Crit Chance tag"},
-      {"name": "Jelly", "reason": "A gain without a drawback"},
-      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
-      {"name": "Wings", "reason": "Also adds to the fight"},
-      {"name": "Energy Bracelet", "reason": "Crit Chance tag"},
-      {"name": "Ritual", "reason": "Also adds to the fight"},
-      {"name": "Panda", "reason": "Also adds to the fight"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Bonk Dog", "reason": "Melee Damage tag"},
       {"name": "Boxing Glove", "reason": "Melee Damage tag"},
+      {"name": "Stone Skin", "reason": "Also adds to the fight"},
+      {"name": "Lucky Coin", "reason": "Crit Chance tag"},
+      {"name": "Fin", "reason": "Also adds to the fight"},
       {"name": "Riposte", "reason": "Melee Damage tag"},
-      {"name": "Pile of Books", "reason": "Crit Chance tag"},
-      {"name": "Warrior Helmet", "reason": "Also adds to the fight"},
-      {"name": "Crystal", "reason": "Also adds to the fight"},
-      {"name": "Improved Tools", "reason": "A gain without a drawback"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Spyglass", "reason": "A gain without a drawback"},
+      {"name": "Tentacle", "reason": "Crit Chance tag"},
+      {"name": "Ritual", "reason": "Also adds to the fight"},
+      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
+      {"name": "Poisonous Tonic", "reason": "Crit Chance tag"},
+      {"name": "Wings", "reason": "Also adds to the fight"},
+      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
+      {"name": "Saltwater", "reason": "Melee Damage tag"},
+      {"name": "Jelly", "reason": "A gain without a drawback"},
       {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Panda", "reason": "Also adds to the fight"},
+      {"name": "Energy Bracelet", "reason": "Crit Chance tag"},
+      {"name": "Jet Pack", "reason": "Also adds to the fight"},
+      {"name": "Pile of Books", "reason": "Crit Chance tag"},
+      {"name": "Spyglass", "reason": "A gain without a drawback"},
+      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
       {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Goat Skull", "reason": "Melee Damage tag"},
+      {"name": "Padding", "reason": "Suits the Max HP of the build. Works on the materials that you keep"},
+      {"name": "Baby Squid", "reason": "Also adds to the fight"},
       {"name": "Sunglasses", "reason": "Crit Chance tag"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Night Goggles", "reason": "Crit Chance tag"},
+      {"name": "Insanity", "reason": "Crit Chance tag"},
       {"name": "Blindfold", "reason": "Crit Chance tag"},
+      {"name": "Bonk Dog", "reason": "Melee Damage tag"},
       {"name": "Bleeding Turret", "reason": "Offsets +200% Enemy health"},
       {"name": "Mosquitor", "reason": "Offsets +200% Enemy health"},
       {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
@@ -73109,7 +73153,6 @@
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Smelly Rafflesia", "reason": "Offsets +200% Enemy health"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Night Goggles", "reason": "Crit Chance tag"},
       {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
       {"name": "Hungry Hungry Dinosaur", "reason": "No drawback, but its benefit is not measured"},
       {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
@@ -75698,7 +75741,7 @@
   },
   {
    "character": "Ogre",
-   "note": "",
+   "note": "Take Max HP: it makes the explosions of the enemies killed by a strong hit stronger.",
    "builds": [
     {
      "name": "Six Fists, then Flaming Brass Knuckles",
@@ -75811,18 +75854,19 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 98,
+       "strength": 95,
        "steps": [
         "Stats: Damage, Speed, Armor, Max HP",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30"
+        "Prepare: two bosses on wave 30",
+        "Note: Take Max HP: it makes the explosions of the enemies killed by a strong hit stronger."
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 95,
+       "strength": 91,
        "steps": [
         "Stats: Damage, Melee Damage",
         "Replace: 2 copies with Flaming Brass Knuckles by wave 40, if the shop offers them",
@@ -75901,7 +75945,7 @@
      "why": [
       "Six tier IV weapons reach about 1,710 damage per second on one enemy and 4,220 on a group of 3.",
       "Weapon reach at wave 40: 150.",
-      "The explosions of weak enemies killed by strong hits are not counted. Max HP makes them stronger."
+      "The figures suppose that one hit must deal twice the health of the enemy, and that the explosion reaches two others."
      ],
      "shop": [
       {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
@@ -76031,15 +76075,15 @@
      ]
     },
     {
-     "name": "Six Spoons",
+     "name": "Six Bricks, then Hammer",
      "mode": "endless",
-     "strength": 89,
+     "strength": 95,
      "requires": [],
-     "summary": "Spoons with Crit Chance and Damage, protected by Max HP and Armor.",
-     "start": "Spoon",
+     "summary": "Bricks with Damage, Attack Speed and Speed, protected by Max HP and Armor.",
+     "start": "Brick",
      "weapons": [
       {
-       "name": "Spoon",
+       "name": "Brick",
        "count": 6
       }
      ],
@@ -76050,51 +76094,69 @@
        "bonus": "+3 Armor +6 Max HP -10% Speed"
       }
      ],
-     "lateWeapons": [],
+     "lateWeapons": [
+      "Hammer"
+     ],
+     "change": [
+      {
+       "wave": 20,
+       "count": 1
+      },
+      {
+       "wave": 30,
+       "count": 1
+      },
+      {
+       "wave": 40,
+       "count": 1
+      }
+     ],
      "upgrades": [
       "Max HP",
-      "Crit Chance",
-      "Armor",
-      "Dodge",
       "Damage",
-      "Range"
+      "Armor",
+      "Attack Speed",
+      "Dodge",
+      "Speed",
+      "Melee Damage"
      ],
      "targets": {
-      "Max HP": "166",
-      "Crit Chance": "80%",
-      "Armor": "23",
+      "Max HP": "142",
+      "Damage": "120%",
+      "Armor": "27",
+      "Attack Speed": "70%",
       "Dodge": "60% (cap)",
-      "Damage": "80%"
+      "Speed": "-14%",
+      "Melee Damage": "14"
      },
      "items": {
       "core": [
-       "Retromation's Hoodie",
-       "Grind's Magical Leaf",
+       "Robot Arm",
+       "Ghost Outfit",
        "Anvil",
        "Vigilante Ring",
-       "Ghost Outfit",
+       "Grind's Magical Leaf",
        "Knot",
-       "Scarf"
+       "Lighthouse"
       ],
       "good": [
-       "Robot Arm",
+       "Diploma",
+       "Bean Teacher",
+       "Exoskeleton",
        "Torture",
-       "Focus",
-       "Giant Belt",
-       "Crystal",
-       "Baby Squid"
+       "Scarf",
+       "Saltwater"
       ],
       "favored": [
-       "Weird Ghost",
        "Black Belt",
+       "Ratzilla",
        "Alien Worm",
-       "Stone Skin"
+       "Defective Steroids"
       ]
      },
      "avoidStats": [
       "Ranged Damage",
-      "Elemental Damage",
-      "Engineering"
+      "Elemental Damage"
      ],
      "avoidItems": [
       "Ricochet",
@@ -76107,13 +76169,14 @@
        "waves": "1 to 20",
        "goal": "Preparation",
        "at": 20,
-       "strength": 74,
+       "strength": 78,
        "steps": [
-        "Start: Spoon",
+        "Start: Brick",
         "Buy: 6 weapons first",
         "Stats: Harvesting early, Max HP, Armor",
         "Merge: copies into higher tiers, with every slot filled",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
+        "Replace: a copy with Hammer by wave 20, if the shop offers it",
         "Stop: Harvesting before wave 20, it then falls by 20% per wave",
         "Buy: the items that grow with each wave, as early as possible"
        ]
@@ -76122,20 +76185,21 @@
        "waves": "21 to 30",
        "goal": "Growth",
        "at": 30,
-       "strength": 89,
+       "strength": 97,
        "steps": [
-        "Stats: Crit Chance, Max HP, Damage",
+        "Stats: Attack Speed, Damage",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30"
+        "Prepare: two bosses on wave 30",
+        "Note: Take Max HP: it makes the explosions of the enemies killed by a strong hit stronger."
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 100,
+       "strength": 97,
        "steps": [
-        "Stats: Damage, Range",
+        "Stats: Damage, Speed, Melee Damage",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
         "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
        ]
@@ -76146,56 +76210,40 @@
        "stat": "Max HP",
        "character": 40,
        "weapons": 6,
-       "upgrades": 120,
-       "total": 166,
+       "upgrades": 96,
+       "total": 142,
        "percent": false
       },
       {
        "stat": "Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 80,
-       "total": 80,
+       "upgrades": 120,
+       "total": 120,
        "percent": true
       },
       {
        "stat": "Melee Damage",
        "character": 10,
        "weapons": 0,
-       "upgrades": 0,
-       "total": 10,
+       "upgrades": 4,
+       "total": 14,
        "percent": false
       },
       {
        "stat": "Attack Speed",
        "character": -50,
        "weapons": 0,
-       "upgrades": 0,
-       "total": -50,
+       "upgrades": 120,
+       "total": 70,
        "percent": true
-      },
-      {
-       "stat": "Crit Chance",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 80,
-       "total": 80,
-       "percent": true
-      },
-      {
-       "stat": "Range",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 30,
-       "total": 30,
-       "percent": false
       },
       {
        "stat": "Armor",
        "character": 0,
        "weapons": 3,
-       "upgrades": 20,
-       "total": 23,
+       "upgrades": 24,
+       "total": 27,
        "percent": false
       },
       {
@@ -76210,117 +76258,106 @@
        "stat": "Speed",
        "character": -10,
        "weapons": -10,
-       "upgrades": 0,
-       "total": -20,
+       "upgrades": 6,
+       "total": -14,
        "percent": true
       }
      ],
      "upgradeCount": 67,
      "why": [
-      "Six tier IV weapons reach about 1,810 damage per second on one enemy and 7,160 on a group of 3.",
-      "Weapon reach at wave 40: 215.",
-      "The explosions of weak enemies killed by strong hits are not counted. Max HP makes them stronger."
+      "Six tier IV weapons reach about 1,950 damage per second on one enemy and 7,200 on a group of 3.",
+      "Weapon reach at wave 40: 150.",
+      "The figures suppose that one hit must deal twice the health of the enemy, and that the explosion reaches two others."
      ],
      "shop": [
-      {"name": "Retromation's Hoodie", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Giant Belt", "reason": "Also adds to the fight"},
+      {"name": "Lighthouse", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Diploma", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
       {"name": "Bean Teacher", "reason": "Worth its price"},
       {"name": "Scar", "reason": "Worth its price"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Weird Ghost", "reason": "Max HP tag"},
       {"name": "Black Belt", "reason": "Melee Damage tag"},
-      {"name": "Alien Worm", "reason": "Max HP tag"},
-      {"name": "Torture", "reason": "Max HP tag"},
-      {"name": "Predator's Claw", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Stone Skin", "reason": "Max HP tag"},
-      {"name": "Insanity", "reason": "Worth its price"},
-      {"name": "Ratzilla", "reason": "Max HP tag"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
       {"name": "Peacock", "reason": "Worth its price"},
       {"name": "Bait", "reason": "Worth its price"},
-      {"name": "Focus", "reason": "Worth its price"},
-      {"name": "Ball and Chain", "reason": "Worth its price"},
-      {"name": "Gummy Berserker", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Broken Mouth", "reason": "Max HP tag"},
-      {"name": "Raptor Eye", "reason": "Worth its price"},
-      {"name": "Glasses", "reason": "Worth its price"},
-      {"name": "Defective Steroids", "reason": "Max HP and Melee Damage tag"},
-      {"name": "Sunglasses", "reason": "Worth its price"},
-      {"name": "Lucky Coin", "reason": "Worth its price"},
-      {"name": "Diploma", "reason": "Worth its price"},
-      {"name": "Alien Eyes", "reason": "Max HP tag"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "Worth its price"},
-      {"name": "Terrified Onion", "reason": "Offsets -10% Speed"},
       {"name": "Exoskeleton", "reason": "Offsets -10% Speed"},
-      {"name": "Glass Cannon", "reason": "Worth its price"},
-      {"name": "Night Goggles", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
-      {"name": "Claw Tree", "reason": "Melee Damage tag"},
-      {"name": "Potato", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Cyclops Worm", "reason": "Also adds to the fight"},
-      {"name": "Poisonous Tonic", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Cake", "reason": "Max HP tag"},
-      {"name": "Fin", "reason": "Offsets -10% Speed"},
-      {"name": "Wings", "reason": "Offsets -10% Speed"},
-      {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Bonk Dog", "reason": "Explosive and Melee Damage tag"},
-      {"name": "Panda", "reason": "Max HP tag"},
-      {"name": "Beanie", "reason": "Offsets -10% Speed"},
-      {"name": "Banner", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
-      {"name": "Tentacle", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Mastery", "reason": "Melee Damage tag"},
-      {"name": "Clockwork Wasp", "reason": "Offsets -10% Speed"},
-      {"name": "Esty's Couch", "reason": "Max HP tag"},
-      {"name": "Medal", "reason": "Offsets -10% Speed"},
-      {"name": "Little Muscley Dude", "reason": "Max HP and Melee Damage tag"},
-      {"name": "Alien Magic", "reason": "Max HP tag"},
-      {"name": "Charcoal", "reason": "Melee Damage tag"},
+      {"name": "Torture", "reason": "Max HP tag"},
+      {"name": "Terrified Onion", "reason": "Offsets -10% Speed"},
+      {"name": "Predator's Claw", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Ratzilla", "reason": "Max HP tag"},
+      {"name": "Ball and Chain", "reason": "Also adds to the fight"},
+      {"name": "Alien Worm", "reason": "Max HP tag"},
+      {"name": "Defective Steroids", "reason": "Max HP and Melee Damage tag"},
       {"name": "Mammoth", "reason": "Melee Damage tag"},
-      {"name": "Warrior Helmet", "reason": "Max HP tag"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Shmoop", "reason": "Max HP tag"},
-      {"name": "Big Arms", "reason": "Melee Damage tag"},
-      {"name": "Spicy Sauce", "reason": "Explosive and Max HP tag"},
-      {"name": "Spyglass", "reason": "A gain without a drawback"},
-      {"name": "Padding", "reason": "Max HP tag. Works on the materials that you keep"},
-      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
-      {"name": "Hedgehog", "reason": "Melee Damage tag"},
-      {"name": "Jet Pack", "reason": "Offsets -10% Speed"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Jelly", "reason": "Max HP tag"},
-      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
-      {"name": "Catling Gun", "reason": "A gain without a drawback"},
-      {"name": "Riposte", "reason": "Melee Damage tag"},
-      {"name": "Boxing Glove", "reason": "Melee Damage tag"},
-      {"name": "Wheat", "reason": "Melee Damage tag"},
-      {"name": "Gnome", "reason": "Melee Damage tag"},
-      {"name": "Baby Squid", "reason": "Also adds to the fight"},
-      {"name": "Crystal", "reason": "Offsets -50% Attack Speed. Grows during the wave"},
-      {"name": "Saltwater", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Improved Tools", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Coffee", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Octopus", "reason": "Max HP tag"},
+      {"name": "Weird Ghost", "reason": "Max HP tag"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "Banner", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Mastery", "reason": "Melee Damage tag"},
+      {"name": "Night Goggles", "reason": "Also adds to the fight"},
+      {"name": "Poisonous Tonic", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Potato", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Glass Cannon", "reason": "Also adds to the fight"},
+      {"name": "Sunglasses", "reason": "Also adds to the fight"},
+      {"name": "Claw Tree", "reason": "Melee Damage tag"},
+      {"name": "Scarf", "reason": "Offsets -10% Speed"},
+      {"name": "Fin", "reason": "Offsets -10% Speed"},
+      {"name": "Cyclops Worm", "reason": "Also adds to the fight"},
+      {"name": "Baby Gecko", "reason": "A gain without a drawback"},
+      {"name": "Wings", "reason": "Offsets -10% Speed"},
+      {"name": "Broken Mouth", "reason": "Max HP tag"},
+      {"name": "Bonk Dog", "reason": "Explosive and Melee Damage tag"},
+      {"name": "Beanie", "reason": "Offsets -10% Speed"},
+      {"name": "Alien Eyes", "reason": "Max HP tag"},
+      {"name": "Pile of Books", "reason": "A gain without a drawback"},
       {"name": "Compass", "reason": "Offsets -10% Speed"},
-      {"name": "Alien Baby", "reason": "Max HP tag"},
+      {"name": "Big Arms", "reason": "Melee Damage tag"},
+      {"name": "Medal", "reason": "Offsets -10% Speed"},
+      {"name": "Wisdom", "reason": "Also adds to the fight"},
+      {"name": "Clockwork Wasp", "reason": "Offsets -10% Speed"},
+      {"name": "Coffee", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Charcoal", "reason": "Melee Damage tag"},
+      {"name": "Jet Pack", "reason": "Offsets -10% Speed"},
+      {"name": "Turret", "reason": "A gain without a drawback"},
+      {"name": "Jelly", "reason": "Max HP tag"},
+      {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Gnome", "reason": "Melee Damage tag"},
+      {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Spyglass", "reason": "A gain without a drawback"},
+      {"name": "Saltwater", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Cake", "reason": "Max HP tag"},
       {"name": "Goat Skull", "reason": "Melee Damage tag"},
+      {"name": "Wheat", "reason": "Melee Damage tag"},
+      {"name": "Panda", "reason": "Max HP tag"},
+      {"name": "Hedgehog", "reason": "Melee Damage tag"},
+      {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
+      {"name": "Octopus", "reason": "Max HP tag"},
+      {"name": "Stone Skin", "reason": "Max HP tag"},
+      {"name": "Little Muscley Dude", "reason": "Max HP and Melee Damage tag"},
+      {"name": "Warrior Helmet", "reason": "Max HP tag"},
+      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Improved Tools", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Alien Magic", "reason": "Max HP tag"},
+      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
+      {"name": "Riposte", "reason": "Melee Damage tag"},
+      {"name": "Spicy Sauce", "reason": "Explosive and Max HP tag"},
+      {"name": "Coil", "reason": "Suits the Damage of the build"},
+      {"name": "Padding", "reason": "Max HP tag. Works on the materials that you keep"},
+      {"name": "Boxing Glove", "reason": "Melee Damage tag"},
+      {"name": "Shmoop", "reason": "Max HP tag"},
+      {"name": "Esty's Couch", "reason": "Max HP tag"},
+      {"name": "Fossil: Left Leg", "reason": "Offsets -10% Speed"},
       {"name": "Landmines", "reason": "Explosive tag"},
-      {"name": "Acid", "reason": "Max HP tag"},
+      {"name": "Gummy Berserker", "reason": "Offsets -50% Attack Speed"},
       {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
       {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Dynamite", "reason": "Explosive tag"},
       {"name": "Extra Stomach", "reason": "Max HP tag. Works at full health"},
-      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
       {"name": "Gentle Alien", "reason": "Max HP tag"},
       {"name": "Handcuffs", "reason": "Melee Damage tag"},
       {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
@@ -76339,8 +76376,9 @@
       {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Fossil: Left Leg", "reason": "Offsets -10% Speed"},
+      {"name": "Crystal", "reason": "Offsets -50% Attack Speed. Grows during the wave"},
       {"name": "Small Magazine", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
       {"name": "Fossil: Right Arm", "reason": "Max HP tag"},
       {"name": "Alien Tongue", "reason": "Makes the materials easier to collect"},
       {"name": "Mosquitor", "reason": "No drawback, but its benefit is not measured"},
@@ -76354,9 +76392,9 @@
     {
      "name": "Rocks and Hatchets",
      "mode": "endless",
-     "strength": 89,
+     "strength": 95,
      "requires": [],
-     "summary": "Rocks and Hatchets with Damage, Attack Speed and Melee Damage, protected by Max HP and Armor.",
+     "summary": "Rocks and Hatchets with Damage, Attack Speed and Melee Damage, protected by Max HP and Dodge.",
      "start": "Rock",
      "weapons": [
       {
@@ -76384,44 +76422,46 @@
       "War Hammer"
      ],
      "upgrades": [
-      "Max HP",
       "Damage",
       "Attack Speed",
-      "Armor",
+      "Max HP",
       "Dodge",
-      "Melee Damage"
+      "Armor",
+      "Melee Damage",
+      "Crit Chance"
      ],
      "targets": {
-      "Max HP": "150",
-      "Damage": "104%",
+      "Damage": "112%",
       "Attack Speed": "80%",
-      "Armor": "32",
+      "Max HP": "132",
       "Dodge": "60% (cap)",
-      "Melee Damage": "34"
+      "Armor": "28",
+      "Melee Damage": "42",
+      "Crit Chance": "10%"
      },
      "items": {
       "core": [
        "Robot Arm",
        "Ghost Outfit",
-       "Vigilante Ring",
        "Anvil",
+       "Vigilante Ring",
        "Grind's Magical Leaf",
        "Knot",
        "Scarf"
       ],
       "good": [
        "Mammoth",
-       "Bean Teacher",
        "Torture",
-       "Diploma",
+       "Bean Teacher",
+       "Potato",
        "Saltwater",
        "Crystal"
       ],
       "favored": [
        "Black Belt",
        "Claw Tree",
-       "Mastery",
-       "Bonk Dog"
+       "Bonk Dog",
+       "Charcoal"
       ]
      },
      "avoidStats": [
@@ -76440,11 +76480,11 @@
        "waves": "1 to 20",
        "goal": "Preparation",
        "at": 20,
-       "strength": 68,
+       "strength": 73,
        "steps": [
         "Start: Rock",
         "Buy: 6 weapons first",
-        "Stats: Harvesting early, Max HP, Armor",
+        "Stats: Harvesting early, Max HP, Dodge",
         "Merge: copies into higher tiers, with every slot filled",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
         "Replace: copies with War Hammers",
@@ -76460,16 +76500,17 @@
        "steps": [
         "Stats: Attack Speed, Damage, Melee Damage",
         "Buy: key items first, prices rise faster than materials",
-        "Prepare: two bosses on wave 30"
+        "Prepare: two bosses on wave 30",
+        "Note: Take Max HP: it makes the explosions of the enemies killed by a strong hit stronger."
        ]
       },
       {
        "waves": "31 to 40",
        "goal": "Survival",
        "at": 40,
-       "strength": 98,
+       "strength": 100,
        "steps": [
-        "Stats: Damage, Melee Damage, Attack Speed",
+        "Stats: Damage, Crit Chance, Melee Damage, Attack Speed",
         "Avoid: contact, the pause between two hits gets shorter from wave 30",
         "Prepare: faster growth of the enemies from wave 36, two bosses on wave 40"
        ]
@@ -76480,24 +76521,24 @@
        "stat": "Max HP",
        "character": 40,
        "weapons": 26,
-       "upgrades": 84,
-       "total": 150,
+       "upgrades": 66,
+       "total": 132,
        "percent": false
       },
       {
        "stat": "Damage",
        "character": 0,
        "weapons": 0,
-       "upgrades": 104,
-       "total": 104,
+       "upgrades": 112,
+       "total": 112,
        "percent": true
       },
       {
        "stat": "Melee Damage",
        "character": 10,
        "weapons": 0,
-       "upgrades": 24,
-       "total": 34,
+       "upgrades": 32,
+       "total": 42,
        "percent": false
       },
       {
@@ -76509,11 +76550,19 @@
        "percent": true
       },
       {
+       "stat": "Crit Chance",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 10,
+       "total": 10,
+       "percent": true
+      },
+      {
        "stat": "Armor",
        "character": 0,
        "weapons": 10,
-       "upgrades": 22,
-       "total": 32,
+       "upgrades": 18,
+       "total": 28,
        "percent": false
       },
       {
@@ -76535,95 +76584,93 @@
      ],
      "upgradeCount": 67,
      "why": [
-      "Six tier IV weapons reach about 1,950 damage per second on one enemy and 5,800 on a group of 3.",
+      "Six tier IV weapons reach about 2,320 damage per second on one enemy and 6,930 on a group of 3.",
       "Weapon reach at wave 40: 125.",
-      "The explosions of weak enemies killed by strong hits are not counted. Max HP makes them stronger."
+      "The figures suppose that one hit must deal twice the health of the enemy, and that the explosion reaches two others."
      ],
      "shop": [
       {"name": "Robot Arm", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Ghost Outfit", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Anvil", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Vigilante Ring", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Grind's Magical Leaf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Knot", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Scarf", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Mammoth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tardigrade", "reason": "Blocks one hit per wave"},
-      {"name": "Bean Teacher", "reason": "Worth its price"},
-      {"name": "Black Belt", "reason": "Melee Damage tag"},
       {"name": "Bait", "reason": "Worth its price"},
+      {"name": "Black Belt", "reason": "Melee Damage tag"},
+      {"name": "Injection", "reason": "Worth its price"},
+      {"name": "Bean Teacher", "reason": "Worth its price"},
       {"name": "Claw Tree", "reason": "Melee Damage tag"},
       {"name": "Predator's Claw", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Insanity", "reason": "Worth its price"},
-      {"name": "Injection", "reason": "Worth its price"},
-      {"name": "Mastery", "reason": "Melee Damage tag"},
-      {"name": "Peacock", "reason": "Worth its price"},
-      {"name": "Terrified Onion", "reason": "Offsets -10% Speed"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Diploma", "reason": "Worth its price"},
-      {"name": "Sunglasses", "reason": "Worth its price"},
-      {"name": "Bonk Dog", "reason": "Explosive and Melee Damage tag"},
       {"name": "Torture", "reason": "Max HP tag"},
-      {"name": "Ratzilla", "reason": "Max HP tag"},
-      {"name": "Glass Cannon", "reason": "Worth its price"},
-      {"name": "Exoskeleton", "reason": "Offsets -10% Speed"},
+      {"name": "Terrified Onion", "reason": "Offsets -10% Speed"},
+      {"name": "Bonk Dog", "reason": "Explosive and Melee Damage tag"},
+      {"name": "Insanity", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Peacock", "reason": "Worth its price"},
       {"name": "Coffee", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Night Goggles", "reason": "Worth its price"},
       {"name": "Charcoal", "reason": "Melee Damage tag"},
+      {"name": "Glass Cannon", "reason": "Worth its price"},
+      {"name": "Diploma", "reason": "Worth its price"},
+      {"name": "Exoskeleton", "reason": "Offsets -10% Speed"},
       {"name": "Potato", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Poisonous Tonic", "reason": "Offsets -50% Attack Speed"},
       {"name": "Alien Worm", "reason": "Max HP tag"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Banner", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Sunglasses", "reason": "Worth its price"},
+      {"name": "Mastery", "reason": "Melee Damage tag"},
       {"name": "Weird Ghost", "reason": "Max HP tag"},
-      {"name": "Focus", "reason": "Also adds to the fight"},
-      {"name": "Wisdom", "reason": "Also adds to the fight"},
-      {"name": "Fin", "reason": "Offsets -10% Speed"},
-      {"name": "Alien Eyes", "reason": "Max HP tag"},
-      {"name": "Broken Mouth", "reason": "Max HP tag"},
-      {"name": "Wings", "reason": "Offsets -10% Speed"},
-      {"name": "Hedgehog", "reason": "Melee Damage tag"},
-      {"name": "Clockwork Wasp", "reason": "Offsets -10% Speed"},
-      {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Poisonous Tonic", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Banner", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Night Goggles", "reason": "Also adds to the fight"},
+      {"name": "Ratzilla", "reason": "Max HP tag"},
       {"name": "Goat Skull", "reason": "Melee Damage tag"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Stone Skin", "reason": "Max HP tag"},
+      {"name": "Focus", "reason": "Also adds to the fight"},
+      {"name": "Fin", "reason": "Offsets -10% Speed"},
+      {"name": "Broken Mouth", "reason": "Max HP tag"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "Hedgehog", "reason": "Melee Damage tag"},
       {"name": "Boxing Glove", "reason": "Melee Damage tag"},
+      {"name": "Wisdom", "reason": "Also adds to the fight"},
+      {"name": "Wings", "reason": "Offsets -10% Speed"},
       {"name": "Saltwater", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Jet Pack", "reason": "Offsets -10% Speed"},
-      {"name": "Medal", "reason": "Offsets -10% Speed"},
       {"name": "Ritual", "reason": "Also adds to the fight"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Big Arms", "reason": "Melee Damage tag"},
+      {"name": "Clockwork Wasp", "reason": "Offsets -10% Speed"},
+      {"name": "Alien Eyes", "reason": "Max HP tag"},
+      {"name": "Medal", "reason": "Offsets -10% Speed"},
+      {"name": "Stone Skin", "reason": "Max HP tag"},
       {"name": "Riposte", "reason": "Melee Damage tag"},
+      {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Pile of Books", "reason": "A gain without a drawback"},
       {"name": "Wheat", "reason": "Melee Damage tag"},
       {"name": "Jelly", "reason": "Max HP tag"},
+      {"name": "Big Arms", "reason": "Melee Damage tag"},
+      {"name": "Jet Pack", "reason": "Offsets -10% Speed"},
       {"name": "Improved Tools", "reason": "Offsets -50% Attack Speed"},
-      {"name": "Panda", "reason": "Max HP tag"},
       {"name": "Cake", "reason": "Max HP tag"},
-      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Panda", "reason": "Max HP tag"},
+      {"name": "Turret", "reason": "A gain without a drawback"},
       {"name": "Coil", "reason": "A gain without a drawback"},
       {"name": "Sifd's Relic", "reason": "A gain without a drawback"},
       {"name": "Crystal", "reason": "Offsets -50% Attack Speed. Grows during the wave"},
       {"name": "Alien Magic", "reason": "Max HP tag"},
-      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
-      {"name": "Spicy Sauce", "reason": "Explosive and Max HP tag"},
       {"name": "Warrior Helmet", "reason": "Max HP tag"},
-      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
-      {"name": "Laser Turret", "reason": "A gain without a drawback"},
+      {"name": "Spicy Sauce", "reason": "Explosive and Max HP tag"},
+      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
       {"name": "Padding", "reason": "Max HP tag. Works on the materials that you keep"},
       {"name": "Esty's Couch", "reason": "Max HP tag"},
-      {"name": "Octopus", "reason": "Max HP tag"},
-      {"name": "Compass", "reason": "Offsets -10% Speed"},
       {"name": "Shmoop", "reason": "Max HP tag"},
-      {"name": "Small Magazine", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Compass", "reason": "Offsets -10% Speed"},
       {"name": "Landmines", "reason": "Explosive tag"},
+      {"name": "Octopus", "reason": "Max HP tag"},
       {"name": "Adrenaline", "reason": "Suits the Dodge of the build"},
       {"name": "Beanie", "reason": "Offsets -10% Speed"},
       {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Dynamite", "reason": "Explosive tag"},
       {"name": "Extra Stomach", "reason": "Max HP tag. Works at full health"},
+      {"name": "Frozen Heart", "reason": "Suits the Crit Chance of the build"},
       {"name": "Gentle Alien", "reason": "Max HP tag"},
       {"name": "Gnome", "reason": "Melee Damage tag"},
       {"name": "Handcuffs", "reason": "Melee Damage tag"},
@@ -76644,9 +76691,10 @@
       {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Small Magazine", "reason": "Offsets -50% Attack Speed"},
       {"name": "Fossil: Left Leg", "reason": "Offsets -10% Speed"},
-      {"name": "Ashes", "reason": "Offsets -50% Attack Speed"},
       {"name": "Gummy Berserker", "reason": "Offsets -50% Attack Speed"},
+      {"name": "Explosive Shells", "reason": "Explosive tag"},
       {"name": "Defective Steroids", "reason": "Max HP and Melee Damage tag"},
       {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Fossil: Right Arm", "reason": "Max HP tag"},

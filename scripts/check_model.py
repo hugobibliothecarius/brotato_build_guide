@@ -114,6 +114,38 @@ def check_lost_damage():
     return problems
 
 
+def check_special_effects():
+    """The mark of Diver, the explosions of Ogre and the free slot of Captain, against a slower calculation of the same rule."""
+    problems, waves = [], ((1, 1), (12, 1))
+    kinds = enemies.alive(waves)
+    if abs(sum(share for _, share in kinds) - 1) > 1e-9:
+        problems.append("The shares of the enemies do not add up to 1")
+    for dps, strong, pause in ((50, 200, 0.8), (10, 40, 2), (10, 40, 6)):
+        time, step = 0, 0.002
+        for health, share in kinds:
+            left, clock = health, 0
+            while left > 0:  # marked for 3 seconds from each hit of the Harpoon Gun
+                since = clock - pause / 2
+                left -= step * (strong if since >= 0 and since % pause < 3 else dps)
+                clock += step
+            time += share * clock / health
+        found = enemies.marked_gain(dps, strong, pause, 3, waves)
+        if pause <= 3 and abs(found * time * dps - 1) > 0.02:
+            problems.append(f"Mark every {pause} s: {found:.2f} times the damage instead of {1 / (time * dps):.2f}")
+        if not 1 <= found <= strong / dps:
+            problems.append(f"Mark every {pause} s: {found:.2f} times the damage is out of bounds")
+    weakest, strongest = min(kinds)[0], max(kinds)[0]
+    for hit, expected in ((weakest, 0), (strongest * 2.1, 1)):
+        found = enemies.share_doubled(round(50 * math.log(hit)), 0, 1, waves)
+        if abs(found - expected) > 1e-9:
+            problems.append(f"Hits of {hit:.0f}: {found:.2f} of them deal twice the health instead of {expected}")
+    model.use("endless")
+    captain = model.CHARACTERS["Captain"]
+    if [model.free_slots(captain, wave) for wave in (1, 20, 21, 40)] != [1, 1, 0, 0]:
+        problems.append("Captain does not keep one slot free until wave 20")
+    return problems
+
+
 def check_tardigrade():
     """Tardigrade is never bought by a build that loses health every second, and only the common note names it in Endless."""
     harmful = [e["name"] for e in model.DATA["items"] + model.DATA["weapons"] + model.DATA["characters"]
@@ -172,7 +204,7 @@ def check_dodge(mode):
 
 if __name__ == "__main__":
     armor, (targets, alone), endless = check_armor(), check_targets(), check_endless()
-    foes, tardigrade, structures = check_enemies() + check_lost_damage(), check_tardigrade(), check_structures()
+    foes, tardigrade, structures = check_enemies() + check_lost_damage() + check_special_effects(), check_tardigrade(), check_structures()
     dodge = [problem for mode in model.MODES.values() for problem in check_dodge(mode)]
     print(f"Weapons that hit one enemy at a time: {', '.join(alone)}")
     for title, found in (("Negative armor", armor), ("Enemies hit", targets), ("Dodge cap", dodge), ("Endless factor", endless), ("Enemies, lost damage and Giant Belt", foes), ("Tardigrade and self-damage", tardigrade), ("Structures and item rules", structures)):

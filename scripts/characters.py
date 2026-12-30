@@ -23,6 +23,9 @@ The effects come from data/game.json. Keys of a profile:
   pets             True when the pets of the shop deal the damage
   crowd            share of the score given to groups of enemies, 0.5 by default
   enemy_health     more health of the enemies in percent: at the start, then gained with each wave
+  free_slot_xp     experience gained with each free weapon slot, in percent
+  mark             more damage in percent, and seconds, for an enemy hit by a weapon that follows Ranged Damage
+  burst            explosion of an enemy that takes twice its health in one hit
   health           "one hit", "no healing", "materials", "peaceful", or health lost per second as a number
   still            True when the character cannot attack while moving
   useless          stats that do not help this character, although the shop offers them
@@ -170,9 +173,8 @@ CHARACTERS = {
                 "builder_turret": True,
                 "tip": "Leave some materials on the ground: they make the turret faster and give it more range.",
                 "limit": "The figures suppose 35 materials left on the ground per wave, and a turret that adds 80% of Engineering to the damage of your weapon."},
-    "Captain": {"enemy_health": (0, 2), "xp": 1 / 3, "level_gain": 2,
-                "tip": "Fill the last weapon slots late: each free slot gives 60% XP Gain.",
-                "limit": "The experience from free weapon slots is not counted."},
+    "Captain": {"enemy_health": (0, 2), "xp": 1 / 3, "level_gain": 2, "weapons": (5, 5, 5, 6, 6), "free_slot_xp": 60,
+                "limit": "The figures suppose five weapons until wave 20. The materials saved on the sixth weapon are not counted."},
     "Creature": {"xp_wave": -5, "level": {"Curse": 1}, "wave": {"Range": -10}, "curse_scaling": 0.35,
                  "tip": "Take Range upgrades before the weapon falls short: Range drops by 10 after each wave."},
     "Chef": {"enemy_health": (100, 0), "stats": {"Luck": 35}, "gains": {"Elemental Damage": -75}, "items": ["Scared Sausage"], "burning_bonus": 3,
@@ -187,16 +189,18 @@ CHARACTERS = {
     "Gangster": {"price": 1.2, "tip": "Steal one expensive item per shop, but not right before an elite wave: an elite can appear."},
     "Diver": {"enemy_health": (200, 0), "stats": {"Ranged Damage": -100}, "gains": {"Crit Chance": 25}, "class_bonus": {"Precise": {"Crit Damage": 200}},
               "per": [("HP Regeneration", 1, "Melee Damage", 2)], "companion": "Harpoon Gun",
-              "tip": "Keep the free Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds.",
-              "limit": "The figures leave out the 300% more damage that the Harpoon Gun allows."},
+              "mark": (300, 3),
+              "tip": "Keep a Harpoon Gun: an enemy hit by Ranged Damage takes 300% more damage for 3 seconds.",
+              "limit": "The figures suppose that a Harpoon Gun first hits each enemy after half of its pause, then as soon as it can."},
     "Hiker": {"gains": {"Speed": 10}, "wave": {"Max HP": 1},
               "tip": "Keep walking: steps give materials and Max HP.",
               "limit": "The figures suppose 80 steps per wave."},
     "Buccaneer": {"stats": {"Attack Speed": -100}, "extra_attacks": 1,
                   "tip": "Pick up materials during the fight: each one makes all weapons ready to attack.",
                   "limit": "The figures suppose one material picked up per second."},
-    "Ogre": {"stats": {"Melee Damage": 10, "Attack Speed": -50, "Speed": -10}, "kind": "melee",
-             "limit": "The explosions of weak enemies killed by strong hits are not counted. Max HP makes them stronger."},
+    "Ogre": {"stats": {"Melee Damage": 10, "Attack Speed": -50, "Speed": -10}, "kind": "melee", "burst": {"damage": 10, "scaling": {"Max HP": 0.5, "Attack Speed": -0.5}},
+             "tip": "Take Max HP: it makes the explosions of the enemies killed by a strong hit stronger.",
+             "limit": "The figures suppose that one hit must deal twice the health of the enemy, and that the explosion reaches two others."},
     "Romantic": {"wave": {"Curse": 1}, "class_bonus": {"melee": {"Range": 50}},
                  "per": [("Damage", -3, "Curse", 5), ("Armor", -1, "Curse", 5)],
                  "tip": "Take some Max HP: it raises the chance to charm weak enemies.",

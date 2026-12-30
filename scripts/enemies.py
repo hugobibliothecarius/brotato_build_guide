@@ -105,11 +105,41 @@ def share_used(step, chance, factor):
 
 
 @lru_cache(maxsize=None)
-def share_kept(step, chance, factor, waves):
-    """The same share for all the enemies of some waves. Each enemy counts by its health. waves: pairs of a wave and a factor on health."""
-    lost = 0
+def alive(waves):
+    """Health of each enemy of some waves, and its share of all the health. waves: pairs of a wave and a factor on health."""
+    found = []
     for wave, stronger in waves:
-        alive = [((HEALTH[name][0] + HEALTH[name][1] * (wave - 1)) * stronger, count) for name, count in numbers(wave).items()]
-        total = sum(health * count for health, count in alive)
-        lost += sum(health * count / total / share_used(round(step - 50 * math.log(health)), chance, factor) for health, count in alive)
-    return len(waves) / lost
+        kinds = [((HEALTH[name][0] + HEALTH[name][1] * (wave - 1)) * stronger, count) for name, count in numbers(wave).items()]
+        total = sum(health * count for health, count in kinds) * len(waves)
+        found += [(health, health * count / total) for health, count in kinds]
+    return found
+
+
+@lru_cache(maxsize=None)
+def share_kept(step, chance, factor, waves):
+    """The same share for all the enemies of some waves. Each enemy counts by its health. step: 50 × log(hit)."""
+    return 1 / sum(share / share_used(round(step - 50 * math.log(health)), chance, factor) for health, share in alive(waves))
+
+
+@lru_cache(maxsize=None)
+def share_doubled(step, chance, factor, waves):
+    """Share of the hits that deal at least twice the health of the enemy."""
+    hit, total, doubled = math.exp(step / 50), 0, 0
+    for health, share in alive(waves):
+        hits = share / share_used(round(step - 50 * math.log(health)), chance, factor)   # hits spent on this kind of enemy
+        total += hits
+        doubled += hits * ((1 - chance) * (hit >= 2 * health) + chance * (hit * factor >= 2 * health))
+    return doubled / total
+
+
+def marked_gain(dps, strong, pause, seconds, waves):
+    """How much faster enemies die when a hit makes them take more damage for some seconds.
+
+    dps, strong: damage per second before and after the mark. pause: seconds between two marks. The first comes after half of it.
+    """
+    strong = dps + (strong - dps) * min(1, seconds / pause)
+    time = 0
+    for health, share in alive(waves):
+        first = min(pause / 2, health / dps)
+        time += share * (first + (health - dps * first) / strong) / health
+    return 1 / (time * dps)

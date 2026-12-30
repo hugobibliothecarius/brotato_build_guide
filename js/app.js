@@ -313,6 +313,8 @@ function phaseBadge(phase) {
 const buildHint = build => icons && build.weapons.length ? build.weapons.slice(0, 3).map(w => w.name).concat(build.change ? build.lateWeapons : []).map(name => icon("weapons", name, "small")).join("") :
   build.weapons.length ? "" : escapeHtml(build.name.split(" and ").pop());
 /* The late weapon that replaces copies during the run, with the copies expected at each wave. */
+const holdNote = build => !build.hold ? "" : '<p class="muted">Hold ' + build.hold.count + " weapons until wave " + build.hold.wave +
+  ": each free slot gives " + build.hold.xp + "% XP Gain.</p>";
 const changeNote = build => !build.change ? "" : '<p class="muted">Then replace copies with ' + term(build.lateWeapons[0], build.lateWeapons[0]) +
   " when the shop offers it: " + build.change.filter((c, i, all) => !i || c.count > all[i - 1].count).map(c => c.count + " by wave " + c.wave).join(", ") + ".</p>";
 const percent = (value, isPercent) => value + (isPercent ? "%" : "");
@@ -336,7 +338,7 @@ function renderBuild(entry) {
   const single = build.weapons.length === 1 && build.weapons[0].name === build.start && !build.lateWeapons.length;
   $("weapon-notes").innerHTML = (build.classes.length ? '<p class="muted">' + build.classes.map(c => c.count + " " + escapeHtml(c.name) + ": " + escapeHtml(c.bonus)).join(" · ") + "</p>" : "") +
     (build.start && !single ? '<p class="muted">Start with ' + term(build.start, build.start) + "." +
-      (build.lateWeapons.length && !build.change ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "") + changeNote(build);
+      (build.lateWeapons.length && !build.change ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "") + holdNote(build) + changeNote(build);
   $("stats").innerHTML = build.upgrades.map(stat => statRow(stat, build.targets[stat])).join("");
   const last = build.phases[build.phases.length - 1].at;
   HELP.stats = "In order of priority, with the value to reach by wave " + last + ", then what an upgrade gives at tiers I to IV." +

@@ -60,6 +60,8 @@ def check(data, builds):
                 needed = weapons[weapon]["set"]
                 if needed not in ("base", characters[name]["set"], *build["requires"]):
                     problems.append(f"{where}: {weapon} needs {needed}")
+            if ("hold" in build) != ("free_slot_xp" in CHARACTERS[name]) or build.get("hold", {"count": 0})["count"] > slots:
+                problems.append(f"{where}: the number of weapons to hold is wrong")
             counts = [c["count"] for c in build.get("change", [])]
             if counts and (counts != sorted(counts) or not 1 <= counts[-1] <= slots or len(build["lateWeapons"]) != 1):
                 problems.append(f"{where}: the copies of the late weapon are wrong")
