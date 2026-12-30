@@ -26,6 +26,7 @@ ITEM_BUDGET = 0.5                  # share of the materials spent on items. The 
 ITEM_SLOT_CHANCE = 0.65            # chance that a slot of the shop holds an item, and not a weapon
 MOST_COPIES = {1: 3, 2: 2, 3: 1, 4: 1}    # copies bought of an item, by tier
 REROLLS = 2                        # in each shop
+WEAPON_RUNS = 200                  # simulated runs that count the copies of a late weapon
 RUNS = 100                         # simulated runs for one build
 KEY_ITEMS = 8
 TIER_WAVES = {1: 5, 2: 10, 3: 14, 4: 17}   # shop where every item of a tier is compared, for the lists by tier

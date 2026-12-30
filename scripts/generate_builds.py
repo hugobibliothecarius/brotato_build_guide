@@ -541,10 +541,43 @@ def in_reach(loadout, raw, profile):
 
 # ---------------------------------------------------------------- builds
 
+class Change(list):
+    """Copies of a starting weapon, [(weapon, copies)], that a late weapon replaces: held gives its copies at each wave."""
+
+    def __init__(self, copies, late, held):
+        super().__init__(copies)
+        self.late, self.held = late, held
+
+
+def late_of(build):
+    """The late weapon that replaces copies during the run, as a list of one weapon, or an empty list."""
+    copies = build["copies"]
+    return [copies.late] if isinstance(copies, Change) else []
+
+
+def change_weapon(first, late, slots, character):
+    """A build that starts with a weapon and replaces it by a late one, as fast as the odds of the shop allow, or None."""
+    import weapon_shop  # here, because weapon_shop also reads this file
+    profile, entry = CHARACTERS[character], ENTRIES[character]
+    low, high = profile.get("tiers", (1, 4))
+    luck = profile.get("stats", {}).get("Luck", 0) * gain(profile, "Luck")
+    counts = weapon_shop.gathered(first["name"], late["name"], slots, luck, profile.get("price", 1),
+                                  tuple(sorted({"base", entry["set"], first["set"], late["set"]})), profile.get("kind"), low, high)
+    held = {}
+    for wave, (alone, _, new) in counts.items():
+        # The method supposes more copies than these runs gather. Both runs get the same luck, so the share counts.
+        if any(p["wave"] == wave for p in mode.points) and (n := min(slots, round(slots * new / alone))):
+            held[wave] = n
+    return Change([(first, slots)], late, held) if held else None
+
+
 def loadout_at(copies, profile, point):
     """The weapons held at a checkpoint, with the tier that the character allows."""
     low, high = profile.get("tiers", (1, 4))
     tier = min(high, max(low, point["tier"]))
+    if isinstance(copies, Change) and (n := copies.held.get(point["wave"])):
+        (first, held), = copies
+        copies = [(w, c) for w, c in ((first, held - n), (copies.late, n)) if c]
     slots, total = profile.get("weapons", 6), sum(n for _, n in copies)
     if isinstance(slots, tuple):
         slots = slots[mode.points.index(point)]
@@ -630,7 +663,15 @@ def same_weapons(character):
     out = list(alone.values())
     if slots == 1:
         return out
-    low = profile.get("tiers", (1, 4))[0]
+    low, high = profile.get("tiers", (1, 4))
+    for weapon in starts:
+        for other in DATA["weapons"]:
+            # The late weapon can come from any expansion: the choice is made again for a reader who leaves one out.
+            if low < min(int(t) for t in other["tiers"]) <= high and allowed(weapon, {**other, "set": "base"}, entry["set"]):
+                if plan := change_weapon(weapon, other, slots, character):
+                    build = evaluate(plan, character)
+                    if build["score"] > alone[weapon["name"]]["score"] + MIX_GAIN:
+                        out.append(build)
     # With fewer than three starting weapons outside the other expansions, every mix is a candidate.
     least = MIX_GAIN if sum(w["set"] in ("base", entry["set"]) for w in starts) >= 3 else -math.inf
     for weapon in sorted(starts, key=lambda w: -alone[w["name"]]["score"])[:MIX_STARTS]:
@@ -717,7 +758,7 @@ def choose(builds, mate=None, count=3):
     The weapon that the character receives at the start (mate) does not count.
     """
     ranked = sorted(builds, key=lambda b: -b["score"])
-    names = lambda build: {w["name"] for w, _ in build["copies"]} - {mate}
+    names = lambda build: {w["name"] for w in [*(w for w, _ in build["copies"]), *late_of(build)]} - {mate}
     chosen, used = [], set()
     for build in ranked:
         if len(chosen) < count and not names(build) & used:
@@ -1029,7 +1070,7 @@ def simulated_items(build, character):
     """Lists of items of a Danger 5 build, from simulated runs: (lists, items to avoid)."""
     import simulate  # here, because simulate also reads this file
     profile, special = CHARACTERS[character], list(build["runs"][-1]["special"])
-    key = character, tuple((w["name"], n) for w, n in build["copies"])
+    key = character, tuple((w["name"], n) for w, n in build["copies"]), tuple(w["name"] for w in late_of(build))
     if key not in judged:
         judged[key] = simulate.judge(build["copies"], character)
     found = judged[key]
@@ -1143,11 +1184,16 @@ def build_name(build, profile):
     held = sum(n for _, n in build["copies"])
     if len(names) == 2:
         return join([plural(n) if count > 1 else n for n, (_, count) in zip(names, build["copies"])])
+    if late := late_of(build):
+        most = max(build["copies"].held.values())
+        return f"{COUNTS[held]} {plural(names[0])}, then {plural(late[0]['name']) if most > 1 else late[0]['name']}"
     return names[0] if held == 1 else f"{COUNTS[held]} {plural(names[0])}"
 
 
 def late_weapon(build, character):
     """A weapon found late that beats the ones held, with the upgrades already bought."""
+    if late := late_of(build):
+        return [late[0]["name"]]
     profile, entry, late = CHARACTERS[character], ENTRIES[character], build["runs"][-1]
     if profile.get("loadout") or profile.get("companion") or not build["copies"] or isinstance(profile.get("weapons"), tuple):
         return []
@@ -1204,16 +1250,24 @@ def steps(build, character, later, phase):
                       else ("Merge", "copies into higher tiers, with every slot filled"))
     middle.append(("Prepare", "elites or hordes in 3 waves between 11 and 18"))
     replace = [("Replace", f"{'the weapon' if slots == 1 else 'copies'} with {later[0] if slots == 1 else plural(later[0])}")] if later else []
+    changes = [[], [], []]   # copies of the late weapon of the build, at each phase
+    if late := late_of(build):
+        replace, before = [], 0
+        for i, point in enumerate(mode.points[-mode.measured:]):
+            if (n := weapons.held.get(point["wave"], 0)) > before:
+                what = "a copy" if n == 1 else f"{n} copies"
+                changes[i] = [("Replace", f"{what} with {late[0]['name'] if n == 1 else plural(late[0]['name'])} by wave {point['wave']}, if the shop offers {'it' if n == 1 else 'them'}")]
+                before = n
     tip = [("Note", profile["tip"])] if "tip" in profile else []
     if mode.endless:
-        first += middle + replace + [("Stop", "Harvesting before wave 20, it then falls by 20% per wave")] * harvest
+        first += middle + replace + changes[0] + [("Stop", "Harvesting before wave 20, it then falls by 20% per wave")] * harvest
         first.append(("Buy", "the items that grow with each wave, as early as possible"))
-        second = add_stats[1] + [("Buy", "key items first, prices rise faster than materials"), ("Prepare", "two bosses on wave 30")] + tip
-        third = add_stats[2] + [("Avoid", "contact, the pause between two hits gets shorter from wave 30"),
+        second = add_stats[1] + changes[1] + [("Buy", "key items first, prices rise faster than materials"), ("Prepare", "two bosses on wave 30")] + tip
+        third = add_stats[2] + changes[2] + [("Avoid", "contact, the pause between two hits gets shorter from wave 30"),
                                 ("Prepare", "faster growth of the enemies from wave 36, two bosses on wave 40")]
         return first, second, third
-    third = add_stats[2] + replace + [("Stop", "Harvesting")] * harvest + [("Prepare", "two bosses on wave 20")]
-    return first, add_stats[1] + middle + tip, third
+    third = add_stats[2] + replace + changes[2] + [("Stop", "Harvesting")] * harvest + [("Prepare", "two bosses on wave 20")]
+    return first + changes[0], add_stats[1] + middle + changes[1] + tip, third
 
 
 def worth_showing(builds):
@@ -1339,12 +1393,13 @@ def describe(build, character, builds):
     counts = class_counts(weapons and [({"classes": w["classes"]}, n) for w, n in weapons], profile)
     start = entry["startingWeapons"][0] if profile.get("loadout") == "shop" else weapons[0][0]["name"] if weapons else ""
     page = {"name": build_name(build, profile), "mode": mode.name, "strength": strength(build, builds[0]),
-            "requires": sorted({w["set"] for w, _ in weapons} - {"base", entry["set"]}),
+            "requires": sorted({w["set"] for w in [*(w for w, _ in weapons), *late_of(build)]} - {"base", entry["set"]}),
             "summary": f"{what}{(' with ' if names else ': ') + means if means else ''}{', protected by ' + join(defense[:2]) if defense else ''}.",
             "start": start,
             "weapons": [{"name": w["name"], "count": n} for w, n in weapons],
             "classes": [{"name": c, "count": n, "bonus": CLASSES[c][str(n)]} for c, n in counts.items() if c in CLASSES],
-            "lateWeapons": later, "upgrades": order, "targets": targets, "items": items,
+            "lateWeapons": later, **({"change": [{"wave": wave, "count": n} for wave, n in weapons.held.items()]} if late_of(build) else {}),
+            "upgrades": order, "targets": targets, "items": items,
             "avoidStats": unused, "avoidItems": avoid, **({"tardigrade": advice} if (advice := tardigrade_advice(build, character)) else {}),
             "phases": [{"waves": waves, "goal": goal, "at": point["wave"], "strength": percent, "steps": [f"{action}: {what}" for action, what in todo]}
                        for point, percent, (waves, goal, todo) in zip(mode.points[-mode.measured:], phase_strength(build, builds), (
@@ -1379,11 +1434,11 @@ def compute(task):
         builds = halves(character) if profile.get("loadout") == "halves" else same_weapons(character)
         # The choice is made again for a reader who leaves an expansion out.
         chosen = choose(builds, profile.get("companion"))
-        own = choose([b for b in builds if {w["set"] for w, _ in b["copies"]} <= {"base", own_set}], profile.get("companion"))
+        own = choose([b for b in builds if {w["set"] for w in [*(w for w, _ in b["copies"]), *late_of(b)]} <= {"base", own_set}], profile.get("companion"))
     chosen, own = worth_showing(chosen), worth_showing(own)
     note = " ".join(profile[part] for part in ("rule", "tip") if part in profile)
     result = {"character": character, "note": note, "builds": [describe(b, character, chosen) for b in chosen]}
-    if [b["copies"] for b in own] != [b["copies"] for b in chosen]:
+    if [(b["copies"], late_of(b)) for b in own] != [(b["copies"], late_of(b)) for b in chosen]:
         result["withoutExpansions"] = [describe(b, character, own) for b in own]
     return result
 

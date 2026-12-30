@@ -310,8 +310,11 @@ function phaseBadge(phase) {
   return '<li class="state-' + color + '"><span class="muted">Wave ' + phase.at + '</span><strong><span aria-hidden="true">' + sign + "</span> " + phase.strength + '%<span class="visually-hidden">, ' + word + "</span></strong></li>";
 }
 /* Under the name of the build: its weapons, or the stat that protects it when it has no weapon. */
-const buildHint = build => icons && build.weapons.length ? build.weapons.slice(0, 3).map(w => icon("weapons", w.name, "small")).join("") :
+const buildHint = build => icons && build.weapons.length ? build.weapons.slice(0, 3).map(w => w.name).concat(build.change ? build.lateWeapons : []).map(name => icon("weapons", name, "small")).join("") :
   build.weapons.length ? "" : escapeHtml(build.name.split(" and ").pop());
+/* The late weapon that replaces copies during the run, with the copies expected at each wave. */
+const changeNote = build => !build.change ? "" : '<p class="muted">Then replace copies with ' + term(build.lateWeapons[0], build.lateWeapons[0]) +
+  " when the shop offers it: " + build.change.filter((c, i, all) => !i || c.count > all[i - 1].count).map(c => c.count + " by wave " + c.wave).join(", ") + ".</p>";
 const percent = (value, isPercent) => value + (isPercent ? "%" : "");
 function breakdownRow(line) {
   const part = value => "<td>" + (value ? (value > 0 ? "+" : "−") + percent(Math.abs(value), line.percent) : "–") + "</td>";
@@ -333,7 +336,7 @@ function renderBuild(entry) {
   const single = build.weapons.length === 1 && build.weapons[0].name === build.start && !build.lateWeapons.length;
   $("weapon-notes").innerHTML = (build.classes.length ? '<p class="muted">' + build.classes.map(c => c.count + " " + escapeHtml(c.name) + ": " + escapeHtml(c.bonus)).join(" · ") + "</p>" : "") +
     (build.start && !single ? '<p class="muted">Start with ' + term(build.start, build.start) + "." +
-      (build.lateWeapons.length ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "");
+      (build.lateWeapons.length && !build.change ? " Later in the run: " + build.lateWeapons.map(w => term(w, w)).join(", ") + "." : "") + "</p>" : "") + changeNote(build);
   $("stats").innerHTML = build.upgrades.map(stat => statRow(stat, build.targets[stat])).join("");
   const last = build.phases[build.phases.length - 1].at;
   HELP.stats = "In order of priority, with the value to reach by wave " + last + ", then what an upgrade gives at tiers I to IV." +

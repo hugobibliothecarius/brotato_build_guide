@@ -15,6 +15,19 @@ The score of a build combines its damage and its survival. Their weights change 
 
 The builds of a character use different weapons. When the third build falls below 75% of the first, it can share one weapon with one other build, if this makes it stronger. A third build that stays below 75% is left out.
 
+## Late weapons
+
+Some weapons only exist from tier II, III or IV. A build can start with six copies of a weapon and replace some of them by a late weapon of the same class. The build is kept when its score is clearly higher than the score of the six copies alone.
+
+The number of late weapons comes from 200 simulated runs of the shop, in `weapon_shop.py`:
+
+- The chances come from the [Shop](https://brotato.wiki.spellsandguns.com/Shop) page of the Brotato Wiki. They cover the weapons offered, their tier and the weapons of the same class.
+- Half of the materials pay the weapons, with two rerolls in each shop.
+- The copies of a late weapon are counted at waves 14, 20, 30 and 40, as an average. They are compared with the copies of the first weapon that the same runs gather without any change.
+- The late weapons often come late or not at all. Before wave 20, a Combat Shotgun appears in about three runs out of ten.
+
+These runs gather about 16 tier I weapons by wave 20, while six tier IV weapons need 48. The method supposes the same luck for the two weapons, so only the share of the late weapon counts. This is an assumption.
+
 ## Formulas
 
 The statistics come from the game files, except where a source is named.

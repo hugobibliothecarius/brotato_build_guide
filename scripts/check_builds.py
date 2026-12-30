@@ -60,6 +60,9 @@ def check(data, builds):
                 needed = weapons[weapon]["set"]
                 if needed not in ("base", characters[name]["set"], *build["requires"]):
                     problems.append(f"{where}: {weapon} needs {needed}")
+            counts = [c["count"] for c in build.get("change", [])]
+            if counts and (counts != sorted(counts) or not 1 <= counts[-1] <= slots or len(build["lateWeapons"]) != 1):
+                problems.append(f"{where}: the copies of the late weapon are wrong")
             for item in build["items"]["core"] + build["items"]["good"] + build["items"]["favored"] + build["items"].get("economy", []) + build["avoidItems"] + [i["name"] for i in build["shop"]]:
                 if item not in items:
                     problems.append(f"{where}: unknown item {item}")
