@@ -23,6 +23,7 @@ The effects come from data/game.json. Keys of a profile:
   pets             True when the pets of the shop deal the damage
   crowd            share of the score given to groups of enemies, 0.5 by default
   health           "one hit", "no healing", "materials", "peaceful", or health lost per second as a number
+  still            True when the character cannot attack while moving
   useless          stats that do not help this character, although the shop offers them
 Three texts complete a profile:
   rule             how to read an effect that can mislead
@@ -128,7 +129,7 @@ CHARACTERS = {
              "useless": ["Dodge"],
              "tip": "Walk into groups of weak enemies: each hit you take makes you explode. A dodged hit does not.",
              "limit": "The figures suppose one explosion per second, the rate that the item Blood Donation gives."},
-    "Soldier": {"stats": {"Damage": 50, "Attack Speed": 50, "Speed": 10},
+    "Soldier": {"still": True, "stats": {"Damage": 50, "Attack Speed": 50, "Speed": 10},
                 "tip": "Stop to attack: the weapons do not fire while you move."},
     "Masochist": {"stats": {"Max HP": 10, "HP Regeneration": 20, "Armor": 8, "Damage": 0},
                   "useless": ["Dodge"],

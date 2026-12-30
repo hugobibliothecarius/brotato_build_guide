@@ -361,6 +361,8 @@ def weapon_damage(weapon, copies, stats, profile, held):
     if weapon["kind"] == "ranged":  # a short reach leaves less time to shoot
         projectiles += profile.get("extra", {}).get("projectiles", 0)
         times *= reach(weapon, stats) / (reach(weapon, stats) + tune.RANGE_UPTIME_OFFSET)
+    elif profile.get("still"):  # it waits for the enemies to come within reach
+        times *= reach(weapon, stats) / (reach(weapon, stats) + tune.RANGE_UPTIME_OFFSET)
     share = chance * critical_factor / critical  # of the damage, from critical hits
     targets = (1 - share) * enemies_hit(weapon, stats, profile) + share * enemies_hit(weapon, stats, profile, True)
     hits = copies * projectiles * (1 / attack_seconds(weapon, stats, held) + profile.get("extra_attacks", 0))
@@ -472,7 +474,8 @@ def survival(loadout, stats, parts, profile):
     armor = get("Armor")
     taken = 1 / (1 + armor / 15) if armor >= 0 else (15 - 2 * armor) / (15 - armor)
     avoided = 1 / (1 - min(cap(profile, "Dodge"), max(0, get("Dodge"))) / 100)
-    avoided *= 1 + tune.SPEED_EVASION_WEIGHT * clamp(get("Speed") / 100, tune.SPEED_LIMITS)
+    if not profile.get("still"):  # standing still, Speed avoids no hit
+        avoided *= 1 + tune.SPEED_EVASION_WEIGHT * clamp(get("Speed") / 100, tune.SPEED_LIMITS)
     held = sum(n for _, n in loadout)
     melee = sum(n for w, n in loadout if w["kind"] == "melee") / held if held else 0
     avoided *= 1 + tune.MELEE_RANGE_SAFETY * melee * clamp(get("Range") / 100, tune.MELEE_RANGE_LIMITS)

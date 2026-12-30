@@ -53010,18 +53010,18 @@
        "Bandana",
        "Sharp Bullet",
        "Power Generator",
-       "Peaceful Bee",
        "Leather Vest",
+       "Peaceful Bee",
        "Broken Mouth",
        "Medal",
-       "Tardigrade",
+       "Beanie",
        "Terrified Onion"
       ],
       "good": [
        "Candy Bag",
        "Medical Turret",
-       "Triangle of Power",
-       "Weird Ghost"
+       "Weird Ghost",
+       "Clockwork Wasp"
       ],
       "favored": [
        "Chameleon"
@@ -53030,9 +53030,9 @@
        "Lootworm",
        "Scar",
        "Tree",
-       "Fertilizer",
        "Coupon",
-       "Celery Tea"
+       "Celery Tea",
+       "Fertilizer"
       ]
      },
      "avoidStats": [
@@ -53043,14 +53043,14 @@
      "avoidItems": [
       "Ball and Chain",
       "Ghost Outfit",
-      "Lucky Coin"
+      "Community Support"
      ],
      "phases": [
       {
        "waves": "1 to 5",
        "goal": "Weapons and economy",
        "at": 5,
-       "strength": 91,
+       "strength": 100,
        "steps": [
         "Start: Boomerang",
         "Buy: 6 weapons first",
@@ -53142,11 +53142,11 @@
       {"name": "Bandana", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Sharp Bullet", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Power Generator", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Medal", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Beanie", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
@@ -53161,1141 +53161,165 @@
       {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Medical Turret", "reason": "A gain without a drawback"},
       {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Terrified Onion", "reason": "Worth its price"},
-      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Beanie", "reason": "Worth its price"},
-      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Fin", "reason": "Worth its price"},
       {"name": "Alien Worm", "reason": "Worth its price"},
+      {"name": "Fin", "reason": "Worth its price"},
+      {"name": "Terrified Onion", "reason": "Worth its price"},
+      {"name": "Tardigrade", "reason": "Worth its price. Not with Bloody Hand"},
+      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Coffee", "reason": "Worth its price"},
+      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
       {"name": "Potato", "reason": "Worth its price"},
+      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
+      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
       {"name": "Fossil: Left Leg", "reason": "Worth its price"},
       {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
-      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
-      {"name": "Coffee", "reason": "Worth its price"},
-      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
-      {"name": "Exoskeleton", "reason": "Worth its price"},
       {"name": "Jet Pack", "reason": "Worth its price"},
+      {"name": "Exoskeleton", "reason": "Worth its price"},
+      {"name": "Bloody Hand", "reason": "Worth its price. Not with Tardigrade"},
+      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
+      {"name": "Cake", "reason": "Worth its price"},
       {"name": "Octopus", "reason": "Worth its price"},
-      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
-      {"name": "Metal Plate", "reason": "Worth its price"},
-      {"name": "Whetstone", "reason": "Worth its price"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
       {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
+      {"name": "Whetstone", "reason": "Worth its price"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Wings", "reason": "Worth its price"},
+      {"name": "Defective Steroids", "reason": "Worth its price"},
+      {"name": "Little Muscley Dude", "reason": "Worth its price"},
+      {"name": "Plant", "reason": "Worth its price"},
+      {"name": "Metal Plate", "reason": "Worth its price"},
       {"name": "Warrior Helmet", "reason": "Worth its price"},
       {"name": "Alien Magic", "reason": "Worth its price"},
-      {"name": "Little Muscley Dude", "reason": "Worth its price"},
-      {"name": "Alien Baby", "reason": "Worth its price"},
-      {"name": "Clockwork Wasp", "reason": "Worth its price"},
-      {"name": "Shmoop", "reason": "Worth its price"},
-      {"name": "Cake", "reason": "Worth its price"},
       {"name": "Acid", "reason": "Worth its price"},
-      {"name": "Fossil: Tail", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
-      {"name": "Defective Steroids", "reason": "Worth its price"},
-      {"name": "Plant", "reason": "Worth its price"},
+      {"name": "Predator's Claw", "reason": "Worth its price"},
+      {"name": "Clockwork Wasp", "reason": "Worth its price"},
+      {"name": "Alien Baby", "reason": "Worth its price"},
+      {"name": "Shmoop", "reason": "Worth its price"},
       {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Wings", "reason": "Worth its price"},
-      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Infected Skin", "reason": "Worth its price"},
-      {"name": "Goblet", "reason": "Worth its price"},
-      {"name": "Panda", "reason": "Worth its price"},
       {"name": "Blindfold", "reason": "Worth its price"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Starfish", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "A gain without a drawback"},
-      {"name": "Silver Bullet", "reason": "Worth its price"},
-      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Goblet", "reason": "Worth its price"},
       {"name": "Fossil: Jaw", "reason": "Worth its price"},
-      {"name": "Compass", "reason": "Worth its price"},
-      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Fossil: Tail", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Infected Skin", "reason": "Worth its price"},
+      {"name": "Silver Bullet", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "A gain without a drawback"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
+      {"name": "Panda", "reason": "Worth its price"},
       {"name": "Adrenaline", "reason": "A gain without a drawback"},
+      {"name": "Candle", "reason": "Worth its price"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
       {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
       {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
-      {"name": "Candle", "reason": "Also adds to the fight"},
       {"name": "Gummy Berserker", "reason": "Also adds to the fight"},
       {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
       {"name": "Lantern", "reason": "A gain without a drawback"},
       {"name": "Tentacle", "reason": "A gain without a drawback"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Jerky", "reason": "A gain without a drawback"},
-      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "White Flag", "reason": "A gain without a drawback"},
-      {"name": "Jelly", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Penguin", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
-      {"name": "Lemonade", "reason": "A gain without a drawback"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Garden", "reason": "A gain without a drawback"},
-      {"name": "Bone Dice", "reason": "A gain without a drawback"},
-      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Regeneration Potion", "reason": "A gain without a drawback. Works below half of your health"},
-      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
-      {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
-      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Mosquitor", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"}
-     ]
-    },
-    {
-     "name": "Whips and Hatchets",
-     "mode": "danger-5",
-     "strength": 82,
-     "requires": [
-      "primal-dread"
-     ],
-     "summary": "Whips and Hatchets with Melee Damage and Attack Speed, protected by Dodge and Max HP.",
-     "start": "Whip",
-     "weapons": [
-      {
-       "name": "Whip",
-       "count": 3
-      },
-      {
-       "name": "Hatchet",
-       "count": 3
-      }
-     ],
-     "classes": [
-      {
-       "name": "Primitive",
-       "count": 6,
-       "bonus": "+15 Max HP"
-      }
-     ],
-     "lateWeapons": [
-      "Rock"
-     ],
-     "upgrades": [
-      "Dodge",
-      "Melee Damage",
-      "Max HP",
-      "Armor",
-      "Attack Speed"
-     ],
-     "targets": {
-      "Dodge": "60% (cap)",
-      "Melee Damage": "36",
-      "Max HP": "99",
-      "Armor": "18",
-      "Attack Speed": "80%"
-     },
-     "items": {
-      "core": [
-       "Leather Vest",
-       "Coffee",
-       "Peaceful Bee",
-       "Broken Mouth",
-       "Blindfold",
-       "Little Muscley Dude",
-       "Defective Steroids",
-       "Mastery"
-      ],
-      "good": [
-       "Candy Bag",
-       "Triangle of Power",
-       "Medical Turret",
-       "Weird Ghost"
-      ],
-      "favored": [
-       "Chameleon"
-      ],
-      "economy": [
-       "Lootworm",
-       "Scar",
-       "Tree",
-       "Black Belt",
-       "Coupon",
-       "Celery Tea"
-      ]
-     },
-     "avoidStats": [
-      "Ranged Damage",
-      "Elemental Damage",
-      "Engineering"
-     ],
-     "avoidItems": [
-      "Ricochet",
-      "Ball and Chain",
-      "Community Support"
-     ],
-     "phases": [
-      {
-       "waves": "1 to 5",
-       "goal": "Weapons and economy",
-       "at": 5,
-       "strength": 100,
-       "steps": [
-        "Start: Whip",
-        "Buy: 6 weapons first",
-        "Stats: Harvesting early, Melee Damage, Attack Speed"
-       ]
-      },
-      {
-       "waves": "6 to 14",
-       "goal": "Growth and defense",
-       "at": 14,
-       "strength": 66,
-       "steps": [
-        "Stats: Max HP, Armor, Melee Damage, Attack Speed",
-        "Merge: copies into higher tiers, with every slot filled",
-        "Prepare: elites or hordes in 3 waves between 11 and 18",
-        "Note: Stop to attack: the weapons do not fire while you move."
-       ]
-      },
-      {
-       "waves": "15 to 20",
-       "goal": "Survival",
-       "at": 20,
-       "strength": 77,
-       "steps": [
-        "Stats: Dodge, Armor, Max HP",
-        "Replace: copies with Rocks",
-        "Stop: Harvesting",
-        "Prepare: two bosses on wave 20"
-       ]
-      }
-     ],
-     "stats": [
-      {
-       "stat": "Max HP",
-       "character": 30,
-       "weapons": 15,
-       "upgrades": 54,
-       "total": 99,
-       "percent": false
-      },
-      {
-       "stat": "Damage",
-       "character": 50,
-       "weapons": 0,
-       "upgrades": 0,
-       "total": 50,
-       "percent": true
-      },
-      {
-       "stat": "Melee Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 36,
-       "total": 36,
-       "percent": false
-      },
-      {
-       "stat": "Attack Speed",
-       "character": 50,
-       "weapons": 0,
-       "upgrades": 30,
-       "total": 80,
-       "percent": true
-      },
-      {
-       "stat": "Armor",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 18,
-       "total": 18,
-       "percent": false
-      },
-      {
-       "stat": "Dodge",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 60,
-       "total": 60,
-       "percent": true
-      },
-      {
-       "stat": "Speed",
-       "character": 10,
-       "weapons": 0,
-       "upgrades": 0,
-       "total": 10,
-       "percent": true
-      }
-     ],
-     "upgradeCount": 40,
-     "why": [
-      "Six tier IV weapons reach about 1,610 damage per second on one enemy and 5,320 on a group of 3.",
-      "Weapon reach at wave 20: 125.",
-      "The attack rate of the Whip is an estimate, because its animation differs from the other weapons."
-     ],
-     "shop": [
-      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Coffee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Blindfold", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Little Muscley Dude", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Defective Steroids", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Candy Bag", "reason": "Also adds to the fight"},
-      {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Medical Turret", "reason": "A gain without a drawback"},
-      {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Cape", "reason": "Worth its price"},
-      {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
-      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
-      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
-      {"name": "Tardigrade", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Warrior Helmet", "reason": "Worth its price"},
-      {"name": "Potato", "reason": "Worth its price"},
-      {"name": "Goat Skull", "reason": "Worth its price"},
-      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Cake", "reason": "Worth its price"},
-      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
-      {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Plant", "reason": "Worth its price"},
-      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
-      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Helmet", "reason": "Worth its price"},
-      {"name": "Exoskeleton", "reason": "Worth its price"},
-      {"name": "Medal", "reason": "Worth its price"},
-      {"name": "Metal Plate", "reason": "Worth its price"},
-      {"name": "Alien Magic", "reason": "Worth its price"},
-      {"name": "Acid", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "A gain without a drawback"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
-      {"name": "Silver Bullet", "reason": "Worth its price"},
-      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Goblet", "reason": "Worth its price"},
-      {"name": "Jelly", "reason": "Worth its price"},
-      {"name": "Tentacle", "reason": "Worth its price"},
-      {"name": "Ashes", "reason": "Worth its price"},
-      {"name": "Hedgehog", "reason": "Worth its price"},
-      {"name": "Candle", "reason": "Worth its price"},
-      {"name": "Infected Skin", "reason": "Worth its price"},
-      {"name": "Octopus", "reason": "Worth its price"},
-      {"name": "Alien Baby", "reason": "Worth its price"},
-      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Retromation's Hoodie", "reason": "Worth its price"},
-      {"name": "Adrenaline", "reason": "A gain without a drawback"},
-      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Banner", "reason": "Worth its price"},
-      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Gnome", "reason": "Worth its price"},
-      {"name": "Clover", "reason": "Worth its price"},
-      {"name": "Fossil: Tail", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Big Arms", "reason": "Worth its price"},
-      {"name": "Jet Pack", "reason": "Worth its price"},
-      {"name": "Spicy Sauce", "reason": "Worth its price"},
-      {"name": "Fin", "reason": "Worth its price"},
-      {"name": "Wheat", "reason": "Worth its price"},
-      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
-      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "White Flag", "reason": "A gain without a drawback"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
       {"name": "Cute Monkey", "reason": "Also adds to the fight"},
-      {"name": "Cybernetic Arm", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Lantern", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Turret", "reason": "A gain without a drawback"},
+      {"name": "White Flag", "reason": "A gain without a drawback"},
       {"name": "Jerky", "reason": "A gain without a drawback"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Improved Tools", "reason": "A gain without a drawback"},
       {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
+      {"name": "Jelly", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
       {"name": "Pile of Books", "reason": "A gain without a drawback"},
+      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
       {"name": "Penguin", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Gambling Token", "reason": "Also adds to the fight"},
       {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Lemonade", "reason": "A gain without a drawback"},
+      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
+      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Bone Dice", "reason": "A gain without a drawback"},
-      {"name": "Pocket Factory", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Laser Turret", "reason": "A gain without a drawback"},
-      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "Riposte", "reason": "A gain without a drawback"},
       {"name": "Garden", "reason": "A gain without a drawback"},
-      {"name": "Tyler", "reason": "A gain without a drawback"},
-      {"name": "Catling Gun", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
       {"name": "Glasses", "reason": "A gain without a drawback"},
+      {"name": "Laser Turret", "reason": "A gain without a drawback"},
       {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
       {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Mosquitor", "reason": "No drawback, but its benefit is not measured"},
       {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"},
       {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"}
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"}
      ]
     },
     {
-     "name": "Knives and Scissors",
+     "name": "Laser Guns and Medical Guns",
      "mode": "danger-5",
-     "strength": 77,
+     "strength": 54,
      "requires": [],
-     "summary": "Knives and Scissors with Melee Damage and Attack Speed, protected by Dodge and Max HP.",
-     "start": "Knife",
+     "summary": "Laser Guns and Medical Guns with Ranged Damage and Attack Speed, protected by Armor and Dodge.",
+     "start": "Laser Gun",
      "weapons": [
       {
-       "name": "Knife",
+       "name": "Laser Gun",
        "count": 4
       },
       {
-       "name": "Scissors",
+       "name": "Medical Gun",
        "count": 2
       }
      ],
      "classes": [
       {
-       "name": "Precise",
+       "name": "Gun",
        "count": 6,
-       "bonus": "+15% Crit Chance"
+       "bonus": "+50 Range"
       },
       {
        "name": "Medical",
        "count": 2,
        "bonus": "+1 HP Regeneration"
-      }
-     ],
-     "lateWeapons": [],
-     "upgrades": [
-      "Melee Damage",
-      "Dodge",
-      "Max HP",
-      "Armor",
-      "Attack Speed"
-     ],
-     "targets": {
-      "Melee Damage": "40",
-      "Dodge": "60% (cap)",
-      "Max HP": "84",
-      "Armor": "18",
-      "Attack Speed": "70%"
-     },
-     "items": {
-      "core": [
-       "Tentacle",
-       "Little Muscley Dude",
-       "Leather Vest",
-       "Defective Steroids",
-       "Tardigrade",
-       "Mastery",
-       "Broken Mouth",
-       "Peaceful Bee"
-      ],
-      "good": [
-       "Candy Bag",
-       "Medical Turret",
-       "Triangle of Power",
-       "Coffee"
-      ],
-      "favored": [
-       "Chameleon"
-      ],
-      "economy": [
-       "Lootworm",
-       "Scar",
-       "Tree",
-       "Black Belt",
-       "Coupon",
-       "Celery Tea"
-      ]
-     },
-     "avoidStats": [
-      "Ranged Damage",
-      "Elemental Damage",
-      "Engineering"
-     ],
-     "avoidItems": [
-      "Ricochet",
-      "Lucky Coin",
-      "Community Support"
-     ],
-     "phases": [
-      {
-       "waves": "1 to 5",
-       "goal": "Weapons and economy",
-       "at": 5,
-       "strength": 58,
-       "steps": [
-        "Start: Knife",
-        "Buy: 6 weapons first",
-        "Stats: Harvesting early, Melee Damage"
-       ]
-      },
-      {
-       "waves": "6 to 14",
-       "goal": "Growth and defense",
-       "at": 14,
-       "strength": 73,
-       "steps": [
-        "Stats: Max HP, Armor, Melee Damage, Attack Speed",
-        "Merge: copies into higher tiers, with every slot filled",
-        "Prepare: elites or hordes in 3 waves between 11 and 18",
-        "Note: Stop to attack: the weapons do not fire while you move."
-       ]
-      },
-      {
-       "waves": "15 to 20",
-       "goal": "Survival",
-       "at": 20,
-       "strength": 99,
-       "steps": [
-        "Stats: Dodge, Armor, Max HP",
-        "Stop: Harvesting",
-        "Prepare: two bosses on wave 20"
-       ]
-      }
-     ],
-     "stats": [
-      {
-       "stat": "Max HP",
-       "character": 30,
-       "weapons": 0,
-       "upgrades": 54,
-       "total": 84,
-       "percent": false
-      },
-      {
-       "stat": "HP Regeneration",
-       "character": 0,
-       "weapons": 1,
-       "upgrades": 0,
-       "total": 1,
-       "percent": false
-      },
-      {
-       "stat": "Damage",
-       "character": 50,
-       "weapons": 0,
-       "upgrades": 0,
-       "total": 50,
-       "percent": true
-      },
-      {
-       "stat": "Melee Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 40,
-       "total": 40,
-       "percent": false
-      },
-      {
-       "stat": "Attack Speed",
-       "character": 50,
-       "weapons": 0,
-       "upgrades": 20,
-       "total": 70,
-       "percent": true
-      },
-      {
-       "stat": "Crit Chance",
-       "character": 0,
-       "weapons": 15,
-       "upgrades": 0,
-       "total": 15,
-       "percent": true
-      },
-      {
-       "stat": "Armor",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 18,
-       "total": 18,
-       "percent": false
-      },
-      {
-       "stat": "Dodge",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 60,
-       "total": 60,
-       "percent": true
-      },
-      {
-       "stat": "Speed",
-       "character": 10,
-       "weapons": 0,
-       "upgrades": 0,
-       "total": 10,
-       "percent": true
-      }
-     ],
-     "upgradeCount": 40,
-     "why": [
-      "Six tier IV weapons reach about 2,370 damage per second on one enemy and 5,810 on a group of 3.",
-      "Weapon reach at wave 20: 150."
-     ],
-     "shop": [
-      {"name": "Tentacle", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Little Muscley Dude", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Defective Steroids", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Candy Bag", "reason": "Also adds to the fight"},
-      {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
-      {"name": "Cape", "reason": "Worth its price"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Medical Turret", "reason": "A gain without a drawback"},
-      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
-      {"name": "Cake", "reason": "Worth its price"},
-      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
-      {"name": "Potato", "reason": "Worth its price"},
-      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
-      {"name": "Warrior Helmet", "reason": "Worth its price"},
-      {"name": "Goat Skull", "reason": "Worth its price"},
-      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
-      {"name": "Exoskeleton", "reason": "Worth its price"},
-      {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Jelly", "reason": "Worth its price"},
-      {"name": "Metal Plate", "reason": "Worth its price"},
-      {"name": "Big Arms", "reason": "Worth its price"},
-      {"name": "Alien Magic", "reason": "Worth its price"},
-      {"name": "Gnome", "reason": "Worth its price"},
-      {"name": "Acid", "reason": "Worth its price"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
-      {"name": "Helmet", "reason": "Worth its price"},
-      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
-      {"name": "Alien Baby", "reason": "Worth its price"},
-      {"name": "Medal", "reason": "Worth its price"},
-      {"name": "Infected Skin", "reason": "Worth its price"},
-      {"name": "Blindfold", "reason": "Worth its price"},
-      {"name": "Silver Bullet", "reason": "Worth its price"},
-      {"name": "Ashes", "reason": "Worth its price"},
-      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bait", "reason": "A gain without a drawback"},
-      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Saltwater", "reason": "Worth its price"},
-      {"name": "Wheat", "reason": "Worth its price"},
-      {"name": "Retromation's Hoodie", "reason": "Worth its price"},
-      {"name": "Panda", "reason": "Worth its price"},
-      {"name": "Adrenaline", "reason": "A gain without a drawback"},
-      {"name": "Banner", "reason": "Worth its price"},
-      {"name": "Octopus", "reason": "Worth its price"},
-      {"name": "Robot Arm", "reason": "Worth its price"},
-      {"name": "Goblet", "reason": "Worth its price"},
-      {"name": "Candle", "reason": "Worth its price"},
-      {"name": "Jet Pack", "reason": "Worth its price"},
-      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Coffee", "reason": "Also adds to the fight"},
-      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
-      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Stone Skin", "reason": "Also adds to the fight"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
-      {"name": "Lantern", "reason": "A gain without a drawback"},
-      {"name": "Insanity", "reason": "Also adds to the fight"},
-      {"name": "White Flag", "reason": "A gain without a drawback"},
-      {"name": "Improved Tools", "reason": "A gain without a drawback"},
-      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
-      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Jerky", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Bone Dice", "reason": "A gain without a drawback"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Lemonade", "reason": "A gain without a drawback"},
-      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
-      {"name": "Pocket Factory", "reason": "A gain without a drawback"},
-      {"name": "Laser Turret", "reason": "A gain without a drawback"},
-      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Garden", "reason": "A gain without a drawback"},
-      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
-      {"name": "Tyler", "reason": "A gain without a drawback"},
-      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
-      {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
-      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Mosquitor", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"}
-     ]
-    }
-   ],
-   "withoutExpansions": [
-    {
-     "name": "Knives and Scissors",
-     "mode": "danger-5",
-     "strength": 100,
-     "requires": [],
-     "summary": "Knives and Scissors with Melee Damage and Attack Speed, protected by Dodge and Max HP.",
-     "start": "Knife",
-     "weapons": [
-      {
-       "name": "Knife",
-       "count": 4
-      },
-      {
-       "name": "Scissors",
-       "count": 2
-      }
-     ],
-     "classes": [
-      {
-       "name": "Precise",
-       "count": 6,
-       "bonus": "+15% Crit Chance"
-      },
-      {
-       "name": "Medical",
-       "count": 2,
-       "bonus": "+1 HP Regeneration"
-      }
-     ],
-     "lateWeapons": [],
-     "upgrades": [
-      "Melee Damage",
-      "Dodge",
-      "Max HP",
-      "Armor",
-      "Attack Speed"
-     ],
-     "targets": {
-      "Melee Damage": "40",
-      "Dodge": "60% (cap)",
-      "Max HP": "84",
-      "Armor": "18",
-      "Attack Speed": "70%"
-     },
-     "items": {
-      "core": [
-       "Tentacle",
-       "Little Muscley Dude",
-       "Leather Vest",
-       "Defective Steroids",
-       "Tardigrade",
-       "Mastery",
-       "Broken Mouth",
-       "Peaceful Bee"
-      ],
-      "good": [
-       "Candy Bag",
-       "Medical Turret",
-       "Triangle of Power",
-       "Coffee"
-      ],
-      "favored": [
-       "Chameleon"
-      ],
-      "economy": [
-       "Lootworm",
-       "Scar",
-       "Tree",
-       "Black Belt",
-       "Coupon",
-       "Celery Tea"
-      ]
-     },
-     "avoidStats": [
-      "Ranged Damage",
-      "Elemental Damage",
-      "Engineering"
-     ],
-     "avoidItems": [
-      "Ricochet",
-      "Lucky Coin",
-      "Community Support"
-     ],
-     "phases": [
-      {
-       "waves": "1 to 5",
-       "goal": "Weapons and economy",
-       "at": 5,
-       "strength": 100,
-       "steps": [
-        "Start: Knife",
-        "Buy: 6 weapons first",
-        "Stats: Harvesting early, Melee Damage"
-       ]
-      },
-      {
-       "waves": "6 to 14",
-       "goal": "Growth and defense",
-       "at": 14,
-       "strength": 100,
-       "steps": [
-        "Stats: Max HP, Armor, Melee Damage, Attack Speed",
-        "Merge: copies into higher tiers, with every slot filled",
-        "Prepare: elites or hordes in 3 waves between 11 and 18",
-        "Note: Stop to attack: the weapons do not fire while you move."
-       ]
-      },
-      {
-       "waves": "15 to 20",
-       "goal": "Survival",
-       "at": 20,
-       "strength": 100,
-       "steps": [
-        "Stats: Dodge, Armor, Max HP",
-        "Stop: Harvesting",
-        "Prepare: two bosses on wave 20"
-       ]
-      }
-     ],
-     "stats": [
-      {
-       "stat": "Max HP",
-       "character": 30,
-       "weapons": 0,
-       "upgrades": 54,
-       "total": 84,
-       "percent": false
-      },
-      {
-       "stat": "HP Regeneration",
-       "character": 0,
-       "weapons": 1,
-       "upgrades": 0,
-       "total": 1,
-       "percent": false
-      },
-      {
-       "stat": "Damage",
-       "character": 50,
-       "weapons": 0,
-       "upgrades": 0,
-       "total": 50,
-       "percent": true
-      },
-      {
-       "stat": "Melee Damage",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 40,
-       "total": 40,
-       "percent": false
-      },
-      {
-       "stat": "Attack Speed",
-       "character": 50,
-       "weapons": 0,
-       "upgrades": 20,
-       "total": 70,
-       "percent": true
-      },
-      {
-       "stat": "Crit Chance",
-       "character": 0,
-       "weapons": 15,
-       "upgrades": 0,
-       "total": 15,
-       "percent": true
-      },
-      {
-       "stat": "Armor",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 18,
-       "total": 18,
-       "percent": false
-      },
-      {
-       "stat": "Dodge",
-       "character": 0,
-       "weapons": 0,
-       "upgrades": 60,
-       "total": 60,
-       "percent": true
-      },
-      {
-       "stat": "Speed",
-       "character": 10,
-       "weapons": 0,
-       "upgrades": 0,
-       "total": 10,
-       "percent": true
-      }
-     ],
-     "upgradeCount": 40,
-     "why": [
-      "Six tier IV weapons reach about 2,370 damage per second on one enemy and 5,810 on a group of 3.",
-      "Weapon reach at wave 20: 150."
-     ],
-     "shop": [
-      {"name": "Tentacle", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Little Muscley Dude", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Defective Steroids", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Candy Bag", "reason": "Also adds to the fight"},
-      {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
-      {"name": "Cape", "reason": "Worth its price"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Medical Turret", "reason": "A gain without a drawback"},
-      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
-      {"name": "Cake", "reason": "Worth its price"},
-      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
-      {"name": "Potato", "reason": "Worth its price"},
-      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
-      {"name": "Warrior Helmet", "reason": "Worth its price"},
-      {"name": "Goat Skull", "reason": "Worth its price"},
-      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
-      {"name": "Exoskeleton", "reason": "Worth its price"},
-      {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
-      {"name": "Cybernetic Arm", "reason": "Worth its price"},
-      {"name": "Jelly", "reason": "Worth its price"},
-      {"name": "Metal Plate", "reason": "Worth its price"},
-      {"name": "Big Arms", "reason": "Worth its price"},
-      {"name": "Alien Magic", "reason": "Worth its price"},
-      {"name": "Gnome", "reason": "Worth its price"},
-      {"name": "Acid", "reason": "Worth its price"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
-      {"name": "Helmet", "reason": "Worth its price"},
-      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
-      {"name": "Alien Baby", "reason": "Worth its price"},
-      {"name": "Medal", "reason": "Worth its price"},
-      {"name": "Infected Skin", "reason": "Worth its price"},
-      {"name": "Blindfold", "reason": "Worth its price"},
-      {"name": "Silver Bullet", "reason": "Worth its price"},
-      {"name": "Ashes", "reason": "Worth its price"},
-      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bait", "reason": "A gain without a drawback"},
-      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Saltwater", "reason": "Worth its price"},
-      {"name": "Wheat", "reason": "Worth its price"},
-      {"name": "Retromation's Hoodie", "reason": "Worth its price"},
-      {"name": "Panda", "reason": "Worth its price"},
-      {"name": "Adrenaline", "reason": "A gain without a drawback"},
-      {"name": "Banner", "reason": "Worth its price"},
-      {"name": "Octopus", "reason": "Worth its price"},
-      {"name": "Robot Arm", "reason": "Worth its price"},
-      {"name": "Goblet", "reason": "Worth its price"},
-      {"name": "Candle", "reason": "Worth its price"},
-      {"name": "Jet Pack", "reason": "Worth its price"},
-      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Coffee", "reason": "Also adds to the fight"},
-      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
-      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Stone Skin", "reason": "Also adds to the fight"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
-      {"name": "Lantern", "reason": "A gain without a drawback"},
-      {"name": "Insanity", "reason": "Also adds to the fight"},
-      {"name": "White Flag", "reason": "A gain without a drawback"},
-      {"name": "Improved Tools", "reason": "A gain without a drawback"},
-      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
-      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
-      {"name": "Pile of Books", "reason": "A gain without a drawback"},
-      {"name": "Jerky", "reason": "A gain without a drawback"},
-      {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Bone Dice", "reason": "A gain without a drawback"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Lemonade", "reason": "A gain without a drawback"},
-      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
-      {"name": "Pocket Factory", "reason": "A gain without a drawback"},
-      {"name": "Laser Turret", "reason": "A gain without a drawback"},
-      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Garden", "reason": "A gain without a drawback"},
-      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
-      {"name": "Tyler", "reason": "A gain without a drawback"},
-      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
-      {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
-      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
-      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
-      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Mosquitor", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"}
-     ]
-    },
-    {
-     "name": "Lightning Shivs and Claws",
-     "mode": "danger-5",
-     "strength": 77,
-     "requires": [],
-     "summary": "Lightning Shivs and Claws with Melee Damage and Attack Speed, protected by Max HP and Armor.",
-     "start": "Lightning Shiv",
-     "weapons": [
-      {
-       "name": "Lightning Shiv",
-       "count": 3
-      },
-      {
-       "name": "Claw",
-       "count": 3
-      }
-     ],
-     "classes": [
-      {
-       "name": "Precise",
-       "count": 6,
-       "bonus": "+15% Crit Chance"
-      },
-      {
-       "name": "Elemental",
-       "count": 3,
-       "bonus": "+2 Elemental Damage"
-      },
-      {
-       "name": "Unarmed",
-       "count": 3,
-       "bonus": "+6% Dodge Chance"
       }
      ],
      "lateWeapons": [
-      "Flaming Brass Knuckles"
+      "Obliterator"
      ],
      "upgrades": [
-      "Max HP",
+      "Ranged Damage",
       "Armor",
       "Dodge",
-      "Melee Damage",
+      "Max HP",
       "Attack Speed"
      ],
      "targets": {
-      "Max HP": "108",
-      "Armor": "22",
+      "Ranged Damage": "20",
+      "Armor": "20",
       "Dodge": "60% (cap)",
-      "Melee Damage": "20",
-      "Attack Speed": "70%"
+      "Max HP": "84",
+      "Attack Speed": "60%"
      },
      "items": {
       "core": [
        "Leather Vest",
-       "Peaceful Bee",
-       "Coffee",
        "Blindfold",
-       "Candle",
        "Broken Mouth",
-       "Tentacle",
-       "Tardigrade"
+       "Candle",
+       "Coffee",
+       "Tardigrade",
+       "Alien Worm",
+       "White Flag"
       ],
       "good": [
        "Candy Bag",
@@ -54310,39 +53334,40 @@
        "Lootworm",
        "Scar",
        "Tree",
+       "Fertilizer",
        "Coupon",
-       "Celery Tea",
-       "Bag"
+       "Celery Tea"
       ]
      },
      "avoidStats": [
-      "Ranged Damage",
+      "Melee Damage",
+      "Elemental Damage",
       "Engineering"
      ],
      "avoidItems": [
-      "Ball and Chain",
+      "Mastery",
       "Ricochet",
-      "Community Support"
+      "Lucky Coin"
      ],
      "phases": [
       {
        "waves": "1 to 5",
        "goal": "Weapons and economy",
        "at": 5,
-       "strength": 76,
+       "strength": 47,
        "steps": [
-        "Start: Lightning Shiv",
+        "Start: Laser Gun",
         "Buy: 6 weapons first",
-        "Stats: Harvesting early, Melee Damage, Max HP"
+        "Stats: Harvesting early, Ranged Damage, Max HP"
        ]
       },
       {
        "waves": "6 to 14",
        "goal": "Growth and defense",
        "at": 14,
-       "strength": 75,
+       "strength": 46,
        "steps": [
-        "Stats: Max HP, Armor, Attack Speed",
+        "Stats: Max HP, Armor, Ranged Damage, Attack Speed",
         "Merge: copies into higher tiers, with every slot filled",
         "Prepare: elites or hordes in 3 waves between 11 and 18",
         "Note: Stop to attack: the weapons do not fire while you move."
@@ -54352,10 +53377,10 @@
        "waves": "15 to 20",
        "goal": "Survival",
        "at": 20,
-       "strength": 79,
+       "strength": 74,
        "steps": [
         "Stats: Dodge, Armor, Max HP",
-        "Replace: copies with Flaming Brass Knuckles",
+        "Replace: copies with Obliterators",
         "Stop: Harvesting",
         "Prepare: two bosses on wave 20"
        ]
@@ -54366,8 +53391,16 @@
        "stat": "Max HP",
        "character": 30,
        "weapons": 0,
-       "upgrades": 78,
-       "total": 108,
+       "upgrades": 54,
+       "total": 84,
+       "percent": false
+      },
+      {
+       "stat": "HP Regeneration",
+       "character": 0,
+       "weapons": 1,
+       "upgrades": 0,
+       "total": 1,
        "percent": false
       },
       {
@@ -54379,7 +53412,7 @@
        "percent": true
       },
       {
-       "stat": "Melee Damage",
+       "stat": "Ranged Damage",
        "character": 0,
        "weapons": 0,
        "upgrades": 20,
@@ -54387,11 +53420,654 @@
        "percent": false
       },
       {
-       "stat": "Elemental Damage",
+       "stat": "Attack Speed",
+       "character": 50,
+       "weapons": 0,
+       "upgrades": 10,
+       "total": 60,
+       "percent": true
+      },
+      {
+       "stat": "Range",
        "character": 0,
-       "weapons": 2,
+       "weapons": 50,
        "upgrades": 0,
-       "total": 2,
+       "total": 50,
+       "percent": false
+      },
+      {
+       "stat": "Armor",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 20,
+       "total": 20,
+       "percent": false
+      },
+      {
+       "stat": "Dodge",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 60,
+       "total": 60,
+       "percent": true
+      },
+      {
+       "stat": "Speed",
+       "character": 10,
+       "weapons": 0,
+       "upgrades": 0,
+       "total": 10,
+       "percent": true
+      }
+     ],
+     "upgradeCount": 40,
+     "why": [
+      "Six tier IV weapons reach about 1,400 damage per second on one enemy and 2,190 on a group of 3.",
+      "Weapon reach at wave 20: 450."
+     ],
+     "shop": [
+      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Blindfold", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Candle", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Coffee", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Alien Worm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "White Flag", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Candy Bag", "reason": "Also adds to the fight"},
+      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
+      {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Warrior Helmet", "reason": "Worth its price"},
+      {"name": "Medical Turret", "reason": "A gain without a drawback"},
+      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
+      {"name": "Cake", "reason": "Worth its price"},
+      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
+      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Cape", "reason": "Worth its price"},
+      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
+      {"name": "Handcuffs", "reason": "Also adds to the fight"},
+      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Torture", "reason": "Worth its price"},
+      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
+      {"name": "Potato", "reason": "Worth its price"},
+      {"name": "Helmet", "reason": "Worth its price"},
+      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
+      {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Jelly", "reason": "Worth its price"},
+      {"name": "Peaceful Bee", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Big Arms", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Reinforced Steel", "reason": "Worth its price"},
+      {"name": "Metal Plate", "reason": "Worth its price"},
+      {"name": "Acid", "reason": "Worth its price"},
+      {"name": "Alien Magic", "reason": "Worth its price"},
+      {"name": "Small Magazine", "reason": "Worth its price"},
+      {"name": "Silver Bullet", "reason": "Worth its price"},
+      {"name": "Feather", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "A gain without a drawback"},
+      {"name": "Lens", "reason": "Worth its price"},
+      {"name": "Exoskeleton", "reason": "Worth its price"},
+      {"name": "Infected Skin", "reason": "Worth its price"},
+      {"name": "Medal", "reason": "Worth its price"},
+      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Alloy", "reason": "Worth its price"},
+      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Alien Baby", "reason": "Worth its price"},
+      {"name": "Heavy Bullets", "reason": "Worth its price"},
+      {"name": "Ashes", "reason": "Worth its price"},
+      {"name": "Octopus", "reason": "Worth its price"},
+      {"name": "Turret", "reason": "Worth its price"},
+      {"name": "Little Muscley Dude", "reason": "Worth its price"},
+      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Spicy Sauce", "reason": "Worth its price"},
+      {"name": "Wheat", "reason": "Worth its price"},
+      {"name": "Cyclops Worm", "reason": "Worth its price"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Mutation", "reason": "Worth its price"},
+      {"name": "Panda", "reason": "Worth its price"},
+      {"name": "Honey", "reason": "Worth its price"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Adrenaline", "reason": "A gain without a drawback"},
+      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
+      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "Stone Skin", "reason": "Also adds to the fight"},
+      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
+      {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Lantern", "reason": "A gain without a drawback"},
+      {"name": "Laser Turret", "reason": "A gain without a drawback"},
+      {"name": "Pocket Factory", "reason": "A gain without a drawback"},
+      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
+      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
+      {"name": "Tyler", "reason": "A gain without a drawback"},
+      {"name": "Pile of Books", "reason": "A gain without a drawback"},
+      {"name": "Improved Tools", "reason": "A gain without a drawback"},
+      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
+      {"name": "Jerky", "reason": "A gain without a drawback"},
+      {"name": "Catling Gun", "reason": "A gain without a drawback"},
+      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
+      {"name": "Bone Dice", "reason": "A gain without a drawback"},
+      {"name": "Lemonade", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Incendiary Turret", "reason": "A gain without a drawback"},
+      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Mosquitor", "reason": "A gain without a drawback"},
+      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
+      {"name": "Riposte", "reason": "Suits the Dodge of the build"},
+      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
+      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"}
+     ]
+    }
+   ],
+   "withoutExpansions": [
+    {
+     "name": "Laser Guns and Medical Guns",
+     "mode": "danger-5",
+     "strength": 100,
+     "requires": [],
+     "summary": "Laser Guns and Medical Guns with Ranged Damage and Attack Speed, protected by Armor and Dodge.",
+     "start": "Laser Gun",
+     "weapons": [
+      {
+       "name": "Laser Gun",
+       "count": 4
+      },
+      {
+       "name": "Medical Gun",
+       "count": 2
+      }
+     ],
+     "classes": [
+      {
+       "name": "Gun",
+       "count": 6,
+       "bonus": "+50 Range"
+      },
+      {
+       "name": "Medical",
+       "count": 2,
+       "bonus": "+1 HP Regeneration"
+      }
+     ],
+     "lateWeapons": [
+      "Obliterator"
+     ],
+     "upgrades": [
+      "Ranged Damage",
+      "Armor",
+      "Dodge",
+      "Max HP",
+      "Attack Speed"
+     ],
+     "targets": {
+      "Ranged Damage": "20",
+      "Armor": "20",
+      "Dodge": "60% (cap)",
+      "Max HP": "84",
+      "Attack Speed": "60%"
+     },
+     "items": {
+      "core": [
+       "Leather Vest",
+       "Blindfold",
+       "Broken Mouth",
+       "Candle",
+       "Coffee",
+       "Tardigrade",
+       "Alien Worm",
+       "White Flag"
+      ],
+      "good": [
+       "Candy Bag",
+       "Triangle of Power",
+       "Medical Turret",
+       "Weird Ghost"
+      ],
+      "favored": [
+       "Chameleon"
+      ],
+      "economy": [
+       "Lootworm",
+       "Scar",
+       "Tree",
+       "Fertilizer",
+       "Coupon",
+       "Celery Tea"
+      ]
+     },
+     "avoidStats": [
+      "Melee Damage",
+      "Elemental Damage",
+      "Engineering"
+     ],
+     "avoidItems": [
+      "Mastery",
+      "Ricochet",
+      "Lucky Coin"
+     ],
+     "phases": [
+      {
+       "waves": "1 to 5",
+       "goal": "Weapons and economy",
+       "at": 5,
+       "strength": 100,
+       "steps": [
+        "Start: Laser Gun",
+        "Buy: 6 weapons first",
+        "Stats: Harvesting early, Ranged Damage, Max HP"
+       ]
+      },
+      {
+       "waves": "6 to 14",
+       "goal": "Growth and defense",
+       "at": 14,
+       "strength": 100,
+       "steps": [
+        "Stats: Max HP, Armor, Ranged Damage, Attack Speed",
+        "Merge: copies into higher tiers, with every slot filled",
+        "Prepare: elites or hordes in 3 waves between 11 and 18",
+        "Note: Stop to attack: the weapons do not fire while you move."
+       ]
+      },
+      {
+       "waves": "15 to 20",
+       "goal": "Survival",
+       "at": 20,
+       "strength": 100,
+       "steps": [
+        "Stats: Dodge, Armor, Max HP",
+        "Replace: copies with Obliterators",
+        "Stop: Harvesting",
+        "Prepare: two bosses on wave 20"
+       ]
+      }
+     ],
+     "stats": [
+      {
+       "stat": "Max HP",
+       "character": 30,
+       "weapons": 0,
+       "upgrades": 54,
+       "total": 84,
+       "percent": false
+      },
+      {
+       "stat": "HP Regeneration",
+       "character": 0,
+       "weapons": 1,
+       "upgrades": 0,
+       "total": 1,
+       "percent": false
+      },
+      {
+       "stat": "Damage",
+       "character": 50,
+       "weapons": 0,
+       "upgrades": 0,
+       "total": 50,
+       "percent": true
+      },
+      {
+       "stat": "Ranged Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 20,
+       "total": 20,
+       "percent": false
+      },
+      {
+       "stat": "Attack Speed",
+       "character": 50,
+       "weapons": 0,
+       "upgrades": 10,
+       "total": 60,
+       "percent": true
+      },
+      {
+       "stat": "Range",
+       "character": 0,
+       "weapons": 50,
+       "upgrades": 0,
+       "total": 50,
+       "percent": false
+      },
+      {
+       "stat": "Armor",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 20,
+       "total": 20,
+       "percent": false
+      },
+      {
+       "stat": "Dodge",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 60,
+       "total": 60,
+       "percent": true
+      },
+      {
+       "stat": "Speed",
+       "character": 10,
+       "weapons": 0,
+       "upgrades": 0,
+       "total": 10,
+       "percent": true
+      }
+     ],
+     "upgradeCount": 40,
+     "why": [
+      "Six tier IV weapons reach about 1,400 damage per second on one enemy and 2,190 on a group of 3.",
+      "Weapon reach at wave 20: 450."
+     ],
+     "shop": [
+      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Blindfold", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Candle", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Coffee", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Alien Worm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "White Flag", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Candy Bag", "reason": "Also adds to the fight"},
+      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
+      {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Warrior Helmet", "reason": "Worth its price"},
+      {"name": "Medical Turret", "reason": "A gain without a drawback"},
+      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
+      {"name": "Cake", "reason": "Worth its price"},
+      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
+      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Cape", "reason": "Worth its price"},
+      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
+      {"name": "Handcuffs", "reason": "Also adds to the fight"},
+      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Torture", "reason": "Worth its price"},
+      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
+      {"name": "Potato", "reason": "Worth its price"},
+      {"name": "Helmet", "reason": "Worth its price"},
+      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
+      {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Jelly", "reason": "Worth its price"},
+      {"name": "Peaceful Bee", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Big Arms", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Reinforced Steel", "reason": "Worth its price"},
+      {"name": "Metal Plate", "reason": "Worth its price"},
+      {"name": "Acid", "reason": "Worth its price"},
+      {"name": "Alien Magic", "reason": "Worth its price"},
+      {"name": "Small Magazine", "reason": "Worth its price"},
+      {"name": "Silver Bullet", "reason": "Worth its price"},
+      {"name": "Feather", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "A gain without a drawback"},
+      {"name": "Lens", "reason": "Worth its price"},
+      {"name": "Exoskeleton", "reason": "Worth its price"},
+      {"name": "Infected Skin", "reason": "Worth its price"},
+      {"name": "Medal", "reason": "Worth its price"},
+      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Alloy", "reason": "Worth its price"},
+      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Alien Baby", "reason": "Worth its price"},
+      {"name": "Heavy Bullets", "reason": "Worth its price"},
+      {"name": "Ashes", "reason": "Worth its price"},
+      {"name": "Octopus", "reason": "Worth its price"},
+      {"name": "Turret", "reason": "Worth its price"},
+      {"name": "Little Muscley Dude", "reason": "Worth its price"},
+      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Spicy Sauce", "reason": "Worth its price"},
+      {"name": "Wheat", "reason": "Worth its price"},
+      {"name": "Cyclops Worm", "reason": "Worth its price"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Mutation", "reason": "Worth its price"},
+      {"name": "Panda", "reason": "Worth its price"},
+      {"name": "Honey", "reason": "Worth its price"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Adrenaline", "reason": "A gain without a drawback"},
+      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
+      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "Stone Skin", "reason": "Also adds to the fight"},
+      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
+      {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Lantern", "reason": "A gain without a drawback"},
+      {"name": "Laser Turret", "reason": "A gain without a drawback"},
+      {"name": "Pocket Factory", "reason": "A gain without a drawback"},
+      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
+      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
+      {"name": "Tyler", "reason": "A gain without a drawback"},
+      {"name": "Pile of Books", "reason": "A gain without a drawback"},
+      {"name": "Improved Tools", "reason": "A gain without a drawback"},
+      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
+      {"name": "Jerky", "reason": "A gain without a drawback"},
+      {"name": "Catling Gun", "reason": "A gain without a drawback"},
+      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
+      {"name": "Bone Dice", "reason": "A gain without a drawback"},
+      {"name": "Lemonade", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Incendiary Turret", "reason": "A gain without a drawback"},
+      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Mosquitor", "reason": "A gain without a drawback"},
+      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
+      {"name": "Riposte", "reason": "Suits the Dodge of the build"},
+      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
+      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"}
+     ]
+    },
+    {
+     "name": "Knives and Scissors",
+     "mode": "danger-5",
+     "strength": 84,
+     "requires": [],
+     "summary": "Knives and Scissors with Melee Damage and Attack Speed, protected by Dodge and Max HP.",
+     "start": "Knife",
+     "weapons": [
+      {
+       "name": "Knife",
+       "count": 4
+      },
+      {
+       "name": "Scissors",
+       "count": 2
+      }
+     ],
+     "classes": [
+      {
+       "name": "Precise",
+       "count": 6,
+       "bonus": "+15% Crit Chance"
+      },
+      {
+       "name": "Medical",
+       "count": 2,
+       "bonus": "+1 HP Regeneration"
+      }
+     ],
+     "lateWeapons": [],
+     "upgrades": [
+      "Melee Damage",
+      "Dodge",
+      "Max HP",
+      "Armor",
+      "Attack Speed"
+     ],
+     "targets": {
+      "Melee Damage": "40",
+      "Dodge": "60% (cap)",
+      "Max HP": "84",
+      "Armor": "18",
+      "Attack Speed": "70%"
+     },
+     "items": {
+      "core": [
+       "Tentacle",
+       "Defective Steroids",
+       "Leather Vest",
+       "Broken Mouth",
+       "Peaceful Bee",
+       "Little Muscley Dude",
+       "Mastery",
+       "Candle"
+      ],
+      "good": [
+       "Candy Bag",
+       "Triangle of Power",
+       "Weird Ghost",
+       "Medical Turret"
+      ],
+      "favored": [
+       "Chameleon"
+      ],
+      "economy": [
+       "Lootworm",
+       "Black Belt",
+       "Scar",
+       "Tree",
+       "Coupon",
+       "Bag"
+      ]
+     },
+     "avoidStats": [
+      "Ranged Damage",
+      "Elemental Damage",
+      "Engineering"
+     ],
+     "avoidItems": [
+      "Ricochet",
+      "Retromation's Hoodie",
+      "Lucky Coin"
+     ],
+     "phases": [
+      {
+       "waves": "1 to 5",
+       "goal": "Weapons and economy",
+       "at": 5,
+       "strength": 64,
+       "steps": [
+        "Start: Knife",
+        "Buy: 6 weapons first",
+        "Stats: Harvesting early, Melee Damage"
+       ]
+      },
+      {
+       "waves": "6 to 14",
+       "goal": "Growth and defense",
+       "at": 14,
+       "strength": 97,
+       "steps": [
+        "Stats: Max HP, Armor, Melee Damage, Attack Speed",
+        "Merge: copies into higher tiers, with every slot filled",
+        "Prepare: elites or hordes in 3 waves between 11 and 18",
+        "Note: Stop to attack: the weapons do not fire while you move."
+       ]
+      },
+      {
+       "waves": "15 to 20",
+       "goal": "Survival",
+       "at": 20,
+       "strength": 95,
+       "steps": [
+        "Stats: Dodge, Armor, Max HP",
+        "Stop: Harvesting",
+        "Prepare: two bosses on wave 20"
+       ]
+      }
+     ],
+     "stats": [
+      {
+       "stat": "Max HP",
+       "character": 30,
+       "weapons": 0,
+       "upgrades": 54,
+       "total": 84,
+       "percent": false
+      },
+      {
+       "stat": "HP Regeneration",
+       "character": 0,
+       "weapons": 1,
+       "upgrades": 0,
+       "total": 1,
+       "percent": false
+      },
+      {
+       "stat": "Damage",
+       "character": 50,
+       "weapons": 0,
+       "upgrades": 0,
+       "total": 50,
+       "percent": true
+      },
+      {
+       "stat": "Melee Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 40,
+       "total": 40,
        "percent": false
       },
       {
@@ -54414,15 +54090,15 @@
        "stat": "Armor",
        "character": 0,
        "weapons": 0,
-       "upgrades": 22,
-       "total": 22,
+       "upgrades": 18,
+       "total": 18,
        "percent": false
       },
       {
        "stat": "Dodge",
        "character": 0,
-       "weapons": 6,
-       "upgrades": 54,
+       "weapons": 0,
+       "upgrades": 60,
        "total": 60,
        "percent": true
       },
@@ -54437,136 +54113,470 @@
      ],
      "upgradeCount": 40,
      "why": [
-      "Six tier IV weapons reach about 1,400 damage per second on one enemy and 3,960 on a group of 3.",
+      "Six tier IV weapons reach about 1,320 damage per second on one enemy and 3,230 on a group of 3.",
       "Weapon reach at wave 20: 150."
      ],
      "shop": [
-      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Coffee", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Blindfold", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Candle", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Tentacle", "reason": "Key item: among those that add the most to the fight", "key": true},
-      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Defective Steroids", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Peaceful Bee", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Little Muscley Dude", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Mastery", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Candle", "reason": "Key item: among those that add the most to the fight", "key": true},
       {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
       {"name": "Candy Bag", "reason": "Also adds to the fight"},
       {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Torture", "reason": "Worth its price"},
-      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Torture", "reason": "Worth its price"},
       {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Alien Worm", "reason": "Worth its price"},
-      {"name": "Celery Tea", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Medical Turret", "reason": "A gain without a drawback"},
+      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Weird Ghost", "reason": "Also adds to the fight"},
-      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Retromation's Hoodie", "reason": "Worth its price"},
+      {"name": "Mammoth", "reason": "Worth its price"},
+      {"name": "Alien Worm", "reason": "Worth its price"},
       {"name": "Cape", "reason": "Worth its price"},
+      {"name": "Medical Turret", "reason": "A gain without a drawback"},
       {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Cake", "reason": "Worth its price"},
-      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
-      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
       {"name": "Warrior Helmet", "reason": "Worth its price"},
-      {"name": "Potato", "reason": "Worth its price"},
+      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Tardigrade", "reason": "Worth its price"},
+      {"name": "Shackles", "reason": "Also adds to the fight"},
+      {"name": "Ashes", "reason": "Worth its price"},
+      {"name": "Cake", "reason": "Worth its price"},
+      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
+      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
       {"name": "Fossil: Right Arm", "reason": "Worth its price"},
-      {"name": "Hunting Trophy", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Predator's Claw", "reason": "Worth its price"},
-      {"name": "Defective Steroids", "reason": "Worth its price"},
-      {"name": "Little Muscley Dude", "reason": "Worth its price"},
-      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
       {"name": "Fossil: Left Arm", "reason": "Worth its price"},
+      {"name": "Potato", "reason": "Worth its price"},
+      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Goat Skull", "reason": "Worth its price"},
+      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
+      {"name": "Big Arms", "reason": "Worth its price"},
+      {"name": "Helmet", "reason": "Worth its price"},
       {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
       {"name": "Jelly", "reason": "Worth its price"},
-      {"name": "Plant", "reason": "Worth its price"},
-      {"name": "Adrenaline", "reason": "A gain without a drawback"},
-      {"name": "Medal", "reason": "Worth its price"},
-      {"name": "Gnome", "reason": "Worth its price"},
+      {"name": "Turret", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
       {"name": "Metal Plate", "reason": "Worth its price"},
-      {"name": "Mammoth", "reason": "Worth its price"},
-      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
-      {"name": "Alien Magic", "reason": "Worth its price"},
-      {"name": "Banner", "reason": "Worth its price"},
-      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Mastery", "reason": "Worth its price"},
-      {"name": "Frozen Heart", "reason": "Worth its price"},
       {"name": "Exoskeleton", "reason": "Worth its price"},
-      {"name": "Goblet", "reason": "Worth its price"},
-      {"name": "Bait", "reason": "A gain without a drawback"},
-      {"name": "Silver Bullet", "reason": "Worth its price"},
+      {"name": "Banner", "reason": "Worth its price"},
+      {"name": "Lantern", "reason": "Worth its price"},
+      {"name": "Alien Magic", "reason": "Worth its price"},
       {"name": "Acid", "reason": "Worth its price"},
-      {"name": "Clover", "reason": "Worth its price"},
+      {"name": "Night Goggles", "reason": "Worth its price"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Alien Baby", "reason": "Worth its price"},
       {"name": "Infected Skin", "reason": "Worth its price"},
-      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Silver Bullet", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "A gain without a drawback"},
+      {"name": "Gnome", "reason": "Worth its price"},
       {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Helmet", "reason": "Worth its price"},
-      {"name": "Ashes", "reason": "Worth its price"},
-      {"name": "Jet Pack", "reason": "Worth its price"},
-      {"name": "Shmoop", "reason": "Worth its price"},
-      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Robot Arm", "reason": "Worth its price"},
+      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Saltwater", "reason": "Worth its price"},
+      {"name": "Panda", "reason": "Worth its price"},
+      {"name": "Wheat", "reason": "Worth its price"},
       {"name": "Octopus", "reason": "Worth its price"},
-      {"name": "Poisonous Tonic", "reason": "Worth its price"},
-      {"name": "Fin", "reason": "Worth its price"},
+      {"name": "Gobbler's Hat", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Medal", "reason": "Worth its price"},
       {"name": "Spicy Sauce", "reason": "Worth its price"},
-      {"name": "Cybernetic Arm", "reason": "A gain without a drawback"},
-      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
-      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
-      {"name": "Improved Tools", "reason": "A gain without a drawback"},
-      {"name": "Cute Monkey", "reason": "Also adds to the fight"},
-      {"name": "White Flag", "reason": "A gain without a drawback"},
+      {"name": "Goblet", "reason": "Worth its price"},
+      {"name": "Bonk Dog", "reason": "Worth its price"},
+      {"name": "Poisonous Tonic", "reason": "Worth its price"},
+      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
       {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Turret", "reason": "A gain without a drawback"},
-      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
-      {"name": "Jerky", "reason": "A gain without a drawback"},
-      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
-      {"name": "Riposte", "reason": "A gain without a drawback"},
-      {"name": "Lantern", "reason": "A gain without a drawback"},
-      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
-      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
-      {"name": "Penguin", "reason": "A gain without a drawback. Works at full health"},
       {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
-      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Coffee", "reason": "Also adds to the fight"},
+      {"name": "Adrenaline", "reason": "A gain without a drawback"},
+      {"name": "Boxing Glove", "reason": "A gain without a drawback"},
+      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
       {"name": "Ratzilla", "reason": "A gain without a drawback"},
-      {"name": "Lemonade", "reason": "A gain without a drawback"},
+      {"name": "Blindfold", "reason": "Also adds to the fight"},
+      {"name": "Riposte", "reason": "A gain without a drawback"},
+      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "White Flag", "reason": "A gain without a drawback"},
+      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
       {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
       {"name": "Pile of Books", "reason": "A gain without a drawback"},
       {"name": "Pocket Factory", "reason": "A gain without a drawback"},
-      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
-      {"name": "Bone Dice", "reason": "A gain without a drawback"},
-      {"name": "Laser Turret", "reason": "A gain without a drawback"},
-      {"name": "Clockwork Wasp", "reason": "A gain without a drawback"},
-      {"name": "Tyler", "reason": "A gain without a drawback"},
-      {"name": "Coil", "reason": "A gain without a drawback"},
-      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
-      {"name": "Garden", "reason": "A gain without a drawback"},
-      {"name": "Catling Gun", "reason": "A gain without a drawback"},
+      {"name": "Jerky", "reason": "A gain without a drawback"},
+      {"name": "Improved Tools", "reason": "A gain without a drawback"},
       {"name": "Explosive Turret", "reason": "A gain without a drawback"},
+      {"name": "Laser Turret", "reason": "A gain without a drawback"},
+      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
+      {"name": "Tyler", "reason": "A gain without a drawback"},
+      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Catling Gun", "reason": "A gain without a drawback"},
+      {"name": "Glasses", "reason": "A gain without a drawback"},
+      {"name": "Coil", "reason": "A gain without a drawback"},
+      {"name": "Bone Dice", "reason": "A gain without a drawback"},
+      {"name": "Lemonade", "reason": "A gain without a drawback"},
+      {"name": "Garden", "reason": "A gain without a drawback"},
+      {"name": "Incendiary Turret", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
       {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
+      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
+      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
       {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
-      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
       {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
-      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
       {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
-      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
       {"name": "Mosquitor", "reason": "No drawback, but its benefit is not measured"},
       {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"},
       {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
-      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"}
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"}
+     ]
+    },
+    {
+     "name": "Six Double Barrel Shotguns",
+     "mode": "danger-5",
+     "strength": 83,
+     "requires": [],
+     "summary": "Double Barrel Shotguns with Ranged Damage and Attack Speed, protected by Armor and Max HP.",
+     "start": "Double Barrel Shotgun",
+     "weapons": [
+      {
+       "name": "Double Barrel Shotgun",
+       "count": 6
+      }
+     ],
+     "classes": [
+      {
+       "name": "Gun",
+       "count": 6,
+       "bonus": "+50 Range"
+      }
+     ],
+     "lateWeapons": [
+      "Obliterator"
+     ],
+     "upgrades": [
+      "Ranged Damage",
+      "Armor",
+      "Max HP",
+      "Life Steal",
+      "Dodge",
+      "Attack Speed"
+     ],
+     "targets": {
+      "Ranged Damage": "20",
+      "Armor": "18",
+      "Max HP": "78",
+      "Life Steal": "12%",
+      "Dodge": "36%",
+      "Attack Speed": "60%"
+     },
+     "items": {
+      "core": [
+       "Decomposing Flesh",
+       "Whetstone",
+       "Broken Mouth",
+       "Coffee",
+       "Fresh Meat",
+       "Tardigrade",
+       "Leather Vest",
+       "Alien Worm"
+      ],
+      "good": [
+       "Candy Bag",
+       "Weird Ghost",
+       "Triangle of Power",
+       "Medical Turret"
+      ],
+      "favored": [
+       "Chameleon"
+      ],
+      "economy": [
+       "Lootworm",
+       "Scar",
+       "Tree",
+       "Fertilizer",
+       "Coupon",
+       "Bag"
+      ]
+     },
+     "avoidStats": [
+      "Melee Damage",
+      "Elemental Damage",
+      "Engineering"
+     ],
+     "avoidItems": [
+      "Ricochet",
+      "Mastery",
+      "Lucky Coin"
+     ],
+     "phases": [
+      {
+       "waves": "1 to 5",
+       "goal": "Weapons and economy",
+       "at": 5,
+       "strength": 78,
+       "steps": [
+        "Start: Double Barrel Shotgun",
+        "Buy: 6 weapons first",
+        "Stats: Harvesting early, Ranged Damage, Max HP"
+       ]
+      },
+      {
+       "waves": "6 to 14",
+       "goal": "Growth and defense",
+       "at": 14,
+       "strength": 94,
+       "steps": [
+        "Stats: Max HP, Ranged Damage, Armor, Attack Speed",
+        "Merge: copies into higher tiers, with every slot filled",
+        "Prepare: elites or hordes in 3 waves between 11 and 18",
+        "Note: Stop to attack: the weapons do not fire while you move."
+       ]
+      },
+      {
+       "waves": "15 to 20",
+       "goal": "Survival",
+       "at": 20,
+       "strength": 78,
+       "steps": [
+        "Stats: Life Steal, Dodge, Armor",
+        "Replace: copies with Obliterators",
+        "Stop: Harvesting",
+        "Prepare: two bosses on wave 20"
+       ]
+      }
+     ],
+     "stats": [
+      {
+       "stat": "Max HP",
+       "character": 30,
+       "weapons": 0,
+       "upgrades": 48,
+       "total": 78,
+       "percent": false
+      },
+      {
+       "stat": "Life Steal",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 12,
+       "total": 12,
+       "percent": true
+      },
+      {
+       "stat": "Damage",
+       "character": 50,
+       "weapons": 0,
+       "upgrades": 0,
+       "total": 50,
+       "percent": true
+      },
+      {
+       "stat": "Ranged Damage",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 20,
+       "total": 20,
+       "percent": false
+      },
+      {
+       "stat": "Attack Speed",
+       "character": 50,
+       "weapons": 0,
+       "upgrades": 10,
+       "total": 60,
+       "percent": true
+      },
+      {
+       "stat": "Range",
+       "character": 0,
+       "weapons": 50,
+       "upgrades": 0,
+       "total": 50,
+       "percent": false
+      },
+      {
+       "stat": "Armor",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 18,
+       "total": 18,
+       "percent": false
+      },
+      {
+       "stat": "Dodge",
+       "character": 0,
+       "weapons": 0,
+       "upgrades": 36,
+       "total": 36,
+       "percent": true
+      },
+      {
+       "stat": "Speed",
+       "character": 10,
+       "weapons": 0,
+       "upgrades": 0,
+       "total": 10,
+       "percent": true
+      }
+     ],
+     "upgradeCount": 40,
+     "why": [
+      "Six tier IV weapons reach about 1,600 damage per second on one enemy and 3,510 on a group of 3.",
+      "Weapon reach at wave 20: 400.",
+      "Life Steal heals 10 HP per second at most."
+     ],
+     "shop": [
+      {"name": "Decomposing Flesh", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Whetstone", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Broken Mouth", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Coffee", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Fresh Meat", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Tardigrade", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Leather Vest", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Alien Worm", "reason": "Key item: among those that add the most to the fight", "key": true},
+      {"name": "Candy Bag", "reason": "Also adds to the fight"},
+      {"name": "Lootworm", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Fertilizer", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Lost Organ", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Tree", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bag", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Scar", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Coupon", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Recycling Machine", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Cape", "reason": "Worth its price"},
+      {"name": "Gentle Alien", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Weird Ghost", "reason": "Also adds to the fight"},
+      {"name": "Medical Turret", "reason": "A gain without a drawback"},
+      {"name": "Ball and Chain", "reason": "Worth its price"},
+      {"name": "Dangerous Bunny", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Fossil: Jaw", "reason": "Worth its price"},
+      {"name": "Warrior Helmet", "reason": "Worth its price"},
+      {"name": "Potato", "reason": "Worth its price"},
+      {"name": "Handcuffs", "reason": "Also adds to the fight"},
+      {"name": "Octopus", "reason": "Worth its price"},
+      {"name": "Cake", "reason": "Worth its price"},
+      {"name": "Grind's Magical Leaf", "reason": "Worth its price"},
+      {"name": "Smelly Rafflesia", "reason": "Worth its price"},
+      {"name": "Torture", "reason": "Worth its price"},
+      {"name": "Black Belt", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Fossil: Right Arm", "reason": "Worth its price"},
+      {"name": "Triangle of Power", "reason": "Also adds to the fight"},
+      {"name": "Extra Stomach", "reason": "A gain without a drawback. Works at full health"},
+      {"name": "Fossil: Left Arm", "reason": "Worth its price"},
+      {"name": "Medikit", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Small Magazine", "reason": "Worth its price"},
+      {"name": "Big Arms", "reason": "Worth its price"},
+      {"name": "Heavy Bullets", "reason": "Worth its price"},
+      {"name": "Lens", "reason": "Worth its price"},
+      {"name": "Feather", "reason": "Worth its price"},
+      {"name": "Mouse", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Plant", "reason": "Worth its price"},
+      {"name": "Metal Plate", "reason": "Worth its price"},
+      {"name": "Mutation", "reason": "Worth its price"},
+      {"name": "Reinforced Steel", "reason": "Worth its price"},
+      {"name": "Alloy", "reason": "Worth its price"},
+      {"name": "Acid", "reason": "Worth its price"},
+      {"name": "Butterfly", "reason": "Worth its price"},
+      {"name": "Gobbler's Hat", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Fin", "reason": "Worth its price"},
+      {"name": "Bean Teacher", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Wisdom", "reason": "Worth its price. Grows during the wave"},
+      {"name": "Scope", "reason": "Worth its price"},
+      {"name": "Alien Magic", "reason": "Worth its price"},
+      {"name": "Cybernetic Arm", "reason": "Worth its price"},
+      {"name": "Metal Detector", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Alien Baby", "reason": "Worth its price"},
+      {"name": "Honey", "reason": "Worth its price"},
+      {"name": "Helmet", "reason": "Worth its price"},
+      {"name": "Medal", "reason": "Worth its price"},
+      {"name": "Ritual", "reason": "Worth its price"},
+      {"name": "Wheelbarrow", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Infected Skin", "reason": "Worth its price"},
+      {"name": "Hedgehog", "reason": "Worth its price"},
+      {"name": "Lure", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Panda", "reason": "Worth its price"},
+      {"name": "Little Frog", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Starfish", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Focus", "reason": "Worth its price"},
+      {"name": "Wheat", "reason": "Worth its price"},
+      {"name": "Blindfold", "reason": "Worth its price"},
+      {"name": "Banner", "reason": "Worth its price"},
+      {"name": "Ashes", "reason": "Worth its price"},
+      {"name": "Predator's Claw", "reason": "Worth its price"},
+      {"name": "Spyglass", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Silver Bullet", "reason": "Worth its price"},
+      {"name": "Sifd's Relic", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Blood Leech", "reason": "Worth its price"},
+      {"name": "Bait", "reason": "A gain without a drawback"},
+      {"name": "Turret", "reason": "Worth its price"},
+      {"name": "Tractor", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Little Muscley Dude", "reason": "Worth its price"},
+      {"name": "Goblet", "reason": "Worth its price"},
+      {"name": "Spicy Sauce", "reason": "A gain without a drawback"},
+      {"name": "Bat", "reason": "Also adds to the fight"},
+      {"name": "Whistle", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Vigilante Ring", "reason": "A gain without a drawback"},
+      {"name": "Adrenaline", "reason": "A gain without a drawback"},
+      {"name": "Padding", "reason": "A gain without a drawback. Works on the materials that you keep"},
+      {"name": "Lantern", "reason": "A gain without a drawback"},
+      {"name": "Jelly", "reason": "A gain without a drawback"},
+      {"name": "Bleeding Turret", "reason": "A gain without a drawback"},
+      {"name": "Frozen Heart", "reason": "A gain without a drawback"},
+      {"name": "Ratzilla", "reason": "A gain without a drawback"},
+      {"name": "Tentacle", "reason": "A gain without a drawback"},
+      {"name": "Improved Tools", "reason": "A gain without a drawback"},
+      {"name": "Jerky", "reason": "A gain without a drawback"},
+      {"name": "Crown", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Bonk Dog", "reason": "A gain without a drawback"},
+      {"name": "Penguin", "reason": "A gain without a drawback. Works at full health"},
+      {"name": "Hungry Hungry Dinosaur", "reason": "A gain without a drawback"},
+      {"name": "White Flag", "reason": "A gain without a drawback"},
+      {"name": "Pile of Books", "reason": "A gain without a drawback"},
+      {"name": "Treasure Map", "reason": "Brings materials or experience: the earlier, the better"},
+      {"name": "Pocket Factory", "reason": "A gain without a drawback"},
+      {"name": "Bot-O-Mine", "reason": "A gain without a drawback"},
+      {"name": "Catling Gun", "reason": "A gain without a drawback"},
+      {"name": "Lemonade", "reason": "A gain without a drawback"},
+      {"name": "Explosive Turret", "reason": "A gain without a drawback"},
+      {"name": "Tyler", "reason": "A gain without a drawback"},
+      {"name": "Laser Turret", "reason": "A gain without a drawback"},
+      {"name": "Cauldron", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Alien Eyes", "reason": "A gain without a drawback"},
+      {"name": "Mosquitor", "reason": "A gain without a drawback"},
+      {"name": "Garden", "reason": "A gain without a drawback"},
+      {"name": "Baby Gecko", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Chameleon", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Alien Tongue", "reason": "Less walking to gather, so more attacks"},
+      {"name": "Jamming Backpack", "reason": "Protects every build, without a measure"},
+      {"name": "Doc Moth", "reason": "Suits the Life Steal of the build. Works near the pet"},
+      {"name": "Piggy Bank", "reason": "Brings materials or experience: the earlier, the better. Works on the materials that you keep"},
+      {"name": "Riposte", "reason": "Suits the Dodge of the build"},
+      {"name": "Barricade", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Jellyshield", "reason": "Protects every build, without a measure"},
+      {"name": "Statue", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Wandering Bot", "reason": "Protects every build, without a measure"},
+      {"name": "Scapegoat", "reason": "Protects every build, without a measure"},
+      {"name": "Failsafe Core", "reason": "Protects every build, without a measure"},
+      {"name": "Coral", "reason": "Stand Still tag. Works while you stand still"},
+      {"name": "Lumberjack Shirt", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Dino Egg", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Goldfish", "reason": "No drawback, but its benefit is not measured"},
+      {"name": "Anvil", "reason": "No drawback, but its benefit is not measured"}
      ]
     }
    ]

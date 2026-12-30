@@ -37,6 +37,8 @@ The statistics come from the game files, except where a source is named.
 | Value at one wave | (√(damage per second × damage on a group))^(2p) × survival^(2 − 2p) |
 | Strength | geometric mean, over the three waves, of value ÷ value of the best build |
 
+A character that cannot attack while moving, such as Soldier, has two other rules. Its Speed avoids no hit. Its melee weapons wait for the enemies like ranged weapons, so they hit during reach ÷ (reach + 120) of the time. Both rules are choices, not values of the game.
+
 On Danger 5, p is the weight of damage: 70% until wave 5, 55% until wave 14 and 45% until wave 20. The strong hit is 15 HP at wave 5, 25 at wave 14 and 40 at wave 20. Health must absorb it before any healing. After wave 20, it is multiplied by 1 + the Endless factor. The weights of Speed, Range and damage are choices, not values of the game.
 
 The [Armor](https://brotato.wiki.spellsandguns.com/Armor) page of the Brotato Wiki gives the damage taken. The seconds between two attacks follow the explanation of mojimoon, listed in the sources of the README. Attack Speed shortens the cooldown, down to 2 frames, and the animation separately. A negative Attack Speed multiplies the cooldown by 1 + its absolute value.
